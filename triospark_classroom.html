@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Canning Factory: Task 1 Process Arena</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Tone.js for crisp UI & game audio feedback (zero external sound URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Canvas Confetti for Final Podium -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --ink-forest: #1E293B;
+      --pear-green: #4D7C0F;
+      --pear-lime: #84CC16;
+      --amber-warm: #D97706;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF8F5;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(77, 124, 15, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(77, 124, 15, 0); }
+    }
+    .pulse-active {
+      animation: pulseBorder 2s infinite;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    @media print {
+      header, aside, #stage-stepper-bar, .no-print { display: none !important; }
+      body { background: white !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1E293B] selection:bg-lime-200 selection:text-slate-900">
+
+  <!-- Toast Notification Container (No alert/confirm used) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Top Editorial Classroom Bar -->
+  <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#4D7C0F] to-[#65A30D] flex items-center justify-center text-white shadow-sm">
+          <!-- Custom Pear SVG Icon -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c0 2-1.5 3-3 3M12 3c1.5 0 2.5 1 2.5 2.5M10 7.5c-2.5 1-4.5 4-4.5 7.5 0 3.5 2.8 6 6.5 6s6.5-2.5 6.5-6c0-3.5-2-6.5-4.5-7.5-1.2-.5-2.8-.5-4 0z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900">IELTS Canning Factory</span>
+            <span class="hidden md:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-lime-100 text-[#3F6212] border border-lime-300">Task 1 Process Arena</span>
+          </div>
+          <p class="hidden sm:block text-[11px] text-slate-500 font-medium">80-Min Interactive Lesson • 1 Teacher Host + 3 Students</p>
+        </div>
+      </div>
+
+      <!-- Active Session Controls -->
+      <div id="header-room-controls" class="hidden flex items-center gap-2 sm:gap-3">
+        <span id="demo-mode-pill" class="hidden text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+          SOLO DEMO (AI TRIO)
+        </span>
+
+        <!-- Diagram Visibility Switcher (Teacher Only) -->
+        <div id="teacher-diagram-toggle-group" class="hidden md:flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200 text-xs font-bold">
+          <button data-vis="hidden" class="diag-vis-btn px-2.5 py-1 rounded-lg transition cursor-pointer">Hide Diagram</button>
+          <button data-vis="preview20" class="diag-vis-btn px-2.5 py-1 rounded-lg transition cursor-pointer">20s Peek</button>
+          <button data-vis="full" class="diag-vis-btn px-2.5 py-1 rounded-lg transition cursor-pointer">Full Snake</button>
+        </div>
+
+        <!-- Room Code Copy Pill -->
+        <button id="btn-copy-code" title="Click to copy Room Code" class="flex items-center gap-1.5 bg-stone-100 hover:bg-stone-200 active:scale-95 transition px-3 py-1.5 rounded-xl border border-stone-300 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer">
+          <span class="text-slate-500 font-medium">ROOM</span>
+          <span id="header-room-code" class="font-mono-code text-[#4D7C0F] font-extrabold tracking-widest">----</span>
+        </button>
+
+        <!-- Role Pill -->
+        <span id="header-role-pill" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-xl bg-slate-800 text-white">
+          HOST
+        </span>
+
+        <!-- Sound Toggle -->
+        <button id="btn-sound-toggle" title="Toggle Audio Feedback" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 transition cursor-pointer">
+          <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="icon-sound-off" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+
+        <!-- Teleprompter Collapse Toggle (Teacher) -->
+        <button id="btn-toggle-teleprompter" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition cursor-pointer">
+          <span>🎙️ Script</span>
+        </button>
+
+        <!-- Leave -->
+        <button id="btn-exit-room" class="text-xs font-bold text-slate-500 hover:text-rose-600 px-2.5 py-1.5 rounded-xl hover:bg-rose-50 transition cursor-pointer">
+          Exit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col">
+
+    <!-- =====================================================================
+         SCREEN 1: LANDING & PRIVATE SERVER SETUP
+         ===================================================================== -->
+    <section id="view-landing" class="flex-1 flex flex-col items-center justify-center max-w-5xl mx-auto w-full animate-pop py-4">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lime-100 border border-lime-300 text-[#3F6212] text-xs font-extrabold uppercase tracking-wider mb-3">
+          <span>🍐 IELTS Academic Writing Task 1 • Process Diagram</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-3">
+          How Pears Are Canned: <span class="text-[#4D7C0F]">Live Trio Arena</span>
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto">
+          A synchronized 80-minute classroom game for <strong>1 Teacher Host</strong> and <strong>3 Students</strong>. Master the 14-stage snake diagram, passive voice, paraphrasing, and relay paragraph writing.
+        </p>
+      </div>
+
+      <!-- 2-Column Entry Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full mb-6">
+        <!-- Teacher Host Card -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-stone-200 hover:border-[#4D7C0F] shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-lime-100 text-[#4D7C0F] flex items-center justify-center font-bold text-2xl">
+                👩‍🏫
+              </div>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-lime-100 text-[#3F6212]">Teacher Host</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Create Private Room</h2>
+            <p class="text-slate-600 text-sm mb-5">
+              Launch a private 4-letter classroom server, control the Snake Diagram visibility, follow the live teleprompter script, and award IELTS points.
+            </p>
+            <div class="bg-[#FAF8F5] rounded-2xl p-4 border border-stone-200 text-xs text-slate-600 space-y-1.5 mb-6">
+              <div class="font-bold text-slate-800">Included Lesson Flow (80 Min):</div>
+              <div>• <strong>Warm-up:</strong> Instant Noodles Active → Passive Chain</div>
+              <div>• <strong>Stages 1–2:</strong> 14-Card Sequence Race & 8|9 Split</div>
+              <div>• <strong>Stages 3–5:</strong> Passive "Link It", Paraphrase & Team Relay</div>
+            </div>
+          </div>
+
+          <button id="btn-create-room" class="w-full py-3.5 px-6 rounded-2xl bg-[#4D7C0F] hover:bg-[#3F6212] active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-lime-900/15 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Create Private Room</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <!-- Student Join Card -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-stone-200 hover:border-amber-500 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-2xl">
+                🎓
+              </div>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-800">3 Student Seats</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Join as Student</h2>
+            <p class="text-slate-600 text-sm mb-5">
+              Enter your teacher's 4-letter Room Code and your first name to join the horseshoe table and receive your rotating role (Reader, Checker, Scribe).
+            </p>
+
+            <div class="space-y-3.5 mb-6 bg-[#FAF8F5] p-4 rounded-2xl border border-stone-200">
+              <div>
+                <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">4-Letter Room Code</label>
+                <input id="input-join-code" type="text" maxlength="4" placeholder="PEAR"
+                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-center font-mono-code text-2xl font-extrabold uppercase tracking-[0.35em] text-[#4D7C0F] focus:outline-none focus:ring-2 focus:ring-[#4D7C0F]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Your First Name</label>
+                <input id="input-student-name" type="text" maxlength="16" placeholder="e.g. Minh"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-base font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-join-room" class="w-full py-3.5 px-6 rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-amber-900/15 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Join Classroom</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Solo Demo Mode Banner -->
+      <div class="w-full bg-white border-2 border-amber-300 rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+        <div class="flex items-center gap-4 text-center sm:text-left">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl shrink-0">
+            🤖
+          </div>
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base">Solo Demo Mode (1 Teacher + 3 AI Bot Students)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Test the entire 80-minute lesson solo! Three AI students (An, Binh, Chi) automatically play every round alongside you.</p>
+          </div>
+        </div>
+        <button id="btn-solo-demo" class="shrink-0 px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+          Launch Solo Demo
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2: ACTIVE CLASSROOM ARENA
+         ===================================================================== -->
+    <section id="view-classroom" class="hidden flex-1 flex flex-col gap-5">
+
+      <!-- Stage Stepper & Live Trio Scoreboard Bar -->
+      <div id="stage-stepper-bar" class="bg-white rounded-2xl p-3.5 border border-stone-200 shadow-2xs flex flex-col xl:flex-row items-center justify-between gap-3">
+        <!-- 7-Step Lesson Progress -->
+        <div class="flex items-center gap-1 overflow-x-auto w-full xl:w-auto pb-1 xl:pb-0">
+          <button data-jump="0" class="stage-step-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">0. Lobby</button>
+          <span class="text-stone-300">›</span>
+          <button data-jump="1" class="stage-step-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">Warm-up (10m)</button>
+          <span class="text-stone-300">›</span>
+          <button data-jump="2" class="stage-step-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">1. Vocab & Race (15m)</button>
+          <span class="text-stone-300">›</span>
+          <button data-jump="3" class="stage-step-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">2. Read Diagram (10m)</button>
+          <span class="text-stone-300">›</span>
+          <button data-jump="4" class="stage-step-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">3. Passive Link (15m)</button>
+          <span class="text-stone-300">›</span>
+          <button data-jump="5" class="stage-step-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">4. Intro & Overview (15m)</button>
+          <span class="text-stone-300">›</span>
+          <button data-jump="6" class="stage-step-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer">5. Relay & Podium (15m)</button>
+        </div>
+
+        <!-- Stage Countdown & Trio Score Chips -->
+        <div class="flex items-center justify-between sm:justify-end gap-3 w-full xl:w-auto">
+          <div id="stage-clock-box" class="hidden flex items-center gap-2 bg-slate-900 text-white px-3.5 py-1.5 rounded-xl font-mono-code text-sm font-extrabold">
+            <span class="w-2 h-2 rounded-full bg-lime-400 animate-ping"></span>
+            <span id="stage-clock-text">10:00</span>
+          </div>
+          <div id="top-trio-scores" class="flex items-center gap-2">
+            <!-- Dynamic Student Score Chips -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Workspace Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start flex-1">
+
+        <!-- LEFT/CENTER ARENA (8 cols when Teleprompter open, 12 cols when closed or Student view) -->
+        <div id="arena-main-col" class="lg:col-span-8 flex flex-col gap-6">
+
+          <!-- ===============================================================
+               INTERACTIVE SVG SNAKE DIAGRAM CARD ("HOW PEARS ARE CANNED")
+               Controlled by Teacher visibility state (hidden / preview20 / full)
+               =============================================================== -->
+          <div id="snake-diagram-wrapper" class="hidden bg-white rounded-3xl p-5 sm:p-6 border-2 border-stone-200 shadow-sm animate-pop">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-lime-100 text-[#3F6212]">IELTS Task 1 Diagram</span>
+                  <span id="diagram-mode-badge" class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">Full View</span>
+                </div>
+                <h3 class="font-extrabold text-lg sm:text-xl text-slate-900 mt-1">How Pears Are Canned (14-Stage Linear Process)</h3>
+              </div>
+              <div id="preview-countdown-pill" class="hidden bg-rose-600 text-white font-mono-code text-sm font-extrabold px-4 py-1.5 rounded-xl animate-pulse">
+                20s Peek: <span id="preview-sec-left">20</span>s
+              </div>
+            </div>
+
+            <!-- Custom Illustrated 14-Stage Snake SVG Diagram -->
+            <div class="w-full overflow-x-auto bg-[#FAF8F5] rounded-2xl p-3 border border-stone-200">
+              <svg id="pears-snake-svg" viewBox="0 0 980 430" class="w-full min-w-[680px] h-auto select-none">
+                <defs>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4D7C0F" />
+                  </marker>
+                  <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
+                  </marker>
+                </defs>
+
+                <!-- Row 1 Background Guide -->
+                <rect x="14" y="14" width="952" height="114" rx="18" fill="#F7FEE7" stroke="#D9F99D" stroke-width="1.5" />
+                <text x="28" y="34" font-size="11" font-weight="800" fill="#4D7C0F" letter-spacing="0.06em">ROW 1: LEFT → RIGHT (ORCHARD &amp; INITIAL PREP)</text>
+
+                <!-- Row 2 Background Guide (Highlighted Snake Reversal!) -->
+                <rect x="14" y="152" width="952" height="122" rx="18" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+                <text x="28" y="172" font-size="11" font-weight="800" fill="#B45309" letter-spacing="0.06em">⚠️ ROW 2 SNAKE CURVE: RIGHT → LEFT (PREPARING &amp; CANNING)</text>
+
+                <!-- Row 3 Background Guide -->
+                <rect x="14" y="298" width="952" height="118" rx="18" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" />
+                <text x="28" y="318" font-size="11" font-weight="800" fill="#334155" letter-spacing="0.06em">ROW 3: LEFT → RIGHT (PRESERVING, PACKAGING &amp; DESPATCH)</text>
+
+                <!-- ================= ROW 1 NODES (1 -> 5) ================= -->
+                <!-- 1. Hand picking -->
+                <g transform="translate(28, 44)">
+                  <rect width="162" height="72" rx="12" fill="#FFFFFF" stroke="#4D7C0F" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#4D7C0F" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">1</text>
+                  <text x="92" y="25" text-anchor="middle" font-size="18">🍐✋</text>
+                  <text x="81" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Hand picking</text>
+                  <text x="81" y="63" text-anchor="middle" font-size="10" fill="#64748B">are picked by hand</text>
+                </g>
+                <line x1="192" y1="80" x2="216" y2="80" stroke="#4D7C0F" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+                <!-- 2. Transporting -->
+                <g transform="translate(220, 44)">
+                  <rect width="162" height="72" rx="12" fill="#FFFFFF" stroke="#4D7C0F" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#4D7C0F" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">2</text>
+                  <text x="92" y="25" text-anchor="middle" font-size="18">🚛</text>
+                  <text x="81" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Transporting</text>
+                  <text x="81" y="63" text-anchor="middle" font-size="10" fill="#64748B">are transported by lorry</text>
+                </g>
+                <line x1="384" y1="80" x2="408" y2="80" stroke="#4D7C0F" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+                <!-- 3. Washing -->
+                <g transform="translate(412, 44)">
+                  <rect width="162" height="72" rx="12" fill="#FFFFFF" stroke="#4D7C0F" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#4D7C0F" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">3</text>
+                  <text x="92" y="25" text-anchor="middle" font-size="18">🚿💧</text>
+                  <text x="81" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Washing</text>
+                  <text x="81" y="63" text-anchor="middle" font-size="10" fill="#64748B">are washed / rinsed</text>
+                </g>
+                <line x1="576" y1="80" x2="600" y2="80" stroke="#4D7C0F" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+                <!-- 4. Quality checking -->
+                <g transform="translate(604, 44)">
+                  <rect width="162" height="72" rx="12" fill="#FFFFFF" stroke="#4D7C0F" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#4D7C0F" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">4</text>
+                  <text x="92" y="25" text-anchor="middle" font-size="18">🔍✅</text>
+                  <text x="81" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Quality checking</text>
+                  <text x="81" y="63" text-anchor="middle" font-size="10" fill="#64748B">are inspected for defects</text>
+                </g>
+                <line x1="768" y1="80" x2="792" y2="80" stroke="#4D7C0F" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+                <!-- 5. Cold storing -->
+                <g transform="translate(796, 44)">
+                  <rect width="156" height="72" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#0284C7" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">5</text>
+                  <text x="92" y="25" text-anchor="middle" font-size="18">❄️🌡️</text>
+                  <text x="78" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Cold storing</text>
+                  <text x="78" y="63" text-anchor="middle" font-size="10" fill="#0369A1">chilled at low temp</text>
+                </g>
+
+                <!-- DOWN ARROW FROM 5 -> 6 -->
+                <path d="M 874 118 L 874 182" stroke="#D97706" stroke-width="3" fill="none" marker-end="url(#arrow-amber)" />
+
+                <!-- ================= ROW 2 NODES (6 <- 7 <- 8 <- 9) ================= -->
+                <!-- 6. Weighing/grading (Right side of Row 2) -->
+                <g transform="translate(766, 188)">
+                  <rect width="186" height="74" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#D97706" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">6</text>
+                  <text x="102" y="25" text-anchor="middle" font-size="18">⚖️📏</text>
+                  <text x="93" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Weighing / grading</text>
+                  <text x="93" y="63" text-anchor="middle" font-size="10" fill="#64748B">are weighed &amp; graded</text>
+                </g>
+                <!-- Left Arrow 6 -> 7 -->
+                <line x1="762" y1="225" x2="726" y2="225" stroke="#D97706" stroke-width="3" marker-end="url(#arrow-amber)" />
+
+                <!-- 7. Peeling -->
+                <g transform="translate(534, 188)">
+                  <rect width="186" height="74" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#D97706" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">7</text>
+                  <text x="102" y="25" text-anchor="middle" font-size="18">🌀🍐</text>
+                  <text x="93" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Peeling</text>
+                  <text x="93" y="63" text-anchor="middle" font-size="10" fill="#64748B">the skin is peeled off</text>
+                </g>
+                <!-- Left Arrow 7 -> 8 -->
+                <line x1="530" y1="225" x2="494" y2="225" stroke="#D97706" stroke-width="3" marker-end="url(#arrow-amber)" />
+
+                <!-- 8. Coring/slicing -->
+                <g transform="translate(302, 188)">
+                  <rect width="186" height="74" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#D97706" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">8</text>
+                  <text x="102" y="25" text-anchor="middle" font-size="18">🔪🍐</text>
+                  <text x="93" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Coring / slicing</text>
+                  <text x="93" y="63" text-anchor="middle" font-size="10" fill="#64748B">are cored and sliced</text>
+                </g>
+
+                <!-- INTERACTIVE 8|9 SPLIT ZONE (Highlighted in Stage 2!) -->
+                <g id="svg-split-8-9" class="cursor-pointer">
+                  <line x1="278" y1="176" x2="278" y2="272" stroke="#E11D48" stroke-width="3" stroke-dasharray="6,4" />
+                  <rect x="252" y="196" width="52" height="22" rx="6" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5" />
+                  <text x="278" y="211" text-anchor="middle" font-size="10" font-weight="800" fill="#BE123C">8 | 9</text>
+                </g>
+                <!-- Left Arrow 8 -> 9 -->
+                <line x1="298" y1="225" x2="222" y2="225" stroke="#D97706" stroke-width="3" marker-end="url(#arrow-amber)" />
+
+                <!-- 9. Canning (Left side of Row 2) -->
+                <g transform="translate(28, 188)">
+                  <rect width="188" height="74" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#334155" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">9</text>
+                  <text x="102" y="25" text-anchor="middle" font-size="18">🥫</text>
+                  <text x="94" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Canning</text>
+                  <text x="94" y="63" text-anchor="middle" font-size="10" fill="#64748B">are put into metal cans</text>
+                </g>
+
+                <!-- DOWN ARROW FROM 9 -> 10 -->
+                <path d="M 110 264 L 110 326" stroke="#4D7C0F" stroke-width="3" fill="none" marker-end="url(#arrow-green)" />
+
+                <!-- ================= ROW 3 NODES (10 -> 14) ================= -->
+                <!-- 10. Sealing -->
+                <g transform="translate(28, 332)">
+                  <rect width="162" height="72" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#334155" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">10</text>
+                  <text x="92" y="25" text-anchor="middle" font-size="18">🔒🥫</text>
+                  <text x="81" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Sealing</text>
+                  <text x="81" y="63" text-anchor="middle" font-size="10" fill="#64748B">lids are tightly sealed</text>
+                </g>
+                <line x1="192" y1="368" x2="216" y2="368" stroke="#4D7C0F" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+                <!-- 11. Cooking/sterilizing -->
+                <g transform="translate(220, 332)">
+                  <rect width="162" height="72" rx="12" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#E11D48" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">11</text>
+                  <text x="92" y="25" text-anchor="middle" font-size="18">🔥🌡️</text>
+                  <text x="81" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Cooking/sterilizing</text>
+                  <text x="81" y="63" text-anchor="middle" font-size="10" fill="#BE123C">heated at high temp</text>
+                </g>
+                <line x1="384" y1="368" x2="408" y2="368" stroke="#4D7C0F" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+                <!-- 12. Labelling -->
+                <g transform="translate(412, 332)">
+                  <rect width="162" height="72" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#334155" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">12</text>
+                  <text x="92" y="25" text-anchor="middle" font-size="18">🏷️🥫</text>
+                  <text x="81" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Labelling</text>
+                  <text x="81" y="63" text-anchor="middle" font-size="10" fill="#64748B">labels are attached</text>
+                </g>
+                <line x1="576" y1="368" x2="600" y2="368" stroke="#4D7C0F" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+                <!-- 13. Storage -->
+                <g transform="translate(604, 332)">
+                  <rect width="162" height="72" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+                  <circle cx="20" cy="20" r="11" fill="#334155" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">13</text>
+                  <text x="92" y="25" text-anchor="middle" font-size="18">🏭📦</text>
+                  <text x="81" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Storage</text>
+                  <text x="81" y="63" text-anchor="middle" font-size="10" fill="#64748B">stacked in warehouse</text>
+                </g>
+                <line x1="768" y1="368" x2="792" y2="368" stroke="#4D7C0F" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+                <!-- 14. Despatch -->
+                <g transform="translate(796, 332)">
+                  <rect width="156" height="72" rx="12" fill="#FFFFFF" stroke="#4D7C0F" stroke-width="2.5" />
+                  <circle cx="20" cy="20" r="11" fill="#4D7C0F" />
+                  <text x="20" y="24" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">14</text>
+                  <text x="92" y="25" text-anchor="middle" font-size="18">🚚🏪</text>
+                  <text x="78" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Despatch</text>
+                  <text x="78" y="63" text-anchor="middle" font-size="10" fill="#3F6212">delivered to retailers</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               STAGE 0: HORSESHOE LOBBY & ROTATING TRIO ROLES
+               =============================================================== -->
+          <div id="stage-panel-0" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm animate-pop">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#4D7C0F]">Classroom Horseshoe Lobby</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Seat Your 3 IELTS Students</h2>
+                <p class="text-slate-600 text-sm mt-1">
+                  Trio roles (<strong>Reader</strong>, <strong>Checker</strong>, <strong>Scribe</strong>) rotate automatically every stage so nobody is left out!
+                </p>
+              </div>
+              <div class="bg-lime-50 border-2 border-lime-300 rounded-2xl px-5 py-3 text-center shrink-0">
+                <span class="block text-[10px] font-extrabold uppercase tracking-widest text-[#3F6212]">ROOM CODE</span>
+                <span id="lobby-code-big" class="font-mono-code text-3xl font-extrabold text-[#4D7C0F] tracking-[0.25em]">----</span>
+              </div>
+            </div>
+
+            <!-- Horseshoe Seat Layout -->
+            <div class="my-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Horseshoe Seating (<span id="lobby-count">0</span>/3 Joined)</span>
+                <button id="btn-fill-bots" class="hidden text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition cursor-pointer">
+                  + Fill Empty Seats with AI Students
+                </button>
+              </div>
+              <div id="horseshoe-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- Teacher Start CTA -->
+            <div id="lobby-teacher-footer" class="hidden pt-5 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p class="text-xs text-slate-500">
+                <strong>Teacher Aim:</strong> Talk &lt;30% of the time. Ask, wait 5 seconds, then correct.
+              </p>
+              <button id="btn-start-warmup" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-base shadow-lg shadow-lime-900/15 transition cursor-pointer">
+                Start Warm-up: Make It Step by Step →
+              </button>
+            </div>
+            <div id="lobby-student-footer" class="hidden pt-4 border-t border-stone-100 text-center">
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lime-50 border border-lime-200 text-[#3F6212] font-bold text-sm">
+                <span class="w-2 h-2 rounded-full bg-[#4D7C0F] animate-ping"></span>
+                Seated! Waiting for Teacher to start the Warm-up...
+              </span>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               STAGE 1 (LESSON PART 0): WARM-UP "MAKE IT STEP BY STEP" (10 MIN)
+               Instant Noodles Active -> Passive Chain
+               =============================================================== -->
+          <div id="stage-panel-1" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm animate-pop">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-stone-100">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800">Warm-Up • 10 Min</span>
+                  <span id="wu-round-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-lime-100 text-[#3F6212]">Round 1: Active Voice</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Make It Step by Step: Instant Noodles 🍜</h2>
+                <p id="wu-subtitle" class="text-sm text-slate-600 mt-1">
+                  Build the recipe one step each using a <strong>different sequence word</strong> from the board!
+                </p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-wu-switch-round2" class="hidden px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                  Switch to Round 2 (Passive!)
+                </button>
+                <button id="btn-to-stage-1" class="hidden px-4 py-2.5 rounded-xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                  Next: Stage 1 Vocab →
+                </button>
+              </div>
+            </div>
+
+            <!-- Board Sequence Word Bank (Crosses out used words) -->
+            <div class="my-5 bg-[#FAF8F5] rounded-2xl p-4 border border-stone-200">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Board Sequence Bank (Use a different word!)</span>
+                <button id="btn-wu-reset-words" class="hidden text-[11px] font-bold text-slate-500 hover:text-slate-800 underline cursor-pointer">Reset Words</button>
+              </div>
+              <div id="wu-word-bank" class="flex flex-wrap gap-2">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- Round 2 Grammar Formula Callout -->
+            <div id="wu-passive-banner" class="hidden mb-5 bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700">🚫 Round 2 Rule: NO "YOU" ALLOWED!</span>
+                <p class="text-sm font-bold text-slate-800 mt-0.5">
+                  Start with the object: <code class="bg-white px-2 py-0.5 rounded border border-rose-200 text-rose-700">is / are + past participle</code> (e.g., <em>"First, the water is boiled."</em>)
+                </p>
+              </div>
+            </div>
+
+            <!-- Live Recipe Chain Feed -->
+            <div class="space-y-2.5 mb-5">
+              <div id="wu-chain-list" class="space-y-2">
+                <!-- Steps rendered here -->
+              </div>
+            </div>
+
+            <!-- Active Student Turn Input -->
+            <div id="wu-turn-box" class="bg-lime-50/80 border-2 border-[#4D7C0F] rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span id="wu-turn-label" class="text-xs font-extrabold uppercase tracking-wider text-[#3F6212]">Current Turn: Student A</span>
+                <span id="wu-rule-hint" class="text-xs font-semibold text-slate-600">Pick an unused linker + write the next step</span>
+              </div>
+              <div id="wu-student-input-row" class="flex flex-col sm:flex-row gap-2.5">
+                <input id="input-wu-step" type="text" placeholder="e.g., Next, you open the noodle packet..."
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-stone-300 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#4D7C0F]" />
+                <button id="btn-submit-wu" class="px-5 py-2.5 rounded-xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-sm transition cursor-pointer">
+                  Add Step (+15 pts)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               STAGE 2 (LESSON STAGE 1): LEAD-IN, VOCABULARY & 14-CARD RACE (15 MIN)
+               =============================================================== -->
+          <div id="stage-panel-2" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm animate-pop">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-lime-100 text-[#3F6212]">Stage 1 • 15 Min</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Pronunciation & 14-Card Sequence Race</h2>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-s1-20s-peek" class="hidden px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition cursor-pointer">
+                  👁️ 20s Predict Peek
+                </button>
+                <button id="btn-to-stage-2" class="hidden px-4 py-2.5 rounded-xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                  Next: Stage 2 Read Diagram →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sub-tab switcher: Part A (Pronunciation & Passive Drill) vs Part B (14-Card Race) -->
+            <div class="flex items-center gap-2 my-5 bg-stone-100 p-1.5 rounded-2xl w-fit">
+              <button id="tab-s1-vocab" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
+                Part A: Hard Pronunciation & Passive Drill
+              </button>
+              <button id="tab-s1-race" class="px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                Part B: 14-Card Sequence Race 🏁
+              </button>
+            </div>
+
+            <!-- PART A: 5 Hard Pronunciation Words + Passive Verb Cards -->
+            <div id="s1-part-a" class="space-y-4">
+              <p class="text-sm text-slate-600">
+                Click each tricky word to highlight stress and practice turning the <strong>stage noun</strong> into a <strong>plural passive sentence</strong> (<em>"The pears are..."</em>).
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200 hover:border-[#4D7C0F] transition">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-extrabold text-lg text-slate-900">peeling</span>
+                    <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-lime-100 text-[#3F6212]">PEE-ling</span>
+                  </div>
+                  <p class="text-xs text-rose-600 font-semibold mb-2">⚠️ Watch out: not "piling"</p>
+                  <div class="text-xs bg-white p-2 rounded-lg border border-stone-200 font-medium text-slate-700">
+                    Passive: <strong>"The pears are peeled."</strong>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200 hover:border-[#4D7C0F] transition">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-extrabold text-lg text-slate-900">coring</span>
+                    <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-lime-100 text-[#3F6212]">KOR-ing</span>
+                  </div>
+                  <p class="text-xs text-rose-600 font-semibold mb-2">⚠️ Watch out: not "caring"</p>
+                  <div class="text-xs bg-white p-2 rounded-lg border border-stone-200 font-medium text-slate-700">
+                    Passive: <strong>"The pears are cored."</strong>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200 hover:border-[#4D7C0F] transition">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-extrabold text-lg text-slate-900">grading</span>
+                    <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-lime-100 text-[#3F6212]">GRAY-ding</span>
+                  </div>
+                  <p class="text-xs text-rose-600 font-semibold mb-2">⚠️ Watch out: not "grating"</p>
+                  <div class="text-xs bg-white p-2 rounded-lg border border-stone-200 font-medium text-slate-700">
+                    Passive: <strong>"The pears are graded."</strong>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200 hover:border-[#4D7C0F] transition">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-extrabold text-lg text-slate-900">sterilizing</span>
+                    <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-lime-100 text-[#3F6212]">STE-ruh-lie-zing</span>
+                  </div>
+                  <p class="text-xs text-rose-600 font-semibold mb-2">⚠️ Stress on 1st syllable (STE)</p>
+                  <div class="text-xs bg-white p-2 rounded-lg border border-stone-200 font-medium text-slate-700">
+                    Passive: <strong>"The cans are sterilised."</strong>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200 hover:border-[#4D7C0F] transition">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-extrabold text-lg text-slate-900">despatch</span>
+                    <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-lime-100 text-[#3F6212]">dih-SPATCH</span>
+                  </div>
+                  <p class="text-xs text-rose-600 font-semibold mb-2">⚠️ Stress on 2nd syllable (SPATCH)</p>
+                  <div class="text-xs bg-white p-2 rounded-lg border border-stone-200 font-medium text-slate-700">
+                    Passive: <strong>"The cans are dispatched."</strong>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col justify-center">
+                  <span class="text-xs font-extrabold uppercase text-amber-800 mb-1">Concept Check</span>
+                  <p class="text-xs text-amber-950 font-medium leading-relaxed">
+                    "Is it <em>the pears <strong>is</strong> washed</em> or <em>the pears <strong>are</strong> washed</em>? Why?" → <strong>Pears is plural!</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- PART B: 14-CARD SEQUENCE RACE (Diagram Closed!) -->
+            <div id="s1-part-b" class="hidden space-y-5">
+              <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h4 class="font-extrabold text-amber-950 text-sm">🏁 14-Card Sequence Race (Diagram Closed!)</h4>
+                  <p class="text-xs text-amber-900 mt-0.5">
+                    Click the shuffled stage cards below in exact order from <strong>Stage 1</strong> to <strong>Stage 14</strong>. Watch out for the Row 2 snake reversal (Stages 6–9)!
+                  </p>
+                </div>
+                <button id="btn-reset-my-race" class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-amber-900 hover:bg-amber-100 cursor-pointer">
+                  Clear My Slots
+                </button>
+              </div>
+
+              <!-- Row 2 Snake Trap Warning Banner (Triggered if student reverses 6-9) -->
+              <div id="race-snake-trap-alert" class="hidden bg-rose-50 border-2 border-rose-400 rounded-2xl p-4 text-xs text-rose-900 font-semibold animate-pop">
+                ⚠️ <strong>Snake Arrow Trap Detected!</strong> Remember: Row 2 arrows point to the <strong>LEFT</strong> (6. Weighing/grading → 7. Peeling → 8. Coring/slicing → 9. Canning)!
+              </div>
+
+              <!-- Live Race Progress of All 3 Students -->
+              <div id="race-live-standings" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Populated dynamically -->
+              </div>
+
+              <!-- Student Interactive Card Picker -->
+              <div id="student-race-builder" class="space-y-4">
+                <div>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 block mb-2">1. Shuffled Stage Cards (Click next stage in order):</span>
+                  <div id="race-card-pool" class="flex flex-wrap gap-2">
+                    <!-- 14 shuffled stage buttons -->
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. Your Ordered Sequence (<span id="race-filled-count">0</span>/14):</span>
+                    <button id="btn-submit-race" class="px-5 py-2 rounded-xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-xs shadow-sm transition cursor-pointer">
+                      Check & Lock In Order!
+                    </button>
+                  </div>
+                  <div id="race-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
+                    <!-- 14 numbered slots -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               STAGE 3 (LESSON STAGE 2): READ THE DIAGRAM & 8|9 SPLIT (10 MIN)
+               =============================================================== -->
+          <div id="stage-panel-3" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm animate-pop">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-lime-100 text-[#3F6212]">Stage 2 • 10 Min</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Read the Diagram: Examiner Mindset</h2>
+              </div>
+              <button id="btn-to-stage-3" class="hidden shrink-0 px-4 py-2.5 rounded-xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                Next: Stage 3 Passive & Link It →
+              </button>
+            </div>
+
+            <!-- Interactive 8|9 Grouping Challenge -->
+            <div class="my-6 bg-[#FAF8F5] rounded-2xl p-5 border border-stone-200">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#4D7C0F]">Grouping Challenge (Module 1A)</span>
+              <h3 class="font-extrabold text-lg text-slate-900 mt-1">Where does the process split from "Fruit Preparation" to "Canning & Delivery"?</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4">
+                A Band 8+ overview groups the 14 stages into two halves. Click the exact dividing line between the two stages below (or click the <span class="text-rose-600 font-bold">8 | 9</span> line on the diagram above!):
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <button data-split="5|6" class="split-choice-btn px-4 py-2.5 rounded-xl bg-white border-2 border-stone-300 hover:border-amber-500 font-bold text-xs sm:text-sm transition cursor-pointer">
+                  Between 5 &amp; 6 (After Cold Storing)
+                </button>
+                <button data-split="8|9" class="split-choice-btn px-4 py-2.5 rounded-xl bg-white border-2 border-stone-300 hover:border-[#4D7C0F] font-bold text-xs sm:text-sm transition cursor-pointer">
+                  Between 8 &amp; 9 (After Coring/Slicing → Before Canning)
+                </button>
+                <button data-split="11|12" class="split-choice-btn px-4 py-2.5 rounded-xl bg-white border-2 border-stone-300 hover:border-amber-500 font-bold text-xs sm:text-sm transition cursor-pointer">
+                  Between 11 &amp; 12 (After Sterilizing)
+                </button>
+              </div>
+              <div id="split-feedback-box" class="hidden mt-4 p-3.5 rounded-xl text-xs font-semibold"></div>
+            </div>
+
+            <!-- Examiner Question Ladder & Do/Don't Quick Quiz -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-lime-50/70 rounded-2xl p-4 border border-lime-200">
+                <h4 class="font-extrabold text-sm text-[#3F6212] mb-2">✅ Examiner DO's</h4>
+                <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                  <li>State the type of process: <strong>linear</strong> (no arrow returns to start).</li>
+                  <li>Give total stages (<strong>14</strong>), start (<strong>hand picking</strong>) &amp; end (<strong>despatch</strong>).</li>
+                  <li>Note temperature extremes: <strong>cold storing</strong> (low) vs <strong>cooking/sterilizing</strong> (high).</li>
+                </ul>
+              </div>
+              <div class="bg-rose-50/70 rounded-2xl p-4 border border-rose-200">
+                <h4 class="font-extrabold text-sm text-rose-800 mb-2">❌ Examiner DON'Ts</h4>
+                <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                  <li>Never give opinions (<em>"Canned pears are delicious"</em>).</li>
+                  <li>Never describe visual art (<em>"a hand with five fingers"</em>).</li>
+                  <li>Never invent outside facts not shown in the diagram.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               STAGE 4 (LESSON STAGE 3): PASSIVE VOICE & "LINK IT" ARENA (15 MIN)
+               =============================================================== -->
+          <div id="stage-panel-4" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm animate-pop">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-lime-100 text-[#3F6212]">Stage 3 • 15 Min</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Passive Voice &amp; Sequence "Link It" Arena</h2>
+              </div>
+              <button id="btn-to-stage-4" class="hidden shrink-0 px-4 py-2.5 rounded-xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                Next: Stage 4 Intro &amp; Overview →
+              </button>
+            </div>
+
+            <!-- Grammar Reference Strip -->
+            <div class="my-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-[#FAF8F5] border border-stone-200">
+                <span class="font-extrabold text-slate-500 block">Singular (The fruit)</span>
+                <strong class="text-slate-900">is + past participle</strong>
+                <div class="text-slate-600 mt-0.5">The fruit <u>is washed</u>.</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#FAF8F5] border border-stone-200">
+                <span class="font-extrabold text-slate-500 block">Plural (The pears / cans)</span>
+                <strong class="text-slate-900">are + past participle</strong>
+                <div class="text-slate-600 mt-0.5">The cans <u>are sealed</u>.</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#FAF8F5] border border-stone-200">
+                <span class="font-extrabold text-slate-500 block">Completed Earlier</span>
+                <strong class="text-slate-900">has/have been + p.p.</strong>
+                <div class="text-slate-600 mt-0.5">Once the pears <u>have been peeled</u>...</div>
+              </div>
+            </div>
+
+            <!-- Interactive Link-It Challenge Card -->
+            <div class="bg-lime-50/70 border-2 border-lime-300 rounded-2xl p-5 mb-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#3F6212]">🔗 "Link It" Challenge (<span id="linkit-idx-label">Prompt 1 of 4</span>)</span>
+                <button id="btn-next-linkit" class="hidden text-xs font-bold px-3 py-1 rounded-lg bg-white border border-lime-400 text-[#3F6212] hover:bg-lime-100 cursor-pointer">
+                  Next Prompt →
+                </button>
+              </div>
+              <p id="linkit-prompt-text" class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">
+                Join: "Washing" + "Quality checking" using "Once"
+              </p>
+              <p class="text-xs text-slate-600 mb-3">
+                Write ONE smooth passive sentence combining both stages without repeating <em>"and then"</em>.
+              </p>
+
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="input-linkit-answer" type="text" placeholder="e.g., Once the pears have been washed, they are checked for quality."
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#4D7C0F]" />
+                <button id="btn-submit-linkit" class="px-5 py-2.5 rounded-xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-sm transition cursor-pointer">
+                  Submit Sentence (+20 pts)
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Trio Submissions for Stage 3 -->
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Trio Passive Sentences (Live Board)</h4>
+              <div id="s3-submissions-list" class="space-y-2">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               STAGE 5 (LESSON STAGE 4): INTRODUCTION & OVERVIEW BUILDER (15 MIN)
+               =============================================================== -->
+          <div id="stage-panel-5" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm animate-pop">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-lime-100 text-[#3F6212]">Stage 4 • 15 Min</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Paraphrased Introduction &amp; Overview</h2>
+              </div>
+              <button id="btn-to-stage-5" class="hidden shrink-0 px-4 py-2.5 rounded-xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                Next: Stage 5 Relay Writing →
+              </button>
+            </div>
+
+            <!-- Original Prompt Box -->
+            <div class="my-5 bg-slate-900 text-white rounded-2xl p-4">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400 block mb-1">Original Exam Prompt (Do NOT Copy!)</span>
+              <p class="font-serif italic text-base sm:text-lg text-slate-100">
+                "The diagram shows the process by which pears are canned in a factory."
+              </p>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-800 flex flex-wrap gap-2 text-[11px] text-slate-300">
+                <span class="bg-slate-800 px-2 py-0.5 rounded">shows → illustrates / outlines / depicts</span>
+                <span class="bg-slate-800 px-2 py-0.5 rounded">process → stages / steps / procedure</span>
+                <span class="bg-slate-800 px-2 py-0.5 rounded">canned → tinned / preserved in cans</span>
+                <span class="bg-slate-800 px-2 py-0.5 rounded">in a factory → on an industrial scale / in a processing plant</span>
+              </div>
+            </div>
+
+            <!-- Part A: Student Paraphrase Input with Live Copied-Word Detector -->
+            <div class="bg-[#FAF8F5] rounded-2xl p-5 border border-stone-200 mb-5">
+              <h3 class="font-extrabold text-sm text-slate-900 mb-1">Step 1: Write Your Paraphrased Introduction (1 Sentence)</h3>
+              <p class="text-xs text-slate-500 mb-3">Copied content words from the prompt are automatically flagged in red!</p>
+
+              <textarea id="input-s4-intro" rows="2" placeholder="The diagram illustrates the stages involved in producing tinned pears on an industrial scale."
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#4D7C0F] mb-2"></textarea>
+
+              <div id="s4-copy-detector-preview" class="text-xs mb-3 min-h-[20px]"></div>
+
+              <div class="flex justify-end">
+                <button id="btn-submit-s4-intro" class="px-5 py-2 rounded-xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                  Post Introduction (+20 pts)
+                </button>
+              </div>
+            </div>
+
+            <!-- Part B: Exercise 1E.1 Which Overview Is Best? -->
+            <div class="bg-amber-50/60 rounded-2xl p-5 border border-amber-200 mb-5">
+              <h3 class="font-extrabold text-sm text-amber-950 mb-2">Step 2: Exercise 1E.1 — Which Overview Is Best?</h3>
+              <div class="space-y-2 text-xs">
+                <button data-ov="A" class="ov-choice-btn w-full text-left p-3 rounded-xl bg-white border border-stone-300 hover:border-[#4D7C0F] transition cursor-pointer">
+                  <strong>A:</strong> "Overall, the process is linear and has fourteen stages, beginning with hand picking and ending with despatch. The first half prepares the fruit, while the second half packages, preserves and distributes it."
+                </button>
+                <button data-ov="B" class="ov-choice-btn w-full text-left p-3 rounded-xl bg-white border border-stone-300 hover:border-rose-400 transition cursor-pointer">
+                  <strong>B:</strong> "Firstly the pears are picked by hand, and secondly they are transported, and thirdly they are washed, and fourthly they are checked for quality..."
+                </button>
+                <button data-ov="C" class="ov-choice-btn w-full text-left p-3 rounded-xl bg-white border border-stone-300 hover:border-rose-400 transition cursor-pointer">
+                  <strong>C:</strong> "I think canning pears is a very good way to keep fruit fresh, and many people enjoy tinned pears, so the process is very useful."
+                </button>
+              </div>
+              <div id="ov-feedback" class="hidden mt-3 text-xs font-bold p-2.5 rounded-xl"></div>
+            </div>
+
+            <!-- Live Trio Introductions Board -->
+            <div id="s4-intros-board" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               STAGE 6 (LESSON STAGE 5): TEAM RELAY WRITING & MODEL REVEAL (15 MIN)
+               =============================================================== -->
+          <div id="stage-panel-6" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm animate-pop">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-lime-100 text-[#3F6212]">Stage 5 • 15 Min</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Trio Relay: Body Paragraph 1 (Stages 1–8)</h2>
+              </div>
+              <button id="btn-finish-podium" class="hidden shrink-0 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md transition cursor-pointer">
+                🏆 Reveal Champions Podium →
+              </button>
+            </div>
+
+            <!-- Relay Baton Progress Tracker -->
+            <div class="my-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div id="relay-leg-0" class="p-3.5 rounded-2xl border-2 border-stone-200 bg-[#FAF8F5]">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Leg 1 • Stages 1–3</span>
+                <div id="relay-leg-0-author" class="font-extrabold text-sm text-slate-900 mt-0.5">Student 1</div>
+                <p class="text-[11px] text-slate-500">Hand picking → Transporting → Washing</p>
+              </div>
+              <div id="relay-leg-1" class="p-3.5 rounded-2xl border-2 border-stone-200 bg-[#FAF8F5]">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Leg 2 • Stages 4–6</span>
+                <div id="relay-leg-1-author" class="font-extrabold text-sm text-slate-900 mt-0.5">Student 2</div>
+                <p class="text-[11px] text-slate-500">Quality checking → Cold storing → Weighing/grading</p>
+              </div>
+              <div id="relay-leg-2" class="p-3.5 rounded-2xl border-2 border-stone-200 bg-[#FAF8F5]">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Leg 3 • Stages 7–8</span>
+                <div id="relay-leg-2-author" class="font-extrabold text-sm text-slate-900 mt-0.5">Student 3</div>
+                <p class="text-[11px] text-slate-500">Peeling → Coring / slicing</p>
+              </div>
+            </div>
+
+            <!-- Live Combined Paragraph Canvas + Auto-Rubric Checklist -->
+            <div class="bg-[#FAF8F5] rounded-2xl p-5 border border-stone-200 mb-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Team Body Paragraph 1 (Live Draft)</span>
+                <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                  <span id="chk-passive" class="px-2 py-0.5 rounded bg-stone-200 text-slate-600">○ Passive Voice</span>
+                  <span id="chk-seq" class="px-2 py-0.5 rounded bg-stone-200 text-slate-600">○ 3+ Sequence Words</span>
+                  <span id="chk-rel" class="px-2 py-0.5 rounded bg-stone-200 text-slate-600">○ Relative Clause (which/where)</span>
+                </div>
+              </div>
+              <div id="relay-combined-text" class="bg-white rounded-xl p-4 border border-stone-200 text-sm sm:text-base leading-relaxed text-slate-800 min-h-[90px]">
+                <span class="text-slate-400 italic">Waiting for Leg 1 writer to start the paragraph...</span>
+              </div>
+            </div>
+
+            <!-- Active Relay Writer Input -->
+            <div id="relay-writer-box" class="bg-lime-50 border-2 border-[#4D7C0F] rounded-2xl p-4 mb-5">
+              <span id="relay-writer-prompt" class="text-xs font-extrabold uppercase tracking-wider text-[#3F6212] block mb-2">
+                Your Relay Leg: Write Stages 1–3
+              </span>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="input-relay-chunk" type="text" placeholder="To begin with, ripe pears are picked by hand and transported to the factory, where they are washed."
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#4D7C0F]" />
+                <button id="btn-submit-relay" class="px-5 py-2.5 rounded-xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-sm transition cursor-pointer">
+                  Pass Baton (+25 pts)
+                </button>
+              </div>
+            </div>
+
+            <!-- Band 8.0+ Model Paragraph Reveal (Teacher toggle or auto-shown after Leg 3) -->
+            <div class="border-t border-stone-200 pt-5">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-extrabold text-sm text-slate-900">Band 8.0+ Model Paragraph Comparison</h4>
+                <button id="btn-toggle-model" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">
+                  👁️ Reveal / Hide Model Answer
+                </button>
+              </div>
+              <div id="band8-model-box" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-4 text-sm text-emerald-950 leading-relaxed">
+                "To begin with, ripe pears <strong>are picked</strong> by hand and <strong>transported</strong> to the factory, <u>where</u> they <strong>are washed</strong>. Next, the fruit <strong>is inspected</strong> for quality and then <strong>kept</strong> in a cold store at a low temperature. After this, the pears <strong>are weighed and graded</strong>, and <u>once</u> they <strong>have been peeled</strong>, they <strong>are cored and sliced</strong> into pieces."
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               STAGE 7: FINAL CHAMPIONS PODIUM & IELTS HOMEWORK SUMMARY
+               =============================================================== -->
+          <div id="stage-panel-7" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm animate-pop">
+            <div class="text-center mb-6">
+              <span class="inline-block text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-100 text-amber-900 mb-2">
+                80-Minute Lesson Complete!
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">🏆 IELTS Canning Factory Podium</h2>
+              <p class="text-sm text-slate-600 mt-1">
+                "Great work, all three of you. You described a 14-stage factory process in accurate academic English today!"
+              </p>
+            </div>
+
+            <!-- 3-Student Podium (2nd - 1st - 3rd visual layout) -->
+            <div id="final-podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end max-w-3xl mx-auto mb-8 pt-2">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Homework & Next Lesson Summary Card (Printable) -->
+            <div class="bg-[#FAF8F5] rounded-2xl p-5 border-2 border-stone-200 max-w-3xl mx-auto mb-6">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-extrabold text-base text-slate-900">📚 Homework &amp; Next Lesson Checklist</h3>
+                <button onclick="window.print()" class="no-print text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-slate-700 cursor-pointer">
+                  🖨️ Print / Save Summary
+                </button>
+              </div>
+              <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc pl-5">
+                <li><strong>Write Body Paragraph 2 (Stages 9–14):</strong> At least 4 sentences (Canning → Sealing → Cooking/sterilizing → Labelling → Storage → Despatch) in Workbook Module 1E Step 4.</li>
+                <li><strong>Workbook Practice:</strong> Complete Exercises <strong>1B.1–1B.3</strong> (vocabulary &amp; word forms) and <strong>1C.3–1C.4</strong> (prepositions &amp; error correction).</li>
+                <li><strong>14-Stage Memory Drill:</strong> Memorize all 14 stages in order (especially Row 2 right-to-left) for next lesson's opening Card Race!</li>
+                <li><strong>Stretch Challenge (Module 1F):</strong> Combine all 4 paragraphs into a full 150+ word Task 1 answer in 20 minutes.</li>
+              </ul>
+            </div>
+
+            <div id="podium-teacher-reset" class="hidden no-print text-center">
+              <button id="btn-restart-lesson" class="px-6 py-3 rounded-2xl bg-[#4D7C0F] hover:bg-[#3F6212] text-white font-bold text-sm shadow-md transition cursor-pointer">
+                🔄 Reset Classroom for New Trio
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ===================================================================
+             RIGHT SIDEBAR: COLLAPSIBLE TEACHER TELEPROMPTER / STUDENT ROLE CARD
+             =================================================================== -->
+        <aside id="side-panel-col" class="lg:col-span-4 flex flex-col gap-5">
+
+          <!-- TEACHER LIVE TELEPROMPTER -->
+          <div id="teacher-teleprompter-card" class="hidden bg-slate-900 text-white rounded-3xl p-6 shadow-xl border border-slate-800 sticky top-24">
+            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-lime-400 animate-pulse"></span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-lime-300">Live Teacher Script</span>
+              </div>
+              <span id="tp-stage-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-800 text-slate-300">Lobby</span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400 block mb-1">🎯 Stage Objective</span>
+                <p id="tp-objective" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+              </div>
+
+              <div class="bg-slate-800/90 rounded-2xl p-4 border border-slate-700">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-lime-400 block mb-1.5">🎙️ Say Out Loud:</span>
+                <p id="tp-say-script" class="text-sm font-medium text-white leading-relaxed italic"></p>
+              </div>
+
+              <div class="bg-amber-950/50 rounded-xl p-3.5 border border-amber-800/60">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block mb-1">👀 Watch For &amp; Trio Tip:</span>
+                <p id="tp-watch-tip" class="text-xs text-amber-100 leading-relaxed"></p>
+              </div>
+
+              <!-- Quick Teacher Bonus Award Buttons -->
+              <div class="pt-3 border-t border-slate-800">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-2">⚡ Quick Spoken-English Bonus (+10 pts)</span>
+                <div id="tp-quick-award-btns" class="grid grid-cols-3 gap-2">
+                  <!-- Populated with 3 student buttons -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDENT ROLE & WORKBOOK COMPANION CARD -->
+          <div id="student-companion-card" class="hidden bg-white rounded-3xl p-6 border border-stone-200 shadow-sm sticky top-24">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-stone-100">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Your Student Profile</span>
+                <h3 id="stu-side-name" class="font-extrabold text-xl text-slate-900">Student</h3>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Points</span>
+                <span id="stu-side-score" class="font-mono-code text-2xl font-extrabold text-[#4D7C0F]">0</span>
+              </div>
+            </div>
+
+            <!-- Rotating Trio Role Badge -->
+            <div class="bg-lime-50 border border-lime-200 rounded-2xl p-4 mb-4">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#3F6212] block">Current Trio Role (Rotates Each Stage)</span>
+              <div id="stu-side-role" class="font-extrabold text-lg text-slate-900 mt-0.5">📖 Reader</div>
+              <p id="stu-side-role-desc" class="text-xs text-slate-600 mt-1">Read prompts and sentences aloud clearly for your team.</p>
+            </div>
+
+            <!-- Mini Cheat Sheet -->
+            <div class="bg-[#FAF8F5] rounded-2xl p-4 border border-stone-200 text-xs space-y-2">
+              <div class="font-extrabold text-slate-800 uppercase tracking-wider text-[10px]">IELTS Task 1 Golden Rules</div>
+              <p class="text-slate-600">• Use <strong>Passive Voice</strong>: <em>is / are + past participle</em>.</p>
+              <p class="text-slate-600">• Vary linkers: <em>To begin with, Once, Subsequently, Finally</em>.</p>
+              <p class="text-slate-600">• Row 2 goes <strong>Right → Left</strong> (Stages 6 to 9).</p>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC & FIREBASE FIRESTORE REALTIME SYNC
+       ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // -------------------------------------------------------------------------
+    // 1. AUDIO SYNTHESIZER (Tone.js - Zero External Sound URLs)
+    // -------------------------------------------------------------------------
+    let audioEnabled = true;
+    let synth = null;
+
+    function playSound(type) {
+      if (!audioEnabled) return;
+      try {
+        if (!synth && typeof Tone !== 'undefined') {
+          synth = new Tone.PolySynth(Tone.Synth).toDestination();
+          synth.volume.value = -12;
+        }
+        if (!synth) return;
+        if (Tone.context.state !== 'running') Tone.start();
+        const now = Tone.now();
+        if (type === 'join') synth.triggerAttackRelease(['C5', 'E5'], '16n', now);
+        else if (type === 'point') synth.triggerAttackRelease(['E5', 'G5', 'B5'], '16n', now);
+        else if (type === 'step') synth.triggerAttackRelease(['D5', 'A5'], '16n', now);
+        else if (type === 'warn') synth.triggerAttackRelease(['C3', 'B2'], '8n', now);
+        else if (type === 'win') synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n', now);
+      } catch (e) { /* Ignore prior to user gesture */ }
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. TOAST NOTIFICATIONS (Replaces alert / confirm)
+    // -------------------------------------------------------------------------
+    function showToast(msg, variant = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const palette = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-[#4D7C0F] text-white border-lime-500',
+        warning: 'bg-amber-600 text-white border-amber-400',
+        error: 'bg-rose-600 text-white border-rose-400'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-lg text-xs sm:text-sm font-bold animate-pop ${palette[variant] || palette.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. FIREBASE INITIALIZATION (Rules 1, 2, 3 Compliant)
+    // -------------------------------------------------------------------------
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'ielts-canning-factory';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let firebaseReady = false;
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') return;
+        const cfg = JSON.parse(__firebase_config);
+        const app = initializeApp(cfg);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        firebaseReady = Boolean(currentUser && db);
+      } catch (err) {
+        console.warn('Firebase init fallback:', err);
+        firebaseReady = false;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. CURRICULUM CONSTANTS (Exact 14 Stages, Prompts, Scripts & Roles)
+    // -------------------------------------------------------------------------
+    const STAGES_14 = [
+      { num: 1, name: 'Hand picking', passive: 'are picked by hand' },
+      { num: 2, name: 'Transporting', passive: 'are transported by lorry' },
+      { num: 3, name: 'Washing', passive: 'are washed / rinsed' },
+      { num: 4, name: 'Quality checking', passive: 'are inspected for defects' },
+      { num: 5, name: 'Cold storing', passive: 'are chilled in a cold store' },
+      { num: 6, name: 'Weighing/grading', passive: 'are weighed and graded' },
+      { num: 7, name: 'Peeling', passive: 'are peeled' },
+      { num: 8, name: 'Coring/slicing', passive: 'are cored and sliced' },
+      { num: 9, name: 'Canning', passive: 'are put into metal cans' },
+      { num: 10, name: 'Sealing', passive: 'are tightly sealed' },
+      { num: 11, name: 'Cooking/sterilizing', passive: 'are cooked and sterilised' },
+      { num: 12, name: 'Labelling', passive: 'are labelled' },
+      { num: 13, name: 'Storage', passive: 'are stored in a warehouse' },
+      { num: 14, name: 'Despatch', passive: 'are dispatched to shops' }
+    ];
+
+    const TRIO_ROLES = [
+      { title: '📖 Reader', desc: 'Reads prompts, instructions, and completed sentences aloud clearly.' },
+      { title: '🔍 Checker', desc: 'Checks passive verbs (is/are + p.p.), spelling, and copied words.' },
+      { title: '✍️ Scribe', desc: 'Leads typing/drafting for group responses and relay segments.' }
+    ];
+
+    const WARMUP_WORDS = ['First,', 'Next,', 'Then,', 'After that,', 'Finally,'];
+
+    const LINKIT_PROMPTS = [
+      {
+        label: 'Prompt 1 of 4',
+        prompt: 'Join "Washing" + "Quality checking" using "Once"',
+        sample: 'Once the pears have been washed, they are checked for quality.'
+      },
+      {
+        label: 'Prompt 2 of 4',
+        prompt: 'Join "Weighing/grading" + "Canning" using "Before"',
+        sample: 'Before they are canned, the pears are weighed, graded, peeled and sliced.'
+      },
+      {
+        label: 'Prompt 3 of 4',
+        prompt: 'Join "Sealing" + "Cooking/sterilizing" using "Subsequently" or "in order to"',
+        sample: 'Subsequently, the sealed cans are cooked and sterilised in order to kill bacteria.'
+      },
+      {
+        label: 'Prompt 4 of 4',
+        prompt: 'Join "Storage" + "Despatch" using ", from where"',
+        sample: 'Finally, the cans are stored in a warehouse, from where they are dispatched to shops.'
+      }
+    ];
+
+    const BOT_STUDENTS = [
+      { id: 'bot_an', name: 'An' },
+      { id: 'bot_binh', name: 'Binh' },
+      { id: 'bot_chi', name: 'Chi' }
+    ];
+
+    const STAGE_DURATIONS_SEC = {
+      0: 0,
+      1: 10 * 60, // Warm-up 10m
+      2: 15 * 60, // Stage 1 15m
+      3: 10 * 60, // Stage 2 10m
+      4: 15 * 60, // Stage 3 15m
+      5: 15 * 60, // Stage 4 15m
+      6: 15 * 60, // Stage 5 15m
+      7: 0
+    };
+
+    function getTeacherScript(room) {
+      const s = room?.students || [];
+      const a = s[0]?.name || 'Student A';
+      const b = s[1]?.name || 'Student B';
+      const c = s[2]?.name || 'Student C';
+      const st = room?.stage ?? 0;
+
+      const scripts = {
+        0: {
+          badge: 'Lobby • Setup',
+          obj: 'Seat 3 students in a horseshoe and assign rotating Trio Roles (Reader, Checker, Scribe).',
+          say: `"Hello ${a}, ${b}, and ${c}! Welcome to our IELTS Task 1 Process Arena. Check your rotating Trio Role on your card—we'll rotate roles every stage!"`,
+          watch: 'Aim to talk <30% of the lesson. Ask, wait 5 full seconds, then correct.'
+        },
+        1: {
+          badge: 'Warm-Up • 10m',
+          obj: 'Get all 3 students speaking in sequence using instant noodles, then switch to Passive Voice.',
+          say: room?.wuRound === 2
+            ? `"Round 2! Do it again WITHOUT the word 'you'. Start with the water: 'First, the water is boiled.' ${a}, you're next!"`
+            : `"How do you make instant noodles? Let's build the recipe one step each. I start: 'First, you boil the water.' ${a}, say the next step using a DIFFERENT word from the board!"`,
+          watch: 'Watch for "First, you putting..." and repeating "and then". Fix errors AFTER the round, not during!'
+        },
+        2: {
+          badge: 'Stage 1 • 15m',
+          obj: 'Students say & spell all 14 stages, convert nouns to plural passive, and win the 14-Card Race.',
+          say: `"Click '20s Predict Peek'! What food is this? Factory or by hand? How many stages? Now drill: PEE-ling, KOR-ing, GRAY-ding, STE-ruh-lie-zing, dih-SPATCH. Then race the 14 cards with the diagram CLOSED!"`,
+          watch: 'Students often reverse Row 2 (6–9). Ask: "Which way do the arrows point on the middle row? To the LEFT!"'
+        },
+        3: {
+          badge: 'Stage 2 • 10m',
+          obj: 'See the big picture before writing: linear vs cycle, temperature extremes, and the 8|9 split.',
+          say: `"Before we write, we think like examiners. Where does the process change from preparing the fruit to packaging and delivering it? Click the exact line between Stage 8 and Stage 9!"`,
+          watch: 'Check: Each student says "It is a linear process with 14 stages, from hand picking to despatch."'
+        },
+        4: {
+          badge: 'Stage 3 • 15m',
+          obj: 'Produce accurate Present Simple & Present Perfect Passive sentences with varied sequence linkers.',
+          say: `"Examiners hate 'and then, and then'. Let's play Link It! Join the two stages on screen using a passive verb (is/are + past participle) and the target linker."`,
+          watch: 'If students forget "be", chant rhythmically: "are– picked, are– washed, are– peeled"!'
+        },
+        5: {
+          badge: 'Stage 4 • 15m',
+          obj: 'Write a paraphrased Introduction (zero copied prompt words) and identify the Band 8+ Overview.',
+          say: `"We NEVER copy the prompt! Replace 'shows' with 'illustrates' and 'canned' with 'tinned'. Write your own Introduction—the system will highlight any copied words in red!"`,
+          watch: 'Common traps: copying "process by which pears are canned" or adding opinions like "this is a good way".'
+        },
+        6: {
+          badge: 'Stage 5 • 15m',
+          obj: 'Write Body Paragraph 1 (Stages 1–8) as a 3-student relay, then review with Two Stars & a Wish.',
+          say: `"Team Relay! ${a} writes Stages 1–3, passes the baton to ${b} for Stages 4–6, and ${c} finishes Stages 7–8. Use passive verbs, different linkers, and 'which' or 'where'!"`,
+          watch: 'Walk around and prompt with questions ("Which sequence word haven’t we used?")—never write for them!'
+        },
+        7: {
+          badge: 'Podium • Wrap-Up',
+          obj: 'Celebrate podium champions and assign Body Paragraph 2 (Stages 9–14) for homework.',
+          say: `"Quick check: How many paragraphs in a process essay? (4!) Most important grammar? (Passive!) Great work, all three of you—see you next time for the card race!"`,
+          watch: 'Remind students to print/save their Homework Checklist (Body 2 + Workbook 1B & 1C).'
+        }
+      };
+      return scripts[st] || scripts[0];
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. LOCAL STATE & FIRESTORE SYNC HELPERS
+    // -------------------------------------------------------------------------
+    const state = {
+      role: null, // 'teacher' | 'student'
+      roomCode: null,
+      studentId: null,
+      isDemo: false,
+      unsub: null,
+      room: null,
+      teleprompterOpen: true,
+      s1SubTab: 'vocab', // 'vocab' | 'race'
+      myRaceSelection: [], // array of stage numbers 1..14
+      shuffledPool: [],
+      clockInterval: null,
+      peekInterval: null,
+      botTimer: null,
+      confettiDone: false
+    };
+
+    function getRoomRef(code) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
+    }
+
+    function makeCode() {
+      const words = ['PEAR', 'CANS', 'RIPE', 'STEM', 'TINS', 'SORT'];
+      if (Math.random() < 0.45) return words[Math.floor(Math.random() * words.length)];
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+      let out = '';
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    async function mutateRoom(fn) {
+      if (!state.room) return;
+      if (state.isDemo) {
+        const copy = JSON.parse(JSON.stringify(state.room));
+        fn(copy);
+        state.room = copy;
+        renderAll(copy);
+        triggerDemoBotIfNeeded(copy);
+        return;
+      }
+      if (!firebaseReady || !currentUser) {
+        showToast('Offline—use Solo Demo Mode to test without cloud sync.', 'warning');
+        return;
+      }
+      try {
+        const ref = getRoomRef(state.roomCode);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) return;
+        const fresh = snap.data();
+        fn(fresh);
+        await setDoc(ref, fresh);
+      } catch (err) {
+        console.error('Sync error:', err);
+        showToast('Sync hiccup—retrying...', 'error');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. ROOM CREATION, JOINING & SOLO DEMO MODE
+    // -------------------------------------------------------------------------
+    function buildInitialRoom(code, initialStudents = []) {
+      return {
+        code,
+        stage: 0, // 0=Lobby, 1=Warmup, 2=Stage1, 3=Stage2, 4=Stage3, 5=Stage4, 6=Stage5, 7=Podium
+        stageEndsAt: null,
+        diagramVis: 'hidden', // 'hidden' | 'preview20' | 'full'
+        previewEndsAt: null,
+        students: initialStudents,
+        // Warm-up state
+        wuRound: 1,
+        wuUsedWords: ['First,'],
+        wuTurnIndex: 0,
+        wuSteps: [
+          { author: 'Teacher', text: 'First, you boil the water.', round: 1 }
+        ],
+        // Stage 1 Race state
+        raceResults: {}, // { [studentId]: { accuracy, timeSec, snakeTrap } }
+        // Stage 2 Split state
+        splitAnswers: {}, // { [studentId]: '8|9' }
+        // Stage 3 Link It state
+        linkItIndex: 0,
+        linkItSubmissions: [], // { id, studentId, name, promptIdx, text, valid }
+        // Stage 4 Intro & Overview state
+        s4Intros: {}, // { [studentId]: { name, text, copiedCount } }
+        s4OverviewChoice: {}, // { [studentId]: 'A' }
+        // Stage 5 Relay state
+        relayLegs: ['', '', ''], // index 0 (1-3), 1 (4-6), 2 (7-8)
+        relayAuthors: ['', '', ''],
+        createdAt: Date.now()
+      };
+    }
+
+    async function createPrivateRoom() {
+      const code = makeCode();
+      const initial = buildInitialRoom(code, []);
+
+      if (!firebaseReady || !currentUser) {
+        showToast('Cloud server unavailable—starting Solo Demo Mode!', 'warning');
+        launchSoloDemo();
+        return;
+      }
+      try {
+        await setDoc(getRoomRef(code), initial);
+        state.role = 'teacher';
+        state.roomCode = code;
+        state.isDemo = false;
+        connectToRoom(code);
+        playSound('join');
+        showToast(`Private Room ${code} created!`, 'success');
+      } catch (e) {
+        console.error(e);
+        launchSoloDemo();
+      }
+    }
+
+    async function joinPrivateRoom() {
+      const code = document.getElementById('input-join-code').value.trim().toUpperCase();
+      const name = document.getElementById('input-student-name').value.trim();
+      if (code.length !== 4) {
+        showToast('Enter the 4-letter Room Code from your teacher.', 'warning');
+        playSound('warn');
+        return;
+      }
+      if (!name) {
+        showToast('Enter your first name!', 'warning');
+        playSound('warn');
+        return;
+      }
+      if (!firebaseReady || !currentUser) {
+        showToast('Cloud server offline. Try Solo Demo Mode on the landing screen!', 'error');
+        return;
+      }
+
+      try {
+        const ref = getRoomRef(code);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          showToast(`Room "${code}" does not exist.`, 'error');
+          playSound('warn');
+          return;
+        }
+        const room = snap.data();
+        const students = room.students || [];
+        const uid = currentUser.uid;
+        const found = students.find(s => s.id === uid);
+        if (!found && students.length >= 3) {
+          showToast('All 3 horseshoe seats are full!', 'error');
+          playSound('warn');
+          return;
+        }
+        if (!found) {
+          students.push({
+            id: uid,
+            name,
+            seat: students.length + 1,
+            score: 0,
+            isBot: false,
+            badges: []
+          });
+          await updateDoc(ref, { students });
+        }
+        state.role = 'student';
+        state.roomCode = code;
+        state.studentId = uid;
+        state.isDemo = false;
+        connectToRoom(code);
+        playSound('join');
+        showToast(`Joined Room ${code}!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not join room.', 'error');
+      }
+    }
+
+    function launchSoloDemo() {
+      const bots = BOT_STUDENTS.map((b, i) => ({
+        id: b.id,
+        name: b.name,
+        seat: i + 1,
+        score: 0,
+        isBot: true,
+        badges: []
+      }));
+      state.role = 'teacher';
+      state.roomCode = 'PEAR';
+      state.isDemo = true;
+      state.confettiDone = false;
+      state.room = buildInitialRoom('PEAR', bots);
+      initShuffledPool();
+      enterClassroomShell();
+      renderAll(state.room);
+      playSound('join');
+      showToast('Solo Demo Mode ready! 3 AI students (An, Binh, Chi) are seated.', 'success');
+    }
+
+    function connectToRoom(code) {
+      if (state.unsub) state.unsub();
+      state.confettiDone = false;
+      initShuffledPool();
+      enterClassroomShell();
+
+      state.unsub = onSnapshot(getRoomRef(code), (snap) => {
+        if (!snap.exists()) {
+          showToast('Room closed by host.', 'info');
+          leaveClassroomShell();
+          return;
+        }
+        state.room = snap.data();
+        renderAll(state.room);
+      });
+    }
+
+    function enterClassroomShell() {
+      document.getElementById('view-landing').classList.add('hidden');
+      document.getElementById('view-classroom').classList.remove('hidden');
+      document.getElementById('header-room-controls').classList.remove('hidden');
+      document.getElementById('header-room-code').textContent = state.roomCode;
+
+      const isTeacher = state.role === 'teacher';
+      document.getElementById('demo-mode-pill').classList.toggle('hidden', !state.isDemo);
+      document.getElementById('teacher-diagram-toggle-group').classList.toggle('hidden', !isTeacher);
+      document.getElementById('btn-toggle-teleprompter').classList.toggle('hidden', !isTeacher);
+      document.getElementById('teacher-teleprompter-card').classList.toggle('hidden', !isTeacher);
+      document.getElementById('student-companion-card').classList.toggle('hidden', isTeacher);
+
+      const rolePill = document.getElementById('header-role-pill');
+      rolePill.textContent = isTeacher ? 'TEACHER HOST' : 'STUDENT';
+      rolePill.className = isTeacher
+        ? 'text-[11px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-xl bg-[#4D7C0F] text-white'
+        : 'text-[11px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-xl bg-amber-600 text-white';
+    }
+
+    function leaveClassroomShell() {
+      if (state.unsub) state.unsub();
+      clearInterval(state.clockInterval);
+      clearInterval(state.peekInterval);
+      clearTimeout(state.botTimer);
+      state.room = null;
+      state.role = null;
+      state.isDemo = false;
+
+      document.getElementById('view-classroom').classList.add('hidden');
+      document.getElementById('header-room-controls').classList.add('hidden');
+      document.getElementById('view-landing').classList.remove('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. DEMO AI BOT SIMULATION (Automates An, Binh & Chi in Solo Demo!)
+    // -------------------------------------------------------------------------
+    function triggerDemoBotIfNeeded(room) {
+      if (!state.isDemo) return;
+      clearTimeout(state.botTimer);
+
+      // Stage 1: Warm-up Chain
+      if (room.stage === 1 && room.students.length > 0) {
+        const active = room.students[room.wuTurnIndex % room.students.length];
+        if (active && active.isBot && room.wuSteps.filter(s => s.round === room.wuRound).length < 5) {
+          state.botTimer = setTimeout(() => {
+            mutateRoom((r) => {
+              if (r.stage !== 1) return;
+              const stu = r.students[r.wuTurnIndex % r.students.length];
+              if (!stu || !stu.isBot) return;
+              const avail = WARMUP_WORDS.find(w => !r.wuUsedWords.includes(w)) || 'Then,';
+              const activeSamples = [
+                'you open the noodle packet and take out the seasoning.',
+                'you put the noodles into the boiling water for three minutes.',
+                'you pour the soup base into a bowl and stir well.',
+                'you serve the hot noodles with chopsticks!'
+              ];
+              const passiveSamples = [
+                'the noodle packet is opened and placed into the pot.',
+                'the noodles are cooked in boiling water for three minutes.',
+                'the flavouring powder is added and stirred thoroughly.',
+                'the hot noodles are served in a bowl!'
+              ];
+              const pool = r.wuRound === 2 ? passiveSamples : activeSamples;
+              const body = pool[(r.wuSteps.length - 1) % pool.length];
+              r.wuUsedWords.push(avail);
+              r.wuSteps.push({ author: stu.name, text: `${avail} ${body}`, round: r.wuRound });
+              stu.score = (stu.score || 0) + 15;
+              r.wuTurnIndex = (r.wuTurnIndex + 1) % r.students.length;
+              playSound('point');
+            });
+          }, 1800);
+        }
+      }
+
+      // Stage 2: 14-Card Race Bots
+      if (room.stage === 2) {
+        const unFinishedBot = room.students.find(s => s.isBot && !room.raceResults[s.id]);
+        if (unFinishedBot) {
+          state.botTimer = setTimeout(() => {
+            mutateRoom((r) => {
+              if (r.stage !== 2 || r.raceResults[unFinishedBot.id]) return;
+              const acc = unFinishedBot.id === 'bot_an' ? 14 : unFinishedBot.id === 'bot_binh' ? 13 : 12;
+              const pts = acc * 2 + 5;
+              r.raceResults[unFinishedBot.id] = { accuracy: acc, timeSec: 24, snakeTrap: acc < 14 };
+              const target = r.students.find(st => st.id === unFinishedBot.id);
+              if (target) target.score = (target.score || 0) + pts;
+              playSound('point');
+            });
+          }, 2200);
+        }
+      }
+
+      // Stage 3: 8|9 Split Bots
+      if (room.stage === 3) {
+        const unAnsweredBot = room.students.find(s => s.isBot && !room.splitAnswers[s.id]);
+        if (unAnsweredBot) {
+          state.botTimer = setTimeout(() => {
+            mutateRoom((r) => {
+              if (r.stage !== 3 || r.splitAnswers[unAnsweredBot.id]) return;
+              r.splitAnswers[unAnsweredBot.id] = '8|9';
+              const target = r.students.find(st => st.id === unAnsweredBot.id);
+              if (target) target.score = (target.score || 0) + 20;
+              playSound('point');
+            });
+          }, 1500);
+        }
+      }
+
+      // Stage 4: Link-It Bots
+      if (room.stage === 4) {
+        const idx = room.linkItIndex || 0;
+        const botWithoutSub = room.students.find(s => s.isBot && !room.linkItSubmissions.some(sub => sub.studentId === s.id && sub.promptIdx === idx));
+        if (botWithoutSub) {
+          state.botTimer = setTimeout(() => {
+            mutateRoom((r) => {
+              if (r.stage !== 4 || (r.linkItIndex || 0) !== idx) return;
+              if (r.linkItSubmissions.some(sub => sub.studentId === botWithoutSub.id && sub.promptIdx === idx)) return;
+              const sample = LINKIT_PROMPTS[idx]?.sample || 'Once the pears have been washed, they are inspected.';
+              r.linkItSubmissions.unshift({
+                id: Date.now(),
+                studentId: botWithoutSub.id,
+                name: botWithoutSub.name,
+                promptIdx: idx,
+                text: sample,
+                valid: true
+              });
+              const target = r.students.find(st => st.id === botWithoutSub.id);
+              if (target) target.score = (target.score || 0) + 20;
+              playSound('point');
+            });
+          }, 1900);
+        }
+      }
+
+      // Stage 5: Paraphrase Intro Bots
+      if (room.stage === 5) {
+        const botNoIntro = room.students.find(s => s.isBot && !room.s4Intros[s.id]);
+        if (botNoIntro) {
+          state.botTimer = setTimeout(() => {
+            const samples = {
+              bot_an: 'The diagram illustrates the sequence of stages involved in producing tinned pears on an industrial scale.',
+              bot_binh: 'The flow chart outlines the fourteen steps required to preserve fresh pears in metal tins in a processing plant.',
+              bot_chi: 'The illustration depicts how ripe pears are transformed into tinned fruit through a linear manufacturing procedure.'
+            };
+            mutateRoom((r) => {
+              if (r.stage !== 5 || r.s4Intros[botNoIntro.id]) return;
+              r.s4Intros[botNoIntro.id] = {
+                name: botNoIntro.name,
+                text: samples[botNoIntro.id] || samples.bot_an,
+                copiedCount: 0
+              };
+              const target = r.students.find(st => st.id === botNoIntro.id);
+              if (target) target.score = (target.score || 0) + 25;
+              playSound('point');
+            });
+          }, 1800);
+        }
+      }
+
+      // Stage 6: Relay Legs Bots
+      if (room.stage === 6) {
+        const nextEmptyLeg = room.relayLegs.findIndex(txt => !txt);
+        if (nextEmptyLeg !== -1) {
+          const authorStu = room.students[nextEmptyLeg % Math.max(1, room.students.length)];
+          if (authorStu && authorStu.isBot) {
+            state.botTimer = setTimeout(() => {
+              const legText = [
+                'To begin with, ripe pears are picked by hand and transported to the factory, where they are washed.',
+                'Next, the fruit is inspected for quality and kept in a cold store at a low temperature before being weighed and graded.',
+                'Finally, once the pears have been peeled, they are cored and sliced into pieces.'
+              ];
+              mutateRoom((r) => {
+                if (r.stage !== 6 || r.relayLegs[nextEmptyLeg]) return;
+                r.relayLegs[nextEmptyLeg] = legText[nextEmptyLeg];
+                r.relayAuthors[nextEmptyLeg] = authorStu.name;
+                const target = r.students.find(st => st.id === authorStu.id);
+                if (target) target.score = (target.score || 0) + 25;
+                playSound('point');
+              });
+            }, 2200);
+          }
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. MASTER RENDERING ENGINE
+    // -------------------------------------------------------------------------
+    function renderAll(room) {
+      if (!room) return;
+      const isTeacher = state.role === 'teacher';
+      const students = room.students || [];
+
+      // 1. Update Stepper Buttons
+      document.querySelectorAll('.stage-step-btn').forEach(btn => {
+        const idx = Number(btn.dataset.jump);
+        if (idx === room.stage) {
+          btn.className = 'stage-step-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap bg-[#4D7C0F] text-white shadow-2xs transition cursor-pointer';
+        } else if (idx < room.stage) {
+          btn.className = 'stage-step-btn px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-lime-100 text-[#3F6212] transition cursor-pointer';
+        } else {
+          btn.className = 'stage-step-btn px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-stone-100 text-slate-500 hover:bg-stone-200 transition cursor-pointer';
+        }
+      });
+
+      // 2. Top Trio Scores
+      const scoreStrip = document.getElementById('top-trio-scores');
+      scoreStrip.innerHTML = students.map((s, idx) => {
+        const roleObj = TRIO_ROLES[(idx + room.stage) % 3];
+        return `
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-stone-100 border border-stone-200 text-xs font-bold" title="${roleObj.title}">
+            <span class="text-slate-800">${escapeHtml(s.name)}</span>
+            <span class="font-mono-code text-[#4D7C0F] font-extrabold">${s.score || 0}</span>
+          </div>
+        `;
+      }).join('');
+
+      // 3. Stage Countdown Clock
+      updateGlobalClock(room);
+
+      // 4. Snake Diagram Visibility
+      renderDiagramVisibility(room, isTeacher);
+
+      // 5. Sidebar (Teacher Teleprompter vs Student Role Card)
+      if (isTeacher) {
+        const tp = getTeacherScript(room);
+        document.getElementById('tp-stage-badge').textContent = tp.badge;
+        document.getElementById('tp-objective').textContent = tp.obj;
+        document.getElementById('tp-say-script').textContent = tp.say;
+        document.getElementById('tp-watch-tip').textContent = tp.watch;
+
+        const awardContainer = document.getElementById('tp-quick-award-btns');
+        awardContainer.innerHTML = students.map(s => `
+          <button onclick="window.teacherQuickBonus('${s.id}')" class="px-2 py-2 rounded-xl bg-slate-800 hover:bg-[#4D7C0F] text-white text-xs font-bold transition truncate cursor-pointer">
+            +10 ${escapeHtml(s.name)}
+          </button>
+        `).join('');
+      } else {
+        const meIdx = students.findIndex(s => s.id === state.studentId);
+        if (meIdx !== -1) {
+          const me = students[meIdx];
+          const myRole = TRIO_ROLES[(meIdx + room.stage) % 3];
+          document.getElementById('stu-side-name').textContent = me.name;
+          document.getElementById('stu-side-score').textContent = me.score || 0;
+          document.getElementById('stu-side-role').textContent = myRole.title;
+          document.getElementById('stu-side-role-desc').textContent = myRole.desc;
+        }
+      }
+
+      // 6. Show Active Stage Panel (0..7)
+      for (let i = 0; i <= 7; i++) {
+        const panel = document.getElementById(`stage-panel-${i}`);
+        if (panel) panel.classList.toggle('hidden', room.stage !== i);
+      }
+
+      if (room.stage === 0) renderStage0Lobby(room, isTeacher);
+      else if (room.stage === 1) renderStage1Warmup(room, isTeacher);
+      else if (room.stage === 2) renderStage2VocabRace(room, isTeacher);
+      else if (room.stage === 3) renderStage3ReadDiagram(room, isTeacher);
+      else if (room.stage === 4) renderStage4LinkIt(room, isTeacher);
+      else if (room.stage === 5) renderStage5IntroOverview(room, isTeacher);
+      else if (room.stage === 6) renderStage6Relay(room, isTeacher);
+      else if (room.stage === 7) renderStage7Podium(room, isTeacher);
+    }
+
+    function updateGlobalClock(room) {
+      const box = document.getElementById('stage-clock-box');
+      const txt = document.getElementById('stage-clock-text');
+      clearInterval(state.clockInterval);
+      if (room.stage >= 1 && room.stage <= 6 && room.stageEndsAt) {
+        box.classList.remove('hidden');
+        const tick = () => {
+          const leftSec = Math.max(0, Math.ceil((room.stageEndsAt - Date.now()) / 1000));
+          const m = String(Math.floor(leftSec / 60)).padStart(2, '0');
+          const s = String(leftSec % 60).padStart(2, '0');
+          txt.textContent = `${m}:${s}`;
+        };
+        tick();
+        state.clockInterval = setInterval(tick, 500);
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function renderDiagramVisibility(room, isTeacher) {
+      const wrapper = document.getElementById('snake-diagram-wrapper');
+      const modeBadge = document.getElementById('diagram-mode-badge');
+      const peekPill = document.getElementById('preview-countdown-pill');
+      const peekSec = document.getElementById('preview-sec-left');
+
+      // Highlight active toggle button for teacher
+      if (isTeacher) {
+        document.querySelectorAll('.diag-vis-btn').forEach(b => {
+          const active = b.dataset.vis === room.diagramVis;
+          b.className = active
+            ? 'diag-vis-btn px-2.5 py-1 rounded-lg bg-[#4D7C0F] text-white transition cursor-pointer'
+            : 'diag-vis-btn px-2.5 py-1 rounded-lg text-slate-600 hover:bg-stone-200 transition cursor-pointer';
+        });
+      }
+
+      clearInterval(state.peekInterval);
+      if (room.diagramVis === 'hidden') {
+        wrapper.classList.add('hidden');
+        peekPill.classList.add('hidden');
+      } else if (room.diagramVis === 'preview20') {
+        wrapper.classList.remove('hidden');
+        modeBadge.textContent = '20-Second Predict Preview';
+        peekPill.classList.remove('hidden');
+        const updatePeek = () => {
+          const left = Math.max(0, Math.ceil(((room.previewEndsAt || 0) - Date.now()) / 1000));
+          peekSec.textContent = left;
+          if (left === 0 && isTeacher) {
+            mutateRoom(r => { r.diagramVis = 'hidden'; });
+          }
+        };
+        updatePeek();
+        state.peekInterval = setInterval(updatePeek, 300);
+      } else {
+        wrapper.classList.remove('hidden');
+        modeBadge.textContent = 'Full Snake Diagram';
+        peekPill.classList.add('hidden');
+      }
+    }
+
+    // --- STAGE 0: LOBBY ---
+    function renderStage0Lobby(room, isTeacher) {
+      document.getElementById('lobby-code-big').textContent = room.code;
+      const students = room.students || [];
+      document.getElementById('lobby-count').textContent = students.length;
+      document.getElementById('btn-fill-bots').classList.toggle('hidden', !(isTeacher && students.length < 3));
+
+      const grid = document.getElementById('horseshoe-grid');
+      let html = '';
+      for (let i = 0; i < 3; i++) {
+        const s = students[i];
+        const role = TRIO_ROLES[i];
+        if (s) {
+          html += `
+            <div class="rounded-2xl p-5 bg-lime-50/70 border-2 border-[#4D7C0F] flex flex-col items-center text-center animate-pop">
+              <div class="w-12 h-12 rounded-2xl bg-[#4D7C0F] text-white font-extrabold text-xl flex items-center justify-center mb-2">
+                ${escapeHtml(s.name.charAt(0).toUpperCase())}
+              </div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#3F6212]">Seat #${i + 1}</span>
+              <h4 class="font-extrabold text-lg text-slate-900">${escapeHtml(s.name)}</h4>
+              <span class="mt-1.5 text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white border border-lime-300 text-slate-800">
+                ${role.title}
+              </span>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="rounded-2xl p-5 bg-[#FAF8F5] border-2 border-dashed border-stone-300 flex flex-col items-center justify-center text-center min-h-[155px]">
+              <span class="text-xs font-extrabold text-slate-400">Horseshoe Seat #${i + 1}</span>
+              <span class="text-[11px] text-slate-400 mt-1">Starting Role: ${role.title}</span>
+            </div>
+          `;
+        }
+      }
+      grid.innerHTML = html;
+
+      document.getElementById('lobby-teacher-footer').classList.toggle('hidden', !isTeacher);
+      document.getElementById('lobby-student-footer').classList.toggle('hidden', isTeacher);
+    }
+
+    // --- STAGE 1: WARM-UP (INSTANT NOODLES) ---
+    function renderStage1Warmup(room, isTeacher) {
+      document.getElementById('btn-wu-switch-round2').classList.toggle('hidden', !(isTeacher && room.wuRound === 1));
+      document.getElementById('btn-to-stage-1').classList.toggle('hidden', !isTeacher);
+      document.getElementById('btn-wu-reset-words').classList.toggle('hidden', !isTeacher);
+
+      const isR2 = room.wuRound === 2;
+      document.getElementById('wu-round-badge').textContent = isR2
+        ? 'Round 2: Passive Voice (No "YOU"!)'
+        : 'Round 1: Active Voice Chain';
+      document.getElementById('wu-passive-banner').classList.toggle('hidden', !isR2);
+
+      // Word bank
+      const used = room.wuUsedWords || [];
+      document.getElementById('wu-word-bank').innerHTML = WARMUP_WORDS.map(w => {
+        const isUsed = used.includes(w);
+        return `
+          <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold border ${
+            isUsed
+              ? 'bg-stone-200 border-stone-300 text-slate-400 line-through'
+              : 'bg-white border-[#4D7C0F] text-[#3F6212] shadow-2xs'
+          }">
+            ${w}
+          </span>
+        `;
+      }).join('');
+
+      // Steps feed
+      const roundSteps = (room.wuSteps || []).filter(st => st.round === room.wuRound);
+      document.getElementById('wu-chain-list').innerHTML = roundSteps.map((st, idx) => `
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-[#FAF8F5] border border-stone-200 animate-pop">
+          <span class="w-6 h-6 rounded-full bg-[#4D7C0F] text-white text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+          <div class="flex-1 text-sm">
+            <span class="font-extrabold text-slate-900 mr-1.5">${escapeHtml(st.author)}:</span>
+            <span class="text-slate-700 font-medium">${escapeHtml(st.text)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Turn box
+      const students = room.students || [];
+      const activeStu = students[room.wuTurnIndex % Math.max(1, students.length)];
+      const isMyTurn = isTeacher || (activeStu && activeStu.id === state.studentId);
+      document.getElementById('wu-turn-label').textContent = activeStu
+        ? `Current Turn: ${activeStu.name} ${isTeacher ? '(or Teacher Demo Entry)' : ''}`
+        : 'Add Next Step';
+      document.getElementById('wu-student-input-row').classList.toggle('hidden', !isMyTurn);
+      document.getElementById('input-wu-step').placeholder = isR2
+        ? 'e.g., Next, the noodles are placed into the boiling water.'
+        : 'e.g., Next, you open the noodle packet.';
+    }
+
+    // --- STAGE 2: VOCABULARY & 14-CARD RACE ---
+    function initShuffledPool() {
+      const copy = [...STAGES_14];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      state.shuffledPool = copy;
+      state.myRaceSelection = [];
+    }
+
+    function renderStage2VocabRace(room, isTeacher) {
+      document.getElementById('btn-s1-20s-peek').classList.toggle('hidden', !isTeacher);
+      document.getElementById('btn-to-stage-2').classList.toggle('hidden', !isTeacher);
+
+      const isRace = state.s1SubTab === 'race';
+      document.getElementById('tab-s1-vocab').className = !isRace
+        ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-2xs transition cursor-pointer'
+        : 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      document.getElementById('tab-s1-race').className = isRace
+        ? 'px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-2xs transition cursor-pointer'
+        : 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+
+      document.getElementById('s1-part-a').classList.toggle('hidden', isRace);
+      document.getElementById('s1-part-b').classList.toggle('hidden', !isRace);
+
+      if (!isRace) return;
+
+      // Render live race standings
+      const students = room.students || [];
+      const results = room.raceResults || {};
+      document.getElementById('race-live-standings').innerHTML = students.map(s => {
+        const res = results[s.id];
+        return `
+          <div class="p-3.5 rounded-2xl border ${res ? 'bg-lime-50 border-[#4D7C0F]' : 'bg-[#FAF8F5] border-stone-200'}">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-sm text-slate-900">${escapeHtml(s.name)}</span>
+              <span class="text-xs font-extrabold ${res ? 'text-[#3F6212]' : 'text-amber-600'}">
+                ${res ? `${res.accuracy}/14 Correct!` : 'Racing...'}
+              </span>
+            </div>
+            ${res?.snakeTrap ? '<span class="block text-[10px] font-bold text-rose-600 mt-1">⚠️ Reversed Row 2 (6–9)</span>' : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Render card pool & 14 slots
+      document.getElementById('race-filled-count').textContent = state.myRaceSelection.length;
+      const poolEl = document.getElementById('race-card-pool');
+      poolEl.innerHTML = state.shuffledPool.map(item => {
+        const alreadyPicked = state.myRaceSelection.includes(item.num);
+        return `
+          <button
+            onclick="window.pickRaceCard(${item.num})"
+            ${alreadyPicked ? 'disabled' : ''}
+            class="px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              alreadyPicked
+                ? 'bg-stone-100 border-stone-200 text-slate-300 cursor-default'
+                : 'bg-white border-stone-300 hover:border-[#4D7C0F] hover:bg-lime-50 text-slate-800 shadow-2xs active:scale-95'
+            }">
+            ${escapeHtml(item.name)}
+          </button>
+        `;
+      }).join('');
+
+      const slotsEl = document.getElementById('race-slots-grid');
+      let slotsHtml = '';
+      for (let i = 0; i < 14; i++) {
+        const pickedNum = state.myRaceSelection[i];
+        const stageObj = STAGES_14.find(st => st.num === pickedNum);
+        const isRow2 = i >= 5 && i <= 8;
+        slotsHtml += `
+          <div class="p-2 rounded-xl border text-center min-h-[54px] flex flex-col justify-center ${
+            stageObj
+              ? 'bg-lime-50 border-[#4D7C0F]'
+              : isRow2
+                ? 'bg-amber-50/60 border-dashed border-amber-300'
+                : 'bg-[#FAF8F5] border-dashed border-stone-300'
+          }">
+            <span class="text-[10px] font-extrabold ${isRow2 ? 'text-amber-700' : 'text-slate-400'}">
+              #${i + 1} ${isRow2 ? '←' : ''}
+            </span>
+            <span class="text-[11px] font-bold text-slate-800 truncate">
+              ${stageObj ? escapeHtml(stageObj.name) : '---'}
+            </span>
+          </div>
+        `;
+      }
+      slotsEl.innerHTML = slotsHtml;
+    }
+
+    window.pickRaceCard = (num) => {
+      if (state.myRaceSelection.length >= 14 || state.myRaceSelection.includes(num)) return;
+      state.myRaceSelection.push(num);
+      playSound('step');
+      renderStage2VocabRace(state.room, state.role === 'teacher');
+    };
+
+    // --- STAGE 3: READ THE DIAGRAM (8|9 SPLIT) ---
+    function renderStage3ReadDiagram(room, isTeacher) {
+      document.getElementById('btn-to-stage-3').classList.toggle('hidden', !isTeacher);
+      const answers = room.splitAnswers || {};
+      const myAns = isTeacher ? '8|9' : answers[state.studentId];
+      const fb = document.getElementById('split-feedback-box');
+
+      document.querySelectorAll('.split-choice-btn').forEach(btn => {
+        const val = btn.dataset.split;
+        if (myAns === val) {
+          btn.className = val === '8|9'
+            ? 'split-choice-btn px-4 py-2.5 rounded-xl bg-[#4D7C0F] text-white border-2 border-[#3F6212] font-bold text-xs sm:text-sm transition cursor-pointer'
+            : 'split-choice-btn px-4 py-2.5 rounded-xl bg-rose-600 text-white border-2 border-rose-700 font-bold text-xs sm:text-sm transition cursor-pointer';
+        }
+      });
+
+      if (myAns) {
+        fb.classList.remove('hidden');
+        if (myAns === '8|9') {
+          fb.className = 'mt-4 p-3.5 rounded-xl text-xs font-bold bg-lime-100 text-[#3F6212] border border-lime-300';
+          fb.textContent = '✅ Spot on (8 | 9)! Stages 1–8 prepare the fresh fruit; Stages 9–14 put the pear pieces into cans, preserve, and despatch them.';
+        } else {
+          fb.className = 'mt-4 p-3.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300';
+          fb.textContent = 'Not quite! Look at Stage 8 (Coring/slicing) → Stage 9 (Canning): that is where fresh fruit preparation ends and packaging begins.';
+        }
+      }
+    }
+
+    // --- STAGE 4: PASSIVE & LINK IT ---
+    function renderStage4LinkIt(room, isTeacher) {
+      document.getElementById('btn-to-stage-4').classList.toggle('hidden', !isTeacher);
+      document.getElementById('btn-next-linkit').classList.toggle('hidden', !isTeacher);
+
+      const idx = (room.linkItIndex || 0) % LINKIT_PROMPTS.length;
+      const p = LINKIT_PROMPTS[idx];
+      document.getElementById('linkit-idx-label').textContent = p.label;
+      document.getElementById('linkit-prompt-text').textContent = p.prompt;
+
+      const subs = (room.linkItSubmissions || []).filter(s => s.promptIdx === idx);
+      const listEl = document.getElementById('s3-submissions-list');
+      listEl.innerHTML = subs.length
+        ? subs.map(s => `
+            <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200 flex items-center justify-between gap-3 animate-pop">
+              <div>
+                <span class="text-xs font-extrabold text-[#3F6212] mr-1.5">${escapeHtml(s.name)}:</span>
+                <span class="text-sm font-semibold text-slate-800">"${escapeHtml(s.text)}"</span>
+              </div>
+              <span class="shrink-0 text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-lime-100 text-[#3F6212]">✓ Passive +20</span>
+            </div>
+          `).join('')
+        : '<p class="text-xs text-slate-400 italic">Waiting for students to submit their linked passive sentence...</p>';
+    }
+
+    // --- STAGE 5: INTRO & OVERVIEW ---
+    function renderStage5IntroOverview(room, isTeacher) {
+      document.getElementById('btn-to-stage-5').classList.toggle('hidden', !isTeacher);
+      const intros = room.s4Intros || {};
+      const students = room.students || [];
+
+      document.getElementById('s4-intros-board').innerHTML = students.map(s => {
+        const entry = intros[s.id];
+        return `
+          <div class="p-4 rounded-2xl border ${entry ? 'bg-lime-50/60 border-lime-300' : 'bg-[#FAF8F5] border-dashed border-stone-300'}">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-extrabold text-xs text-slate-900">${escapeHtml(s.name)}</span>
+              ${entry ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-stone-200">${entry.copiedCount === 0 ? '✨ 0 Copied!' : `${entry.copiedCount} copied`}</span>` : ''}
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              ${entry ? `"${escapeHtml(entry.text)}"` : '<span class="text-slate-400 italic">Paraphrasing prompt...</span>'}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- STAGE 6: TEAM RELAY BODY 1 ---
+    function renderStage6Relay(room, isTeacher) {
+      document.getElementById('btn-finish-podium').classList.toggle('hidden', !isTeacher);
+      const students = room.students || [];
+      const legs = room.relayLegs || ['', '', ''];
+      const authors = room.relayAuthors || ['', '', ''];
+      const activeLeg = legs.findIndex(l => !l);
+
+      for (let i = 0; i < 3; i++) {
+        const card = document.getElementById(`relay-leg-${i}`);
+        const authEl = document.getElementById(`relay-leg-${i}-author`);
+        const assignedStu = students[i % Math.max(1, students.length)];
+        authEl.textContent = authors[i] || (assignedStu ? assignedStu.name : `Student ${i + 1}`);
+
+        if (legs[i]) {
+          card.className = 'p-3.5 rounded-2xl border-2 border-[#4D7C0F] bg-lime-50/70';
+        } else if (i === activeLeg) {
+          card.className = 'p-3.5 rounded-2xl border-2 border-amber-500 bg-amber-50 pulse-active';
+        } else {
+          card.className = 'p-3.5 rounded-2xl border-2 border-stone-200 bg-[#FAF8F5]';
+        }
+      }
+
+      const fullDraft = legs.filter(Boolean).join(' ');
+      const draftEl = document.getElementById('relay-combined-text');
+      draftEl.innerHTML = fullDraft
+        ? escapeHtml(fullDraft)
+        : '<span class="text-slate-400 italic">Waiting for Leg 1 writer to start Body Paragraph 1...</span>';
+
+      // Auto-rubric checks
+      const hasPassive = /\b(is|are|has been|have been)\s+\w+(ed|en|t|n)\b/i.test(fullDraft);
+      const seqMatches = fullDraft.match(/\b(to begin with|first|next|then|after this|after that|once|subsequently|finally)\b/gi) || [];
+      const hasRel = /\b(which|where)\b/i.test(fullDraft);
+
+      document.getElementById('chk-passive').className = hasPassive
+        ? 'px-2 py-0.5 rounded bg-lime-100 text-[#3F6212]'
+        : 'px-2 py-0.5 rounded bg-stone-200 text-slate-600';
+      document.getElementById('chk-passive').textContent = hasPassive ? '✓ Passive Voice' : '○ Passive Voice';
+
+      document.getElementById('chk-seq').className = seqMatches.length >= 2
+        ? 'px-2 py-0.5 rounded bg-lime-100 text-[#3F6212]'
+        : 'px-2 py-0.5 rounded bg-stone-200 text-slate-600';
+      document.getElementById('chk-seq').textContent = seqMatches.length >= 2 ? `✓ ${seqMatches.length} Linkers` : '○ Sequence Linkers';
+
+      document.getElementById('chk-rel').className = hasRel
+        ? 'px-2 py-0.5 rounded bg-lime-100 text-[#3F6212]'
+        : 'px-2 py-0.5 rounded bg-stone-200 text-slate-600';
+      document.getElementById('chk-rel').textContent = hasRel ? '✓ which / where' : '○ which / where';
+
+      const writerBox = document.getElementById('relay-writer-box');
+      if (activeLeg === -1) {
+        writerBox.classList.add('hidden');
+        document.getElementById('band8-model-box').classList.remove('hidden');
+      } else {
+        writerBox.classList.remove('hidden');
+        const labels = ['Leg 1: Write Stages 1–3 (Hand picking → Washing)', 'Leg 2: Write Stages 4–6 (Quality checking → Weighing/grading)', 'Leg 3: Write Stages 7–8 (Peeling → Coring/slicing)'];
+        document.getElementById('relay-writer-prompt').textContent = labels[activeLeg];
+      }
+    }
+
+    // --- STAGE 7: FINAL PODIUM ---
+    function renderStage7Podium(room, isTeacher) {
+      document.getElementById('podium-teacher-reset').classList.toggle('hidden', !isTeacher);
+      if (!state.confettiDone && typeof confetti === 'function') {
+        state.confettiDone = true;
+        playSound('win');
+        confetti({ particleCount: 95, spread: 75, origin: { y: 0.6 } });
+      }
+
+      const sorted = [...(room.students || [])].sort((a, b) => (b.score || 0) - (a.score || 0));
+      const badges = ['🐍 Snake Arrow Navigator', '⚙️ Passive Voice Pro', '✍️ Paraphrase & Relay Star'];
+      const ranked = sorted.map((s, idx) => ({ ...s, rank: idx + 1, badge: badges[idx % badges.length] }));
+      const podiumOrder = ranked.length === 3 ? [ranked[1], ranked[0], ranked[2]] : ranked;
+
+      document.getElementById('final-podium-grid').innerHTML = podiumOrder.map(s => {
+        const isFirst = s.rank === 1;
+        const isSecond = s.rank === 2;
+        const cardStyle = isFirst
+          ? 'md:min-h-[260px] bg-gradient-to-b from-amber-50 to-amber-100/90 border-amber-400'
+          : isSecond
+            ? 'md:min-h-[215px] bg-lime-50/70 border-lime-300'
+            : 'md:min-h-[185px] bg-[#FAF8F5] border-stone-300';
+        const medal = isFirst ? '🥇 1st Place' : isSecond ? '🥈 2nd Place' : '🥉 3rd Place';
+
+        return `
+          <div class="rounded-3xl p-5 border-2 ${cardStyle} flex flex-col items-center justify-between text-center shadow-sm animate-pop">
+            <div class="w-full">
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${
+                isFirst ? 'bg-amber-400 text-amber-950' : 'bg-white text-slate-700 border border-stone-200'
+              } mb-3">${medal}</span>
+              <div class="w-14 h-14 mx-auto rounded-2xl ${isFirst ? 'bg-[#4D7C0F]' : 'bg-slate-800'} text-white font-extrabold text-2xl flex items-center justify-center mb-2">
+                ${escapeHtml(s.name.charAt(0).toUpperCase())}
+              </div>
+              <h4 class="font-extrabold text-xl text-slate-900">${escapeHtml(s.name)}</h4>
+              <span class="inline-block mt-1 text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white border border-stone-200 text-slate-700">
+                ${s.badge}
+              </span>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-200/80 w-full">
+              <span class="font-mono-code text-2xl font-extrabold text-[#4D7C0F]">${s.score || 0}</span>
+              <span class="text-xs font-bold text-slate-500 uppercase ml-1">IELTS pts</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. INTERACTIVE ACTIONS & EVENT LISTENERS
+    // -------------------------------------------------------------------------
+    window.teacherQuickBonus = (studentId) => {
+      mutateRoom(r => {
+        const s = r.students.find(st => st.id === studentId);
+        if (s) {
+          s.score = (s.score || 0) + 10;
+          playSound('point');
+          showToast(`+10 Spoken English bonus awarded to ${s.name}!`, 'success');
+        }
+      });
+    };
+
+    function advanceToStage(stageNum, defaultDiagVis = null) {
+      mutateRoom(r => {
+        r.stage = stageNum;
+        const dur = STAGE_DURATIONS_SEC[stageNum] || 0;
+        r.stageEndsAt = dur > 0 ? Date.now() + dur * 1000 : null;
+        if (defaultDiagVis) r.diagramVis = defaultDiagVis;
+        playSound('step');
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Landing Buttons
+    document.getElementById('btn-create-room').addEventListener('click', createPrivateRoom);
+    document.getElementById('btn-join-room').addEventListener('click', joinPrivateRoom);
+    document.getElementById('btn-solo-demo').addEventListener('click', launchSoloDemo);
+    document.getElementById('btn-exit-room').addEventListener('click', leaveClassroomShell);
+
+    // Copy Room Code
+    document.getElementById('btn-copy-code').addEventListener('click', () => {
+      const t = document.createElement('textarea');
+      t.value = state.roomCode || '';
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand('copy');
+      document.body.removeChild(t);
+      showToast(`Copied Room Code: ${state.roomCode}`, 'success');
+    });
+
+    // Sound Toggle
+    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !audioEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', audioEnabled);
+    });
+
+    // Collapsible Teacher Teleprompter
+    document.getElementById('btn-toggle-teleprompter').addEventListener('click', () => {
+      state.teleprompterOpen = !state.teleprompterOpen;
+      const sideCol = document.getElementById('side-panel-col');
+      const mainCol = document.getElementById('arena-main-col');
+      sideCol.classList.toggle('hidden', !state.teleprompterOpen);
+      mainCol.className = state.teleprompterOpen ? 'lg:col-span-8 flex flex-col gap-6' : 'lg:col-span-12 flex flex-col gap-6';
+    });
+
+    // Teacher Diagram Visibility Toggle Buttons
+    document.querySelectorAll('.diag-vis-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const vis = btn.dataset.vis;
+        mutateRoom(r => {
+          r.diagramVis = vis;
+          if (vis === 'preview20') r.previewEndsAt = Date.now() + 20000;
+        });
+      });
+    });
+
+    // Stage Stepper Jump Buttons (Teacher Only)
+    document.querySelectorAll('.stage-step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.role !== 'teacher') return;
+        const target = Number(btn.dataset.jump);
+        const visMap = { 0: 'hidden', 1: 'hidden', 2: 'hidden', 3: 'full', 4: 'full', 5: 'full', 6: 'full', 7: 'hidden' };
+        advanceToStage(target, visMap[target]);
+      });
+    });
+
+    // Fill Empty Seats with AI Students
+    document.getElementById('btn-fill-bots').addEventListener('click', () => {
+      mutateRoom(r => {
+        while (r.students.length < 3) {
+          const i = r.students.length;
+          const b = BOT_STUDENTS[i] || BOT_STUDENTS[0];
+          r.students.push({
+            id: `${b.id}_${Date.now()}_${i}`,
+            name: b.name,
+            seat: i + 1,
+            score: 0,
+            isBot: true,
+            badges: []
+          });
+        }
+        state.isDemo = true;
+        document.getElementById('demo-mode-pill').classList.remove('hidden');
+        playSound('join');
+      });
+    });
+
+    // Lobby -> Warmup
+    document.getElementById('btn-start-warmup').addEventListener('click', () => {
+      if ((state.room?.students?.length || 0) === 0) {
+        showToast('Seat at least 1 student (or click "+ Fill Empty Seats with AI Students")!', 'warning');
+        return;
+      }
+      advanceToStage(1, 'hidden');
+    });
+
+    // Warm-up Controls
+    document.getElementById('btn-wu-switch-round2').addEventListener('click', () => {
+      mutateRoom(r => {
+        r.wuRound = 2;
+        r.wuUsedWords = ['First,'];
+        r.wuTurnIndex = 0;
+        r.wuSteps.push({ author: 'Teacher', text: 'First, the water is boiled.', round: 2 });
+        playSound('step');
+      });
+    });
+
+    document.getElementById('btn-wu-reset-words').addEventListener('click', () => {
+      mutateRoom(r => { r.wuUsedWords = []; });
+    });
+
+    document.getElementById('btn-submit-wu').addEventListener('click', () => {
+      const inp = document.getElementById('input-wu-step');
+      const text = inp.value.trim();
+      if (!text) return;
+
+      const room = state.room;
+      if (room.wuRound === 2 && /\byou\b/i.test(text)) {
+        playSound('warn');
+        showToast('🚫 Round 2 Rule: No "you" allowed! Start with the object + is/are + past participle.', 'error');
+        return;
+      }
+
+      inp.value = '';
+      mutateRoom(r => {
+        const matchedWord = WARMUP_WORDS.find(w => text.toLowerCase().startsWith(w.replace(',', '').toLowerCase()));
+        if (matchedWord && !r.wuUsedWords.includes(matchedWord)) {
+          r.wuUsedWords.push(matchedWord);
+        }
+        const stu = state.role === 'student'
+          ? r.students.find(s => s.id === state.studentId)
+          : r.students[r.wuTurnIndex % Math.max(1, r.students.length)];
+        const authorName = stu ? stu.name : 'Teacher';
+        r.wuSteps.push({ author: authorName, text, round: r.wuRound });
+        if (stu) stu.score = (stu.score || 0) + 15;
+        r.wuTurnIndex = (r.wuTurnIndex + 1) % Math.max(1, r.students.length);
+        playSound('point');
+      });
+    });
+
+    document.getElementById('btn-to-stage-1').addEventListener('click', () => advanceToStage(2, 'hidden'));
+
+    // Stage 1 Sub-tabs & 20s Predict Peek
+    document.getElementById('tab-s1-vocab').addEventListener('click', () => {
+      state.s1SubTab = 'vocab';
+      renderStage2VocabRace(state.room, state.role === 'teacher');
+    });
+    document.getElementById('tab-s1-race').addEventListener('click', () => {
+      state.s1SubTab = 'race';
+      if (state.shuffledPool.length === 0) initShuffledPool();
+      renderStage2VocabRace(state.room, state.role === 'teacher');
+    });
+    document.getElementById('btn-s1-20s-peek').addEventListener('click', () => {
+      mutateRoom(r => {
+        r.diagramVis = 'preview20';
+        r.previewEndsAt = Date.now() + 20000;
+      });
+    });
+    document.getElementById('btn-reset-my-race').addEventListener('click', () => {
+      state.myRaceSelection = [];
+      document.getElementById('race-snake-trap-alert').classList.add('hidden');
+      renderStage2VocabRace(state.room, state.role === 'teacher');
+    });
+
+    document.getElementById('btn-submit-race').addEventListener('click', () => {
+      if (state.myRaceSelection.length < 14) {
+        showToast(`Place all 14 cards first (${state.myRaceSelection.length}/14 placed)!`, 'warning');
+        return;
+      }
+      let correct = 0;
+      for (let i = 0; i < 14; i++) {
+        if (state.myRaceSelection[i] === i + 1) correct++;
+      }
+      // Check Row 2 trap (indices 5..8 should be 6,7,8,9)
+      const reversedRow2 = state.myRaceSelection[5] === 9 || state.myRaceSelection[8] === 6;
+      document.getElementById('race-snake-trap-alert').classList.toggle('hidden', !reversedRow2 && correct === 14);
+
+      const actorId = state.role === 'student' ? state.studentId : (state.room?.students?.[0]?.id || 'teacher');
+      mutateRoom(r => {
+        const pts = correct * 2 + (correct === 14 ? 10 : 0);
+        r.raceResults[actorId] = { accuracy: correct, timeSec: 18, snakeTrap: reversedRow2 };
+        const stu = r.students.find(s => s.id === actorId);
+        if (stu) stu.score = (stu.score || 0) + pts;
+        playSound(correct === 14 ? 'win' : 'point');
+        showToast(`Scored ${correct}/14 (${pts} pts)!`, correct === 14 ? 'success' : 'info');
+      });
+    });
+
+    document.getElementById('btn-to-stage-2').addEventListener('click', () => advanceToStage(3, 'full'));
+
+    // Stage 2: 8|9 Split Buttons + SVG Click
+    function submitSplitAnswer(val) {
+      const actorId = state.role === 'student' ? state.studentId : (state.room?.students?.[0]?.id || 'teacher');
+      mutateRoom(r => {
+        const already = r.splitAnswers[actorId];
+        r.splitAnswers[actorId] = val;
+        if (val === '8|9' && already !== '8|9') {
+          const stu = r.students.find(s => s.id === actorId);
+          if (stu) stu.score = (stu.score || 0) + 20;
+          playSound('point');
+        } else if (val !== '8|9') {
+          playSound('warn');
+        }
+      });
+    }
+    document.querySelectorAll('.split-choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => submitSplitAnswer(btn.dataset.split));
+    });
+    document.getElementById('svg-split-8-9').addEventListener('click', () => {
+      if (state.room?.stage === 3) submitSplitAnswer('8|9');
+    });
+
+    document.getElementById('btn-to-stage-3').addEventListener('click', () => advanceToStage(4, 'full'));
+
+    // Stage 3: Link It Submissions
+    document.getElementById('btn-submit-linkit').addEventListener('click', () => {
+      const inp = document.getElementById('input-linkit-answer');
+      const text = inp.value.trim();
+      if (!text) return;
+      const hasPassive = /\b(is|are|has been|have been)\s+\w+/i.test(text);
+      if (!hasPassive) {
+        playSound('warn');
+        showToast('Remember the passive verb! Use "is / are / have been + past participle".', 'warning');
+        return;
+      }
+      inp.value = '';
+      const actorId = state.role === 'student' ? state.studentId : (state.room?.students?.[0]?.id || 'teacher');
+      mutateRoom(r => {
+        const stu = r.students.find(s => s.id === actorId);
+        r.linkItSubmissions.unshift({
+          id: Date.now(),
+          studentId: actorId,
+          name: stu ? stu.name : 'Teacher',
+          promptIdx: (r.linkItIndex || 0) % LINKIT_PROMPTS.length,
+          text,
+          valid: true
+        });
+        if (stu) stu.score = (stu.score || 0) + 20;
+        playSound('point');
+      });
+    });
+
+    document.getElementById('btn-next-linkit').addEventListener('click', () => {
+      mutateRoom(r => {
+        r.linkItIndex = ((r.linkItIndex || 0) + 1) % LINKIT_PROMPTS.length;
+        playSound('step');
+      });
+    });
+
+    document.getElementById('btn-to-stage-4').addEventListener('click', () => advanceToStage(5, 'full'));
+
+    // Stage 4: Live Copied-Word Highlighter & Submission
+    const PROMPT_BANNED = new Set(['shows', 'process', 'which', 'pears', 'canned', 'factory']);
+    document.getElementById('input-s4-intro').addEventListener('input', (e) => {
+      const words = e.target.value.trim().split(/\s+/).filter(Boolean);
+      const preview = document.getElementById('s4-copy-detector-preview');
+      if (!words.length) { preview.innerHTML = ''; return; }
+      preview.innerHTML = words.map(w => {
+        const clean = w.toLowerCase().replace(/[^a-z]/g, '');
+        return PROMPT_BANNED.has(clean)
+          ? `<span class="bg-rose-100 text-rose-700 font-extrabold px-1 rounded underline">${escapeHtml(w)}</span>`
+          : `<span class="text-slate-700">${escapeHtml(w)}</span>`;
+      }).join(' ');
+    });
+
+    document.getElementById('btn-submit-s4-intro').addEventListener('click', () => {
+      const inp = document.getElementById('input-s4-intro');
+      const text = inp.value.trim();
+      if (!text) return;
+      const words = text.split(/\s+/);
+      const copied = words.filter(w => PROMPT_BANNED.has(w.toLowerCase().replace(/[^a-z]/g, ''))).length;
+      const actorId = state.role === 'student' ? state.studentId : (state.room?.students?.[0]?.id || 'teacher');
+      mutateRoom(r => {
+        const stu = r.students.find(s => s.id === actorId);
+        const pts = Math.max(10, 25 - copied * 4);
+        r.s4Intros[actorId] = { name: stu ? stu.name : 'Teacher', text, copiedCount: copied };
+        if (stu) stu.score = (stu.score || 0) + pts;
+        playSound('point');
+        showToast(`Introduction posted (+${pts} pts)!`, 'success');
+      });
+    });
+
+    document.querySelectorAll('.ov-choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const choice = btn.dataset.ov;
+        const fb = document.getElementById('ov-feedback');
+        fb.classList.remove('hidden');
+        if (choice === 'A') {
+          fb.className = 'mt-3 text-xs font-bold p-2.5 rounded-xl bg-lime-100 text-[#3F6212] border border-lime-300';
+          fb.textContent = '✅ Correct! Overview A states linear type, 14 stages, first/last stage, and groups the two halves without small details.';
+          playSound('point');
+        } else if (choice === 'B') {
+          fb.className = 'mt-3 text-xs font-bold p-2.5 rounded-xl bg-rose-100 text-rose-800 border border-rose-300';
+          fb.textContent = '❌ Overview B is a long list of body details with repeated "and... and".';
+          playSound('warn');
+        } else {
+          fb.className = 'mt-3 text-xs font-bold p-2.5 rounded-xl bg-rose-100 text-rose-800 border border-rose-300';
+          fb.textContent = '❌ Overview C gives a personal opinion ("very good way") and zero diagram facts.';
+          playSound('warn');
+        }
+      });
+    });
+
+    document.getElementById('btn-to-stage-5').addEventListener('click', () => advanceToStage(6, 'full'));
+
+    // Stage 5: Relay Writing & Model Toggle
+    document.getElementById('btn-submit-relay').addEventListener('click', () => {
+      const inp = document.getElementById('input-relay-chunk');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      mutateRoom(r => {
+        const legIdx = r.relayLegs.findIndex(l => !l);
+        if (legIdx === -1) return;
+        const stu = state.role === 'student'
+          ? r.students.find(s => s.id === state.studentId)
+          : r.students[legIdx % Math.max(1, r.students.length)];
+        r.relayLegs[legIdx] = text;
+        r.relayAuthors[legIdx] = stu ? stu.name : 'Teacher';
+        if (stu) stu.score = (stu.score || 0) + 25;
+        playSound('point');
+      });
+    });
+
+    document.getElementById('btn-toggle-model').addEventListener('click', () => {
+      document.getElementById('band8-model-box').classList.toggle('hidden');
+    });
+
+    document.getElementById('btn-finish-podium').addEventListener('click', () => advanceToStage(7, 'hidden'));
+
+    document.getElementById('btn-restart-lesson').addEventListener('click', () => {
+      state.confettiDone = false;
+      mutateRoom(r => {
+        const keptStudents = r.students.map(s => ({ ...s, score: 0 }));
+        Object.assign(r, buildInitialRoom(r.code, keptStudents));
+      });
+    });
+
+    window.addEventListener('load', () => {
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
