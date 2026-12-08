@@ -1,278 +1,511 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Process Factory Live</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.16"></script>
-<style>
-  /* Layout: comic-card classroom game. One screen at a time; teacher view splits question | leaderboard. Deliberately single light theme. */
-  :root {
-    --ink: #1e293b;
-    --paper: #ffffff;
-    --sky: #60a5fa;
-    --sun: #fef08a;
-    --gold: #facc15;
-    --ok: #4ade80;
-    --bad: #f87171;
-    --display: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
-    --body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    color-scheme: light;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { min-height: 100%; }
-  body {
-    font-family: var(--body);
-    background: linear-gradient(180deg, var(--sky) 0%, #bae6fd 45%, var(--sun) 100%) fixed;
-    background-color: #bae6fd;
-    color: var(--ink);
-    padding-block: 12px 24px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-    overflow-x: hidden;
-  }
-  h1, h2, h3, .font-cartoon { font-family: var(--display); letter-spacing: 0.02em; text-wrap: balance; }
-  button, input { font-family: inherit; }
-  .comic-card { background: var(--paper); border: 4px solid var(--ink); border-radius: 24px; box-shadow: 0 8px 0 var(--ink); }
-  .comic-card-sm { background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 5px 0 var(--ink); }
-  .comic-btn { border: 3.5px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--ink); transition: transform .08s, box-shadow .08s, filter .12s; cursor: pointer; color: var(--ink); }
-  .comic-btn:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-2px); box-shadow: 0 8px 0 var(--ink); }
-  .comic-btn:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 var(--ink); }
-  .comic-btn:disabled { cursor: default; }
-  .comic-btn.dim:disabled { opacity: .55; }
-  .comic-btn:focus-visible, input:focus-visible { outline: 4px solid #6366f1; outline-offset: 3px; }
-  .selected-ring { box-shadow: 0 0 0 4px var(--ink), 0 6px 0 var(--ink) !important; }
-  .name-input { border: 4px solid var(--ink); border-radius: 18px; box-shadow: inset 0 3px 0 rgba(30,41,59,.12); background: #fff; color: var(--ink); }
-  .conveyor-track { background: repeating-linear-gradient(-45deg,#475569,#475569 14px,#334155 14px,#334155 28px); border: 4px solid var(--ink); border-radius: 999px; animation: beltMove 1.4s linear infinite; box-shadow: 0 5px 0 var(--ink); }
-  @keyframes beltMove { from { background-position: 0 0 } to { background-position: 56px 0 } }
-  @keyframes popIn { 0% { transform: scale(.9) translateY(10px); } 100% { transform: none; } }
-  @keyframes shake { 0%,100% { transform: none } 25% { transform: translateX(-8px) } 50% { transform: translateX(8px) } 75% { transform: translateX(-5px) } }
-  @keyframes bounceSlow { 0%,100% { transform: none } 50% { transform: translateY(-6px) } }
-  @keyframes rowIn { from { transform: translateX(-10px); } to { transform: none; } }
-  .pop-in { animation: popIn .3s cubic-bezier(.22,1,.36,1); }
-  .shake-anim { animation: shake .4s ease-in-out; }
-  .bounce-slow { animation: bounceSlow 2.2s ease-in-out infinite; }
-  .lb-row { animation: rowIn .25s ease-out; transition: background-color .3s; }
-  .tnum { font-variant-numeric: tabular-nums; }
-  #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
-  .live-dot { width: 10px; height: 10px; border-radius: 999px; background: #94a3b8; border: 2px solid var(--ink); }
-  .live-dot.on { background: var(--ok); }
-  .qdot { width: 34px; height: 34px; border-radius: 10px; border: 3px solid var(--ink); font-family: var(--display); font-weight: 700; font-size: 14px; background: #fff; cursor: pointer; }
-  .qdot.done { background: #e2e8f0; }
-  .qdot.cur { background: var(--gold); box-shadow: 0 3px 0 var(--ink); }
-  .min-w-0 { min-width: 0; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Process Factory & Nature Lab — IELTS Task 1 Warm-Up Game</title>
+  <!-- Google Fonts: Fredoka (Chunky Cartoon Headings) & Nunito (Clean Readable Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ink: #1e293b;
+      --sky-top: #7dd3fc;
+      --sky-bottom: #e0f2fe;
+      --factory-orange: #fb923c;
+      --factory-yellow: #facc15;
+      --nature-green: #4ade80;
+      --team-red: #ef4444;
+      --team-blue: #3b82f6;
+    }
 
-<canvas id="confettiCanvas"></canvas>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-<header class="relative z-10 w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 mb-4">
-  <div class="comic-card-sm px-4 py-1.5 flex items-center gap-2">
-    <span class="text-xl" aria-hidden="true">⚙️</span>
-    <span class="font-cartoon font-bold text-sm sm:text-base">IELTS Task 1 Process Lab · Live</span>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #60a5fa 0%, #bae6fd 45%, #fef08a 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, .font-cartoon {
+      font-family: 'Fredoka', cursive, sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Thick Cartoon Borders & Comic Shadows */
+    .comic-card {
+      background: #ffffff;
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 0 8px 0 var(--ink);
+    }
+
+    .comic-card-sm {
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--ink);
+    }
+
+    .comic-btn {
+      border: 3.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      cursor: pointer;
+    }
+
+    .comic-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--ink);
+    }
+
+    .comic-btn:active:not(:disabled) {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .comic-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Animated Cartoon Background Elements */
+    @keyframes floatCloud {
+      0% { transform: translateX(-15vw); }
+      100% { transform: translateX(115vw); }
+    }
+
+    @keyframes spinGear {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinGearReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes beltMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 56px 0; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75) translateY(15px); opacity: 0; }
+      70% { transform: scale(1.04) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .cloud {
+      position: fixed;
+      z-index: 0;
+      opacity: 0.85;
+      pointer-events: none;
+      animation: floatCloud linear infinite;
+    }
+
+    .gear-spin {
+      animation: spinGear 14s linear infinite;
+      transform-origin: center;
+    }
+
+    .gear-spin-rev {
+      animation: spinGearReverse 10s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Cartoon Conveyor Belt Track */
+    .conveyor-track {
+      background: repeating-linear-gradient(
+        -45deg,
+        #475569,
+        #475569 14px,
+        #334155 14px,
+        #334155 28px
+      );
+      border: 4px solid var(--ink);
+      border-radius: 999px;
+      animation: beltMove 1.4s linear infinite;
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.18), 0 5px 0 var(--ink);
+    }
+
+    .pop-in {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .shake-anim {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .bounce-slow {
+      animation: bounceSlow 2.2s ease-in-out infinite;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Custom Scrollbar for Review List */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border: 2px solid #1e293b;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-between p-3 sm:p-5">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Cartoon Clouds & Background Scenery -->
+  <div class="cloud top-6" style="animation-duration: 38s; animation-delay: -5s;">
+    <svg width="130" height="65" viewBox="0 0 130 65" fill="none">
+      <path d="M28 55H102C114.15 55 124 45.15 124 33C124 21.5 115.2 12.1 104 11.1C99.5 4.4 91.8 0 83 0C71.1 0 61.1 8.1 58.3 19.1C55.4 17.7 52.1 17 48.5 17C37.2 17 28 26.2 28 37.5C28 38.1 28 38.6 28.1 39.2C18.5 40.2 11 48.3 11 58" fill="white" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    </svg>
   </div>
-  <div class="flex items-center gap-2 ml-auto">
-    <div id="whoBadge" class="comic-card-sm px-3 py-1.5 font-cartoon font-bold text-sm" hidden></div>
-    <div class="comic-card-sm px-3 py-1.5 flex items-center gap-2 text-sm font-extrabold" title="Live connection">
-      <span id="liveDot" class="live-dot"></span><span id="liveLabel">Connecting…</span>
-    </div>
-    <button id="soundToggleBtn" class="comic-btn bg-sky-300 px-3 py-1.5 font-cartoon font-bold text-sm" type="button" aria-label="Toggle sound"><span id="soundIcon">🔊</span></button>
+  <div class="cloud top-20" style="animation-duration: 52s; animation-delay: -24s;">
+    <svg width="100" height="50" viewBox="0 0 130 65" fill="none">
+      <path d="M28 55H102C114.15 55 124 45.15 124 33C124 21.5 115.2 12.1 104 11.1C99.5 4.4 91.8 0 83 0C71.1 0 61.1 8.1 58.3 19.1C55.4 17.7 52.1 17 48.5 17C37.2 17 28 26.2 28 37.5C28 38.1 28 38.6 28.1 39.2C18.5 40.2 11 48.3 11 58" fill="white" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    </svg>
   </div>
-</header>
 
-<main class="relative z-10 w-full max-w-6xl mx-auto">
+  <!-- Top Navigation & Audio/Settings Bar -->
+  <header class="relative z-10 w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 mb-3">
+    <button id="homeBtn" onclick="returnToMenu()" class="comic-btn bg-amber-300 hover:bg-amber-400 px-4 py-2 font-cartoon font-bold text-slate-900 flex items-center gap-2 text-sm sm:text-base hidden">
+      <span>🏠</span> <span>Menu</span>
+    </button>
 
-  <!-- ============ ROLE PICKER ============ -->
-  <section id="roleScreen" class="comic-card p-5 sm:p-8 bg-gradient-to-b from-white via-amber-50 to-emerald-50 pop-in">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b-4 border-dashed border-slate-300">
-      <div class="text-center md:text-left">
-        <div class="inline-flex items-center gap-2 bg-amber-300 border-[3px] border-slate-800 rounded-full px-4 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2">
-          <span>🏭 Manufacturing</span><span>•</span><span>🌱 Natural Cycles</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight drop-shadow-[0_3px_0_#facc15]">PROCESS FACTORY &amp; NATURE LAB!</h1>
-        <p class="text-slate-700 font-bold text-sm sm:text-lg mt-2 max-w-2xl">Live class game. Everyone plays on their own device, and the teacher runs the questions and the leaderboard.</p>
-      </div>
-      <div class="shrink-0 bounce-slow" aria-hidden="true">
-        <svg width="120" height="112" viewBox="0 0 140 130" fill="none">
-          <circle cx="54" cy="66" r="32" fill="#fb923c" stroke="#1e293b" stroke-width="4"/>
-          <circle cx="54" cy="66" r="14" fill="#fef08a" stroke="#1e293b" stroke-width="4"/>
-          <rect x="48" y="24" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
-          <rect x="48" y="96" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
-          <rect x="12" y="60" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
-          <rect x="84" y="60" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
-          <circle cx="48" cy="64" r="3.5" fill="#1e293b"/><circle cx="60" cy="64" r="3.5" fill="#1e293b"/>
-          <path d="M49 71 Q54 76 59 71" stroke="#1e293b" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <path d="M92 98 C92 72, 102 52, 102 36" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
-          <path d="M102 54 C122 44, 132 56, 122 68 C112 76, 102 64, 102 54 Z" fill="#4ade80" stroke="#1e293b" stroke-width="3.5"/>
-          <path d="M101 42 C84 28, 76 40, 86 52 C94 60, 101 50, 101 42 Z" fill="#86efac" stroke="#1e293b" stroke-width="3.5"/>
-        </svg>
-      </div>
+    <div id="topBrandBadge" class="comic-card-sm bg-white px-4 py-1.5 flex items-center gap-2">
+      <span class="text-xl">⚙️</span>
+      <span class="font-cartoon font-bold text-slate-800 text-sm sm:text-base">IELTS Task 1 Process Lab</span>
     </div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold mt-6 mb-4 text-center">Who are you?</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
-      <button id="pickStudent" type="button" class="comic-btn bg-emerald-300 p-6 flex flex-col items-center gap-2 text-center">
-        <span class="text-5xl" aria-hidden="true">🧑‍🎓</span>
-        <span class="font-cartoon font-bold text-2xl">I'm a Student</span>
-        <span class="text-sm font-bold text-slate-800">Type your name and answer the questions</span>
-      </button>
-      <button id="pickTeacher" type="button" class="comic-btn bg-sky-300 p-6 flex flex-col items-center gap-2 text-center">
-        <span class="text-5xl" aria-hidden="true">🧑‍🏫</span>
-        <span class="font-cartoon font-bold text-2xl">I'm the Teacher</span>
-        <span class="text-sm font-bold text-slate-800">Run the questions and watch the live leaderboard</span>
+
+    <div class="flex items-center gap-2 ml-auto">
+      <button id="soundToggleBtn" onclick="toggleSound()" class="comic-btn bg-sky-300 hover:bg-sky-400 px-3.5 py-2 font-cartoon font-bold text-slate-900 text-sm sm:text-base flex items-center gap-1.5" title="Toggle Sound Effects">
+        <span id="soundIcon">🔊</span>
+        <span class="hidden sm:inline" id="soundLabel">Sound ON</span>
       </button>
     </div>
-    <p id="teacherDenied" class="max-w-3xl mx-auto mt-4 comic-card-sm bg-red-100 p-3 text-sm font-bold text-center" hidden>Only the person who shared this game (or an editor) can use the teacher screen. Please join as a student.</p>
-  </section>
+  </header>
 
-  <!-- ============ STUDENT: NAME ============ -->
-  <section id="nameScreen" class="comic-card p-6 sm:p-8 bg-white max-w-xl mx-auto pop-in" hidden>
-    <div class="text-5xl text-center mb-2" aria-hidden="true">🧑‍🎓</div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-center">What's your name?</h2>
-    <p class="text-center font-bold text-slate-600 mt-1">This is how you'll appear on the leaderboard.</p>
-    <form id="nameForm" class="mt-5 flex flex-col gap-3">
-      <label for="nameInput" class="sr-only">Your name</label>
-      <input id="nameInput" class="name-input px-4 py-3 text-xl font-extrabold text-center" maxlength="20" autocomplete="off" placeholder="e.g. Minh Anh">
-      <p id="nameError" class="text-sm font-extrabold text-red-700 text-center" hidden>Please type your name (1–20 characters).</p>
-      <button type="submit" class="comic-btn bg-amber-300 py-3 font-cartoon font-extrabold text-xl">Join the game 🚀</button>
-      <button type="button" id="nameBack" class="text-sm font-extrabold text-slate-600 underline">Back</button>
-    </form>
-  </section>
+  <!-- MAIN APP CONTAINER -->
+  <main class="relative z-10 w-full max-w-5xl flex-1 flex flex-col justify-center">
 
-  <!-- ============ STUDENT: WAITING ============ -->
-  <section id="waitScreen" class="comic-card p-6 sm:p-8 bg-gradient-to-b from-white to-sky-50 max-w-xl mx-auto text-center pop-in" hidden>
-    <div class="text-6xl bounce-slow" aria-hidden="true">⏳</div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">You're in, <span id="waitName"></span>!</h2>
-    <p id="waitMsg" class="font-bold text-slate-700 mt-2">Waiting for your teacher to start the game…</p>
-    <div class="conveyor-track h-5 w-full mt-6"></div>
-    <p class="mt-5 font-extrabold text-slate-700"><span id="waitCount" class="tnum">1</span> player(s) in the room</p>
-    <p id="waitOffline" class="mt-4 comic-card-sm bg-amber-100 p-3 text-sm font-bold" hidden>The live connection isn't working in this view. Open the game link in your browser while signed in to Claude, then try again.</p>
-  </section>
-
-  <!-- ============ STUDENT: QUESTION ============ -->
-  <section id="studentGame" class="flex flex-col gap-3.5" hidden>
-    <div class="grid grid-cols-3 gap-2.5 items-stretch">
-      <div class="comic-card-sm px-3 sm:px-4 py-2 bg-emerald-100 min-w-0">
-        <div id="sgName" class="font-cartoon font-bold text-emerald-800 text-sm truncate"></div>
-        <div id="sgScore" class="font-cartoon font-extrabold text-2xl sm:text-3xl tnum">0</div>
-      </div>
-      <div class="comic-card-sm px-3 py-2 bg-white flex flex-col justify-center items-center">
-        <div id="sgRound" class="font-cartoon font-bold text-sm sm:text-base tnum">Q 1 / 8</div>
-        <div id="sgTimerWrap" class="w-full h-3.5 bg-slate-200 border-2 border-slate-800 rounded-full overflow-hidden mt-1.5">
-          <div id="sgTimer" class="h-full bg-emerald-400" style="width:100%"></div>
+    <!-- ==================== 1. START / LOBBY SCREEN ==================== -->
+    <section id="startScreen" class="comic-card p-5 sm:p-8 bg-gradient-to-b from-white via-amber-50 to-emerald-50 pop-in">
+      <!-- Hero Banner -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 border-b-4 border-dashed border-slate-300">
+        <div class="text-center md:text-left">
+          <div class="inline-flex items-center gap-2 bg-amber-300 border-3 border-slate-800 rounded-full px-4 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2 shadow-[0_3px_0_#1e293b]">
+            <span>🏭 Manufacturing</span>
+            <span>•</span>
+            <span>🌱 Natural Cycles</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight drop-shadow-[0_3px_0_#facc15]">
+            PROCESS FACTORY &amp; NATURE LAB!
+          </h1>
+          <p class="text-slate-700 font-bold text-sm sm:text-lg mt-2 max-w-2xl">
+            Warm up your IELTS Task 1 skills! Sort factory steps, flip Active to Passive voice, build life cycles, and beat the clock!
+          </p>
         </div>
-      </div>
-      <div class="comic-card-sm px-3 sm:px-4 py-2 bg-amber-100 text-right">
-        <div class="font-cartoon font-bold text-amber-800 text-sm">Rank</div>
-        <div id="sgRank" class="font-cartoon font-extrabold text-2xl sm:text-3xl tnum">–</div>
-      </div>
-    </div>
-    <div id="sgStage" class="comic-card p-4 sm:p-7 bg-white relative overflow-hidden"></div>
-  </section>
 
-  <!-- ============ STUDENT: END ============ -->
-  <section id="studentEnd" class="comic-card p-6 sm:p-8 bg-gradient-to-b from-yellow-100 via-white to-sky-100 text-center pop-in" hidden>
-    <div class="text-6xl bounce-slow" aria-hidden="true">🏆</div>
-    <h2 class="text-3xl sm:text-5xl font-extrabold drop-shadow-[0_3px_0_#facc15]">Game over!</h2>
-    <p class="font-bold text-lg mt-1"><span id="seName"></span>, you finished <span id="seRank" class="font-cartoon"></span></p>
-    <div class="comic-card-sm bg-emerald-100 inline-block px-8 py-3 my-5">
-      <div class="font-cartoon font-bold text-emerald-800">Final score</div>
-      <div id="seScore" class="font-cartoon font-extrabold text-5xl tnum">0</div>
-    </div>
-    <div class="text-left max-w-3xl mx-auto">
-      <h3 class="font-cartoon font-bold text-lg sm:text-xl mb-2">📚 Your recap</h3>
-      <div id="seRecap" class="max-h-72 overflow-y-auto flex flex-col gap-2 pr-1"></div>
-    </div>
-    <p class="mt-5 font-bold text-slate-600">Stay on this page. If your teacher starts a new game, it will appear here.</p>
-  </section>
-
-  <!-- ============ TEACHER: SETUP / LOBBY ============ -->
-  <section id="teacherSetup" class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4" hidden>
-    <div class="comic-card p-5 sm:p-7 bg-gradient-to-b from-white via-amber-50 to-emerald-50 min-w-0">
-      <h2 class="text-2xl sm:text-3xl font-extrabold">Set up the live game</h2>
-      <p class="font-bold text-slate-600 mt-1">Share this page's link with your class. Students choose "Student", type their name and appear on the right.</p>
-
-      <div class="font-cartoon font-bold text-lg mt-5 mb-2">1. Choose the challenge</div>
-      <div id="modeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
-      <div class="grid grid-cols-2 gap-3 mt-5">
-        <div>
-          <div class="font-cartoon font-bold text-lg mb-2">2. Questions</div>
-          <button id="roundsBtn" type="button" class="comic-btn bg-white w-full py-2.5 font-cartoon font-bold">🎯 8 Questions</button>
-        </div>
-        <div>
-          <div class="font-cartoon font-bold text-lg mb-2">3. Timer</div>
-          <button id="timerBtn" type="button" class="comic-btn bg-emerald-300 w-full py-2.5 font-cartoon font-bold">⚡ 20s Timer: ON</button>
+        <!-- Cartoon Mascot Illustration (Gear + Sprout SVG) -->
+        <div class="shrink-0 bounce-slow">
+          <svg width="135" height="125" viewBox="0 0 140 130" fill="none">
+            <!-- Factory Gear -->
+            <g class="gear-spin" style="transform-origin: 54px 66px;">
+              <circle cx="54" cy="66" r="32" fill="#fb923c" stroke="#1e293b" stroke-width="4"/>
+              <circle cx="54" cy="66" r="14" fill="#fef08a" stroke="#1e293b" stroke-width="4"/>
+              <rect x="48" y="24" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+              <rect x="48" y="96" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+              <rect x="12" y="60" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+              <rect x="84" y="60" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+            </g>
+            <!-- Cute Eyes on Gear -->
+            <circle cx="48" cy="64" r="3.5" fill="#1e293b"/>
+            <circle cx="60" cy="64" r="3.5" fill="#1e293b"/>
+            <path d="M49 71 Q54 76 59 71" stroke="#1e293b" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Sprouting Leaf on Right -->
+            <path d="M92 98 C92 72, 102 52, 102 36" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+            <path d="M102 54 C122 44, 132 56, 122 68 C112 76, 102 64, 102 54 Z" fill="#4ade80" stroke="#1e293b" stroke-width="3.5"/>
+            <path d="M101 42 C84 28, 76 40, 86 52 C94 60, 101 50, 101 42 Z" fill="#86efac" stroke="#1e293b" stroke-width="3.5"/>
+          </svg>
         </div>
       </div>
 
-      <button id="startLiveBtn" type="button" class="comic-btn dim w-full mt-6 bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 text-white py-4 font-cartoon font-bold text-xl sm:text-2xl" style="color:#fff">🚀 Start the game for everyone</button>
-      <p id="setupNote" class="text-sm font-bold text-slate-600 mt-2 text-center"></p>
-    </div>
-    <aside class="comic-card p-4 sm:p-5 bg-white min-w-0">
-      <div class="flex items-center justify-between">
-        <h3 class="font-cartoon font-bold text-xl">Players joined</h3>
-        <span id="lobbyCount" class="font-cartoon font-extrabold text-2xl tnum bg-amber-300 border-[3px] border-slate-800 rounded-full px-3">0</span>
-      </div>
-      <div id="lobbyList" class="mt-3 flex flex-wrap gap-2"></div>
-      <p id="lobbyEmpty" class="mt-3 font-bold text-slate-500 text-sm">Nobody yet. Names show up here as students join.</p>
-    </aside>
-  </section>
+      <!-- Setup Controls: Team Mode & Timer Toggle -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+        <!-- Play Mode Selector -->
+        <div class="comic-card-sm p-4 bg-sky-100">
+          <div class="font-cartoon font-bold text-slate-800 text-base sm:text-lg mb-2 flex items-center gap-2">
+            <span>⚔️</span> <span>1. Choose Classroom Mode:</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="modeTeamsBtn" onclick="setPlayMode('teams')" class="comic-btn bg-amber-300 py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-900 ring-4 ring-slate-900">
+              🔴 Red vs Blue 🔵
+            </button>
+            <button id="modeSoloBtn" onclick="setPlayMode('solo')" class="comic-btn bg-white py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-700">
+              🧑‍🎓 Solo Practice
+            </button>
+          </div>
+        </div>
 
-  <!-- ============ TEACHER: LIVE GAME ============ -->
-  <section id="teacherGame" class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-4 items-start" hidden>
-    <div class="flex flex-col gap-3 min-w-0">
-      <div class="comic-card-sm bg-white p-3 flex flex-wrap items-center gap-3 justify-between">
-        <div class="flex items-center gap-3">
-          <span id="tgRound" class="font-cartoon font-bold text-lg tnum">Question 1 / 8</span>
-          <span id="tgTimerText" class="font-cartoon font-bold text-lg tnum bg-emerald-200 border-2 border-slate-800 rounded-full px-3"></span>
-        </div>
-        <div class="flex items-center gap-2 font-extrabold">
-          <span>Answered:</span><span id="tgAnswered" class="font-cartoon text-xl tnum">0 / 0</span>
-        </div>
-      </div>
-      <div id="tgStage" class="comic-card p-4 sm:p-7 bg-white relative overflow-hidden"></div>
-      <div class="comic-card-sm bg-white p-3 flex flex-col gap-3">
-        <div class="flex flex-wrap gap-2 justify-between">
-          <button id="tgPrev" type="button" class="comic-btn dim bg-white px-4 py-2.5 font-cartoon font-bold">⬅️ Previous</button>
-          <button id="tgReveal" type="button" class="comic-btn dim bg-emerald-300 px-5 py-2.5 font-cartoon font-bold">👀 Reveal answer</button>
-          <button id="tgNext" type="button" class="comic-btn dim bg-amber-300 px-5 py-2.5 font-cartoon font-bold">Next ➡️</button>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-xs font-black uppercase tracking-wider text-slate-500 mr-1">Jump to</span>
-          <div id="tgDots" class="flex flex-wrap gap-1.5"></div>
-          <button id="tgEnd" type="button" class="comic-btn bg-pink-300 px-3 py-1.5 font-cartoon font-bold text-sm ml-auto">🏁 End game</button>
+        <!-- Timer & Questions Selector -->
+        <div class="comic-card-sm p-4 bg-amber-100">
+          <div class="font-cartoon font-bold text-slate-800 text-base sm:text-lg mb-2 flex items-center gap-2">
+            <span>⏱️</span> <span>2. Pace &amp; Rounds:</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="timerToggleBtn" onclick="toggleTimerSetting()" class="comic-btn bg-emerald-300 py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-900">
+              ⚡ 20s Timer: ON
+            </button>
+            <button id="roundsToggleBtn" onclick="cycleRounds()" class="comic-btn bg-white py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-900">
+              🎯 8 Rounds
+            </button>
+          </div>
         </div>
       </div>
-    </div>
-    <aside class="comic-card p-4 bg-white min-w-0 lg:sticky" style="top: calc(env(safe-area-inset-top, 0px) + 12px)">
-      <div class="flex items-center justify-between mb-2">
-        <h3 class="font-cartoon font-bold text-xl">🏆 Live leaderboard</h3>
-        <span id="lbCount" class="text-sm font-extrabold text-slate-600 tnum"></span>
+
+      <!-- 4 Game Mode Launch Cards -->
+      <div class="font-cartoon font-bold text-slate-800 text-lg sm:text-xl mb-3 flex items-center gap-2">
+        <span>🎮</span> <span>3. Pick a Warm-Up Challenge to Start:</span>
       </div>
-      <div id="leaderboard" class="flex flex-col gap-1.5 max-h-[70vh] overflow-y-auto pr-1"></div>
-      <p id="lbEmpty" class="font-bold text-slate-500 text-sm" hidden>No students connected.</p>
-    </aside>
-  </section>
 
-  <!-- ============ TEACHER: END ============ -->
-  <section id="teacherEnd" class="comic-card p-6 sm:p-8 bg-gradient-to-b from-yellow-100 via-white to-sky-100 text-center pop-in" hidden>
-    <div class="text-6xl bounce-slow" aria-hidden="true">🏆</div>
-    <h2 class="text-3xl sm:text-5xl font-extrabold drop-shadow-[0_3px_0_#facc15]">Class champions!</h2>
-    <div id="podium" class="grid grid-cols-3 gap-3 items-end max-w-2xl mx-auto mt-6"></div>
-    <div class="max-w-xl mx-auto mt-6 text-left">
-      <h3 class="font-cartoon font-bold text-lg mb-2">Full results</h3>
-      <div id="finalBoard" class="flex flex-col gap-1.5 max-h-72 overflow-y-auto pr-1"></div>
-    </div>
-    <div class="flex flex-wrap justify-center gap-3 mt-6">
-      <button id="teReview" type="button" class="comic-btn bg-white px-5 py-3 font-cartoon font-bold">⬅️ Back to questions</button>
-      <button id="teNew" type="button" class="comic-btn bg-emerald-400 px-6 py-3 font-cartoon font-extrabold text-lg">🔄 New game</button>
-    </div>
-  </section>
-</main>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Mode 1: Odd Step Out -->
+        <button onclick="startGame('odd')" class="comic-btn bg-orange-300 hover:bg-orange-400 p-4 text-left flex items-start gap-3.5">
+          <div class="text-3xl sm:text-4xl bg-white border-3 border-slate-800 rounded-2xl p-2.5 shrink-0 shadow-[0_3px_0_#1e293b]">📦</div>
+          <div>
+            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900">1. Odd Step Out</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">
+              Spot the intruder verb on the conveyor belt! Separate Manufacturing from Natural Processes &amp; stages.
+            </p>
+          </div>
+        </button>
 
-<footer class="relative z-10 mt-4 text-center text-xs font-extrabold text-slate-700/80">Built from IELTS Writing Task 1 Process Vocabulary &amp; Grammar • Manufacturing &amp; Natural Processes</footer>
+        <!-- Mode 2: Active -> Passive Flip -->
+        <button onclick="startGame('passive')" class="comic-btn bg-sky-300 hover:bg-sky-400 p-4 text-left flex items-start gap-3.5">
+          <div class="text-3xl sm:text-4xl bg-white border-3 border-slate-800 rounded-2xl p-2.5 shrink-0 shadow-[0_3px_0_#1e293b]">🔄</div>
+          <div>
+            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900">2. Passive Machine Flip</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">
+              Transform active sentences into Task 1 Passive Voice—and watch out for natural active traps!
+            </p>
+          </div>
+        </button>
 
-<script>
+        <!-- Mode 3: Sequence Builder -->
+        <button onclick="startGame('sequence')" class="comic-btn bg-emerald-300 hover:bg-emerald-400 p-4 text-left flex items-start gap-3.5">
+          <div class="text-3xl sm:text-4xl bg-white border-3 border-slate-800 rounded-2xl p-2.5 shrink-0 shadow-[0_3px_0_#1e293b]">🧩</div>
+          <div>
+            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900">3. Process Stage Builder</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">
+              Click 4 scrambled stages in the right order using <em>Initially, Next, Once, Finally</em>!
+            </p>
+          </div>
+        </button>
+
+        <!-- Mode 4: Vocab Speed Blitz -->
+        <button onclick="startGame('vocab')" class="comic-btn bg-yellow-300 hover:bg-yellow-400 p-4 text-left flex items-start gap-3.5">
+          <div class="text-3xl sm:text-4xl bg-white border-3 border-slate-800 rounded-2xl p-2.5 shrink-0 shadow-[0_3px_0_#1e293b]">⚡</div>
+          <div>
+            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900">4. Process Vocab Blitz</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">
+              Master B1–C2 verbs (<em>germinate, mill, condense, ferment, yield</em>) with IPA &amp; Vietnamese meanings!
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Mixed All-In-One Button -->
+      <button onclick="startGame('mix')" class="comic-btn w-full mt-4 bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 text-white py-3.5 px-5 font-cartoon font-bold text-lg sm:text-2xl flex items-center justify-center gap-3">
+        <span>🚀</span>
+        <span>ULTIMATE MIXED CHALLENGE (All 4 Modes!)</span>
+        <span>🏆</span>
+      </button>
+    </section>
+
+    <!-- ==================== 2. ACTIVE GAMEPLAY SCREEN ==================== -->
+    <section id="gameScreen" class="hidden flex-col gap-3.5 pop-in">
+
+      <!-- Top Scoreboard & Turn Banner -->
+      <div id="scoreboardBar" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
+        <!-- Team Red / Solo Score -->
+        <div id="redTeamCard" class="comic-card-sm px-4 py-2.5 bg-red-100 flex items-center justify-between transition-all">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🚀</span>
+            <div>
+              <div id="p1Name" class="font-cartoon font-bold text-red-700 text-sm sm:text-base leading-none">TEAM RED</div>
+              <div id="p1TurnTag" class="text-[11px] font-black uppercase text-red-600 mt-0.5">● YOUR TURN!</div>
+            </div>
+          </div>
+          <div id="redScore" class="font-cartoon font-extrabold text-2xl sm:text-3xl text-slate-900">0</div>
+        </div>
+
+        <!-- Round & Streak Center Status -->
+        <div class="comic-card-sm px-4 py-2 bg-white flex flex-col items-center justify-center">
+          <div class="flex items-center gap-3">
+            <span id="roundCounter" class="font-cartoon font-bold text-slate-800 text-sm sm:text-base">Round 1 / 8</span>
+            <span id="streakBadge" class="hidden bg-amber-300 border-2 border-slate-800 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-slate-900">
+              🔥 2x Streak!
+            </span>
+          </div>
+          <!-- Timer Progress Bar -->
+          <div id="timerContainer" class="w-full h-3.5 bg-slate-200 border-2 border-slate-800 rounded-full overflow-hidden mt-1.5">
+            <div id="timerFill" class="h-full bg-emerald-400 transition-all duration-100" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- Team Blue Card (Hidden in Solo Mode) -->
+        <div id="blueTeamCard" class="comic-card-sm px-4 py-2.5 bg-blue-100 flex items-center justify-between transition-all">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">⚡</span>
+            <div>
+              <div class="font-cartoon font-bold text-blue-700 text-sm sm:text-base leading-none">TEAM BLUE</div>
+              <div id="p2TurnTag" class="text-[11px] font-black uppercase text-blue-600 mt-0.5 hidden">● YOUR TURN!</div>
+            </div>
+          </div>
+          <div id="blueScore" class="font-cartoon font-extrabold text-2xl sm:text-3xl text-slate-900">0</div>
+        </div>
+      </div>
+
+      <!-- Main Question Stage Card -->
+      <div id="questionStage" class="comic-card p-5 sm:p-7 bg-white relative overflow-hidden">
+        <!-- Mode Badge + Hint Tag -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="modeBadge" class="inline-flex items-center gap-1.5 bg-amber-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900">
+            📦 ODD STEP OUT
+          </span>
+          <span id="categoryHintBadge" class="inline-flex items-center gap-1 bg-slate-100 border-2 border-slate-800 rounded-full px-3 py-1 font-bold text-xs text-slate-700">
+            Category: Manufacturing vs. Natural
+          </span>
+        </div>
+
+        <!-- Prompt / Question Title -->
+        <h2 id="questionPrompt" class="text-xl sm:text-3xl font-extrabold text-slate-900 leading-snug mb-2">
+          Which word does NOT belong on this conveyor belt?
+        </h2>
+        <p id="questionSubtext" class="text-sm sm:text-base font-bold text-slate-600 mb-4">
+          Click the odd item out!
+        </p>
+
+        <!-- Dynamic Interactive Area (Changes per Game Mode) -->
+        <div id="interactiveArea" class="my-2"></div>
+
+        <!-- Cartoon Conveyor Belt Decoration (Shown in Odd Step Out & Passive Flip) -->
+        <div id="conveyorVisual" class="mt-4 pt-1">
+          <div class="conveyor-track h-5 w-full"></div>
+        </div>
+
+        <!-- Feedback Banner (Appears After Answering) -->
+        <div id="feedbackBox" class="hidden mt-5 comic-card-sm p-4 sm:p-5 pop-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div id="feedbackTitle" class="font-cartoon font-extrabold text-xl sm:text-2xl flex items-center gap-2">
+                🎉 Awesome Job! +100 pts
+              </div>
+              <p id="feedbackExplanation" class="text-slate-800 font-bold text-sm sm:text-base mt-1"></p>
+              <div id="vocabMetaTags" class="flex flex-wrap items-center gap-2 mt-2"></div>
+            </div>
+            <button id="nextRoundBtn" onclick="nextRound()" class="comic-btn bg-amber-300 hover:bg-amber-400 px-6 py-3 font-cartoon font-extrabold text-slate-900 text-base sm:text-lg shrink-0 flex items-center justify-center gap-2">
+              <span>Next Round</span> <span>➡️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. END / PODIUM SCREEN ==================== -->
+    <section id="endScreen" class="hidden comic-card p-6 sm:p-8 bg-gradient-to-b from-yellow-100 via-white to-sky-100 pop-in text-center">
+      <div class="text-5xl sm:text-6xl mb-2 bounce-slow">🏆</div>
+      <h2 id="winnerHeadline" class="text-3xl sm:text-5xl font-extrabold text-slate-900 drop-shadow-[0_3px_0_#facc15]">
+        TEAM RED WINS!
+      </h2>
+      <p id="winnerSubtext" class="text-slate-700 font-bold text-base sm:text-lg mt-1">
+        Process Factory &amp; Nature Lab Champions!
+      </p>
+
+      <!-- Final Scores Display -->
+      <div id="finalScoresGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto my-6">
+        <div class="comic-card-sm p-4 bg-red-100">
+          <div class="font-cartoon font-bold text-red-700 text-lg">🚀 TEAM RED</div>
+          <div id="finalRedScore" class="font-cartoon font-extrabold text-4xl text-slate-900 mt-1">0</div>
+        </div>
+        <div id="finalBlueBox" class="comic-card-sm p-4 bg-blue-100">
+          <div class="font-cartoon font-bold text-blue-700 text-lg">⚡ TEAM BLUE</div>
+          <div id="finalBlueScore" class="font-cartoon font-extrabold text-4xl text-slate-900 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Review Key Vocabulary Learned -->
+      <div class="text-left max-w-3xl mx-auto my-5">
+        <h3 class="font-cartoon font-bold text-lg sm:text-xl text-slate-800 mb-2 flex items-center gap-2">
+          <span>📚</span> <span>Round Recap — Key IELTS Task 1 Takeaways:</span>
+        </h3>
+        <div id="recapList" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
+      </div>
+
+      <!-- Play Again Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+        <button onclick="restartSameMode()" class="comic-btn bg-emerald-400 hover:bg-emerald-500 px-6 py-3.5 font-cartoon font-extrabold text-slate-900 text-lg flex items-center gap-2">
+          <span>🔄</span> <span>Play Again</span>
+        </button>
+        <button onclick="returnToMenu()" class="comic-btn bg-amber-300 hover:bg-amber-400 px-6 py-3.5 font-cartoon font-extrabold text-slate-900 text-lg flex items-center gap-2">
+          <span>🏠</span> <span>Choose Another Mode</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="relative z-10 mt-3 text-center text-xs font-extrabold text-slate-700/80">
+    Built from IELTS Writing Task 1 Process Vocabulary &amp; Grammar • Manufacturing &amp; Natural Processes
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. SYNTHESIZED CARTOON SOUND EFFECTS (Web Audio API - Zero External URLs)
+       ========================================================================= */
     let audioCtx = null;
     let soundEnabled = true;
 
@@ -346,6 +579,18 @@
       }
     }
 
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'Sound ON' : 'Muted';
+      if (soundEnabled) playSound('pop');
+    }
+
+    /* =========================================================================
+       2. CURRICULUM QUESTION BANKS (From User's TỪ VỰNG TASK 1 PROCESS.docx)
+       ========================================================================= */
+
+    // MODE 1: ODD STEP OUT (4 crates, 3 match a category/sequence, 1 is the intruder)
     const ODD_STEP_BANK = [
       {
         category: "Manufacturing vs. Natural Process",
@@ -711,714 +956,819 @@
       }
     ];
 
+    /* =========================================================================
+       3. GAME STATE & CONFIGURATION
+       ========================================================================= */
+    const state = {
+      playMode: 'teams',      // 'teams' | 'solo'
+      timerEnabled: true,     // true (20s) | false (Untimed)
+      totalRounds: 8,         // 6 | 8 | 12
+      gameMode: 'mix',        // 'odd' | 'passive' | 'sequence' | 'vocab' | 'mix'
+      currentRoundIndex: 0,
+      questions: [],
+      redScore: 0,
+      blueScore: 0,
+      activeTeam: 'red',      // 'red' | 'blue'
+      streak: 0,
+      answered: false,
+      timerInterval: null,
+      timeLeft: 20,
+      maxTime: 20,
+      sequenceSelected: [],   // Tracks selected step orders in Sequence Builder
+      recapLog: []
+    };
 
-    /* ====================== LIVE CLASSROOM LOGIC ====================== */
-    const BANKS = { odd: ODD_STEP_BANK, passive: PASSIVE_FLIP_BANK, sequence: SEQUENCE_BANK, vocab: VOCAB_BLITZ_BANK };
-    const MODES = [
-      { id: 'mix', icon: '🚀', name: 'Ultimate Mixed Challenge', desc: 'All 4 question types', cls: 'bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-300 sm:col-span-2' },
-      { id: 'odd', icon: '📦', name: 'Odd Step Out', desc: 'Spot the intruder verb', cls: 'bg-orange-300' },
-      { id: 'passive', icon: '🔄', name: 'Passive Machine Flip', desc: 'Active → passive voice', cls: 'bg-sky-300' },
-      { id: 'sequence', icon: '🧩', name: 'Process Stage Builder', desc: 'Order the 4 stages', cls: 'bg-emerald-300' },
-      { id: 'vocab', icon: '⚡', name: 'Process Vocab Blitz', desc: 'B1–C2 verbs with IPA', cls: 'bg-yellow-300' }
-    ];
-    const MAX_TIME = 20;
-    const $ = (id) => document.getElementById(id);
-    const SCREENS = ['roleScreen', 'nameScreen', 'waitScreen', 'studentGame', 'studentEnd', 'teacherSetup', 'teacherGame', 'teacherEnd'];
-    function show(id) { SCREENS.forEach(s => { $(s).hidden = s !== id; }); }
+    /* =========================================================================
+       4. LOBBY SETTINGS HANDLERS
+       ========================================================================= */
+    function setPlayMode(mode) {
+      playSound('pop');
+      state.playMode = mode;
+      const teamsBtn = document.getElementById('modeTeamsBtn');
+      const soloBtn = document.getElementById('modeSoloBtn');
 
-    function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-    function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-
-    // Capabilities (filled in when they resolve)
-    let db = null, room = null, userCap = null, canEdit = null;
-    let peers = [];
-    let role = null;              // 'student' | 'teacher'
-    const salt = Math.random().toString(36).slice(2);
-
-    // Shared game state, written by the teacher
-    let live = { gid: null, mode: 'mix', deck: [], idx: 0, phase: 'lobby', revealed: false, timer: true, rev: 0 };
-
-    // Student's own state
-    const me = { name: '', answers: {}, streak: 0, gid: null };
-    const qStartLocal = {};       // idx -> local timestamp the student first saw it
-    let studentTimer = null, teacherTimer = null, teacherQAt = 0;
-    let seqProgress = { idx: -1, picked: [], mistakes: 0 };
-
-    // Teacher setup choices
-    const setup = { mode: 'mix', rounds: 8, timer: true };
-
-    /* ---------- helpers ---------- */
-    function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-    function seededShuffle(arr, seedStr) {
-      let s = hash(seedStr) || 1;
-      const rnd = () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-      return a;
+      if (mode === 'teams') {
+        teamsBtn.className = "comic-btn bg-amber-300 py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-900 ring-4 ring-slate-900";
+        soloBtn.className = "comic-btn bg-white py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-700";
+      } else {
+        soloBtn.className = "comic-btn bg-amber-300 py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-900 ring-4 ring-slate-900";
+        teamsBtn.className = "comic-btn bg-white py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-700";
+      }
     }
-    function shuffle(arr) { return seededShuffle(arr, Math.random().toString()); }
-    function cleanName(s) { return String(s || '').replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁤﻿]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); }
-    function qAt(i) { const e = live.deck[i]; return e ? { type: e[0], data: BANKS[e[0]][e[1]] } : null; }
-    function myScore() { return Object.values(me.answers).reduce((a, r) => a + (r.pts || 0), 0); }
-    function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
-    function buildDeck(mode, count) {
-      const idxs = (t) => BANKS[t].map((_, i) => [t, i]);
-      if (mode === 'mix') {
-        const lists = ['odd', 'passive', 'sequence', 'vocab'].map(t => shuffle(idxs(t)));
-        const pool = [];
-        const maxLen = Math.max(...lists.map(l => l.length));
-        for (let i = 0; i < maxLen; i++) lists.forEach(l => { if (l[i]) pool.push(l[i]); });
+    function toggleTimerSetting() {
+      playSound('pop');
+      state.timerEnabled = !state.timerEnabled;
+      const btn = document.getElementById('timerToggleBtn');
+      if (state.timerEnabled) {
+        btn.textContent = "⚡ 20s Timer: ON";
+        btn.classList.remove('bg-slate-200');
+        btn.classList.add('bg-emerald-300');
+      } else {
+        btn.textContent = "🐢 Untimed Mode";
+        btn.classList.remove('bg-emerald-300');
+        btn.classList.add('bg-slate-200');
+      }
+    }
+
+    function cycleRounds() {
+      playSound('pop');
+      const options = [6, 8, 12];
+      const nextIdx = (options.indexOf(state.totalRounds) + 1) % options.length;
+      state.totalRounds = options[nextIdx];
+      document.getElementById('roundsToggleBtn').textContent = `🎯 ${state.totalRounds} Rounds`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionDeck(mode, count) {
+      let pool = [];
+      if (mode === 'odd') {
+        pool = ODD_STEP_BANK.map(q => ({ type: 'odd', data: q }));
+      } else if (mode === 'passive') {
+        pool = PASSIVE_FLIP_BANK.map(q => ({ type: 'passive', data: q }));
+      } else if (mode === 'sequence') {
+        pool = SEQUENCE_BANK.map(q => ({ type: 'sequence', data: q }));
+      } else if (mode === 'vocab') {
+        pool = VOCAB_BLITZ_BANK.map(q => ({ type: 'vocab', data: q }));
+      } else {
+        // Mixed mode: balanced rotation across all 4 types
+        const odd = shuffleArray(ODD_STEP_BANK).map(q => ({ type: 'odd', data: q }));
+        const pas = shuffleArray(PASSIVE_FLIP_BANK).map(q => ({ type: 'passive', data: q }));
+        const seq = shuffleArray(SEQUENCE_BANK).map(q => ({ type: 'sequence', data: q }));
+        const voc = shuffleArray(VOCAB_BLITZ_BANK).map(q => ({ type: 'vocab', data: q }));
+        const maxLen = Math.max(odd.length, pas.length, seq.length, voc.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (odd[i]) pool.push(odd[i]);
+          if (pas[i]) pool.push(pas[i]);
+          if (seq[i]) pool.push(seq[i]);
+          if (voc[i]) pool.push(voc[i]);
+        }
         return pool.slice(0, count);
       }
-      const base = idxs(mode);
-      let out = shuffle(base);
-      while (out.length < count) out = out.concat(shuffle(base));
-      return out.slice(0, count);
-    }
 
-    function validLive(s) {
-      if (!s || typeof s !== 'object' || typeof s.rev !== 'number') return false;
-      if (!Array.isArray(s.deck) || s.deck.length > 40) return false;
-      if (!s.deck.every(e => Array.isArray(e) && BANKS[e[0]] && Number.isInteger(e[1]) && BANKS[e[0]][e[1]])) return false;
-      if (!['lobby', 'question', 'end'].includes(s.phase)) return false;
-      if (!Number.isInteger(s.idx) || s.idx < 0 || (s.deck.length && s.idx >= s.deck.length)) return false;
-      return true;
-    }
-
-    /* ---------- receiving state ---------- */
-    function applyLive(s) {
-      if (!validLive(s) || s.rev <= live.rev) return;
-      const prev = live;
-      live = { gid: typeof s.gid === 'string' ? s.gid.slice(0, 40) : null, mode: s.mode, deck: s.deck, idx: s.idx, phase: s.phase, revealed: !!s.revealed, timer: s.timer !== false, rev: s.rev };
-      onLiveChanged(prev);
-    }
-
-    function onLiveChanged(prev) {
-      if (role === 'student') {
-        if (live.gid && live.gid !== me.gid) loadStudentGame(live.gid);
-        renderStudent(prev);
-      } else if (role === 'teacher') {
-        if (prev.idx !== live.idx || prev.gid !== live.gid) teacherQAt = Date.now();
-        renderTeacher();
+      const shuffled = shuffleArray(pool);
+      while (shuffled.length < count) {
+        shuffled.push(...shuffleArray(pool));
       }
+      return shuffled.slice(0, count);
     }
 
-    /* ---------- teacher writes ---------- */
-    let writeChain = Promise.resolve();
-    function writeLive(patch) {
-      live = Object.assign({}, live, patch, { rev: Math.max(Date.now(), live.rev + 1) });
-      const snapshot = JSON.parse(JSON.stringify(live));
-      if (db) {
-        writeChain = writeChain.then(() => db.doc('live/state').set(snapshot)).catch(err => {
-          if (err && (err.code === 'permission_denied' || err.code === 'not_granted')) teacherWriteFailed();
-        });
+    /* =========================================================================
+       5. START & RENDER ROUNDS
+       ========================================================================= */
+    function startGame(mode) {
+      playSound('pop');
+      state.gameMode = mode;
+      state.currentRoundIndex = 0;
+      state.redScore = 0;
+      state.blueScore = 0;
+      state.activeTeam = 'red';
+      state.streak = 0;
+      state.recapLog = [];
+      state.questions = buildQuestionDeck(mode, state.totalRounds);
+
+      // Toggle Screens
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      document.getElementById('gameScreen').classList.add('flex');
+      document.getElementById('homeBtn').classList.remove('hidden');
+
+      // Setup Scoreboard Layout (Teams vs Solo)
+      const blueCard = document.getElementById('blueTeamCard');
+      const p1Name = document.getElementById('p1Name');
+      const scoreboardBar = document.getElementById('scoreboardBar');
+
+      if (state.playMode === 'teams') {
+        blueCard.classList.remove('hidden');
+        p1Name.textContent = "TEAM RED";
+        scoreboardBar.className = "grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center";
+      } else {
+        blueCard.classList.add('hidden');
+        p1Name.textContent = "PLAYER SCORE";
+        scoreboardBar.className = "grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center";
       }
-      emitLive();
-      renderTeacher();
-    }
-    function emitLive() {
-      if (role !== 'teacher' || !room || !live.rev) return;
-      room.emit('game', live).catch(err => { if (err && err.code === 'not_permitted') teacherWriteFailed(); });
-    }
-    function teacherWriteFailed() {
-      $('setupNote').textContent = "Your account can't control this game. Only the owner or an editor of this page can be the teacher.";
+
+      updateScoreboardUI();
+      renderRound();
     }
 
-    /* ---------- presence & leaderboard ---------- */
-    function pushPresence() {
-      if (!room) return;
-      if (role === 'teacher') { room.presence({ role: 'teacher' }).catch(() => {}); return; }
-      if (role !== 'student' || !me.name) return;
-      const cur = me.answers[live.idx];
-      room.presence({
-        role: 'student', name: me.name, gid: me.gid || '', score: myScore(),
-        a: cur && me.gid === live.gid ? { i: live.idx, ok: !!cur.ok } : null
-      }).catch(() => {});
+    function restartSameMode() {
+      startGame(state.gameMode);
     }
 
-    function students() {
-      const out = [];
-      for (const p of peers) {
-        const pr = p.presence || {};
-        if (pr.role !== 'student' || typeof pr.name !== 'string') continue;
-        const name = cleanName(pr.name) || 'Player';
-        const sameGame = live.gid && pr.gid === live.gid;
-        const score = sameGame && Number.isFinite(pr.score) ? Math.max(0, Math.min(99999, Math.round(pr.score))) : 0;
-        const a = sameGame && pr.a && pr.a.i === live.idx ? { ok: !!pr.a.ok } : null;
-        out.push({ peer: p.peer, name, score, a, isMe: p.sameTab });
+    function returnToMenu() {
+      clearInterval(state.timerInterval);
+      playSound('pop');
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('flex');
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('homeBtn').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+
+    function updateScoreboardUI() {
+      document.getElementById('redScore').textContent = state.redScore;
+      document.getElementById('blueScore').textContent = state.blueScore;
+      document.getElementById('roundCounter').textContent = `Round ${state.currentRoundIndex + 1} / ${state.totalRounds}`;
+
+      const streakBadge = document.getElementById('streakBadge');
+      if (state.streak >= 2) {
+        streakBadge.textContent = `🔥 ${state.streak}x Streak!`;
+        streakBadge.classList.remove('hidden');
+      } else {
+        streakBadge.classList.add('hidden');
       }
-      out.sort((x, y) => y.score - x.score || x.name.localeCompare(y.name));
-      return out;
-    }
 
-    function rankOf(list, score) { return list.filter(s => s.score > score).length + 1; }
+      const redCard = document.getElementById('redTeamCard');
+      const blueCard = document.getElementById('blueTeamCard');
+      const p1Tag = document.getElementById('p1TurnTag');
+      const p2Tag = document.getElementById('p2TurnTag');
 
-    function renderLeaderboard(target, list, showStatus) {
-      target.textContent = '';
-      list.forEach((s, i) => {
-        const r = rankOf(list, s.score);
-        const row = el('div', 'lb-row comic-card-sm flex items-center gap-2 px-3 py-2 ' + (r === 1 && s.score > 0 ? 'bg-amber-200' : r === 2 && s.score > 0 ? 'bg-slate-100' : r === 3 && s.score > 0 ? 'bg-orange-100' : 'bg-white'));
-        row.style.boxShadow = '0 3px 0 var(--ink)';
-        const medal = s.score > 0 ? (['🥇', '🥈', '🥉'][r - 1] || '') : '';
-        row.appendChild(el('span', 'font-cartoon font-extrabold w-8 text-center tnum', medal || String(r)));
-        row.appendChild(el('span', 'flex-1 font-extrabold truncate min-w-0', s.name));
-        if (showStatus) {
-          let st = '…', cls = 'text-slate-400', title = 'Still answering';
-          if (s.a) {
-            if (live.revealed) { st = s.a.ok ? '✅' : '❌'; cls = ''; title = s.a.ok ? 'Correct' : 'Wrong'; }
-            else { st = '✔︎'; cls = 'text-emerald-700 font-black'; title = 'Answered'; }
-          }
-          const b = el('span', 'w-7 text-center ' + cls, st); b.title = title; row.appendChild(b);
+      if (state.playMode === 'teams') {
+        if (state.activeTeam === 'red') {
+          redCard.classList.add('ring-4', 'ring-red-500', 'scale-[1.02]');
+          blueCard.classList.remove('ring-4', 'ring-blue-500', 'scale-[1.02]');
+          p1Tag.classList.remove('hidden');
+          p2Tag.classList.add('hidden');
+        } else {
+          blueCard.classList.add('ring-4', 'ring-blue-500', 'scale-[1.02]');
+          redCard.classList.remove('ring-4', 'ring-red-500', 'scale-[1.02]');
+          p2Tag.classList.remove('hidden');
+          p1Tag.classList.add('hidden');
         }
-        row.appendChild(el('span', 'font-cartoon font-extrabold text-lg tnum w-16 text-right', String(s.score)));
-        target.appendChild(row);
-      });
-    }
-
-    function onPeersChanged(change) {
-      peers = change.peers;
-      if (role === 'teacher') {
-        if (change.joined.some(p => !p.isMe)) emitLive();
-        renderTeacherPeople();
-      } else if (role === 'student') {
-        renderStudentRank();
-        $('waitCount').textContent = String(students().length);
+      } else {
+        redCard.classList.remove('ring-4', 'ring-red-500', 'scale-[1.02]');
+        p1Tag.textContent = "● KEEP GOING!";
+        p1Tag.classList.remove('hidden');
       }
     }
 
-    /* ---------- role picking ---------- */
-    $('pickStudent').onclick = () => {
-      playSound('pop');
-      role = 'student';
-      const saved = lsGet('pfl:name');
-      $('nameInput').value = typeof saved === 'string' ? saved : '';
-      show('nameScreen');
-      setTimeout(() => $('nameInput').focus(), 50);
-    };
-    $('pickTeacher').onclick = () => {
-      playSound('pop');
-      if (canEdit === false) { $('teacherDenied').hidden = false; return; }
-      role = 'teacher';
-      $('whoBadge').hidden = false; $('whoBadge').textContent = '🧑‍🏫 Teacher';
-      pushPresence();
-      teacherQAt = Date.now();
-      if (live.rev && live.phase !== 'lobby') renderTeacher(); else showTeacherSetup();
-      startTeacherTicker();
-    };
-    $('nameBack').onclick = () => { role = null; show('roleScreen'); };
-    $('nameForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const n = cleanName($('nameInput').value);
-      if (!n) { $('nameError').hidden = false; return; }
-      $('nameError').hidden = true;
-      initAudio();
-      me.name = n;
-      lsSet('pfl:name', n);
-      $('whoBadge').hidden = false; $('whoBadge').textContent = '🧑‍🎓 ' + n;
-      if (live.gid) loadStudentGame(live.gid);
-      pushPresence();
-      renderStudent(null);
-      setTimeout(() => { if (!room || !room.connected()) $('waitOffline').hidden = false; }, 9000);
-    });
+    function startRoundTimer() {
+      clearInterval(state.timerInterval);
+      const timerContainer = document.getElementById('timerContainer');
+      const timerFill = document.getElementById('timerFill');
 
-    /* ---------- student ---------- */
-    function loadStudentGame(gid) {
-      me.gid = gid;
-      const saved = lsGet('pfl:game:' + gid);
-      me.answers = saved && saved.answers && typeof saved.answers === 'object' ? saved.answers : {};
-      me.streak = saved && Number.isInteger(saved.streak) ? saved.streak : 0;
-      seqProgress = { idx: -1, picked: [], mistakes: 0 };
-    }
-    function saveStudentGame() { if (me.gid) lsSet('pfl:game:' + me.gid, { answers: me.answers, streak: me.streak }); }
-
-    function renderStudent(prev) {
-      if (role !== 'student' || !me.name) return;
-      $('waitName').textContent = me.name;
-      $('waitCount').textContent = String(Math.max(1, students().length));
-      if (!live.gid || live.phase === 'lobby' || !live.deck.length) {
-        clearInterval(studentTimer);
-        $('waitMsg').textContent = 'Waiting for your teacher to start the game…';
-        show('waitScreen');
+      if (!state.timerEnabled) {
+        timerContainer.classList.add('hidden');
         return;
       }
-      if (live.phase === 'end') { clearInterval(studentTimer); renderStudentEnd(); show('studentEnd'); return; }
 
-      const changedQ = !prev || prev.idx !== live.idx || prev.gid !== live.gid || prev.phase !== 'question' || $('studentGame').hidden;
-      const justRevealed = prev && prev.idx === live.idx && !prev.revealed && live.revealed;
-      if (live.revealed && !me.answers[live.idx]) recordAnswer(live.idx, { ok: false, pts: 0, missed: true });
-      if (changedQ || justRevealed) renderStudentQuestion(changedQ);
-      show('studentGame');
-      renderStudentHeader();
-    }
+      timerContainer.classList.remove('hidden');
+      state.maxTime = state.questions[state.currentRoundIndex].type === 'sequence' ? 30 : 20;
+      state.timeLeft = state.maxTime;
+      timerFill.style.width = '100%';
+      timerFill.className = 'h-full bg-emerald-400 transition-all duration-100';
 
-    function renderStudentHeader() {
-      $('sgName').textContent = me.name;
-      $('sgScore').textContent = String(myScore());
-      $('sgRound').textContent = `Q ${live.idx + 1} / ${live.deck.length}`;
-      renderStudentRank();
-    }
-    function renderStudentRank() {
-      if (role !== 'student') return;
-      const list = students();
-      const mine = list.find(s => s.isMe);
-      const r = rankOf(list, mine ? mine.score : myScore());
-      const txt = list.length ? `#${r}` : '–';
-      $('sgRank').textContent = txt;
-      $('seRank').textContent = list.length ? `#${r} of ${list.length}` : '';
-    }
-
-    function remainingFor(idx) {
-      const k = live.gid + ':' + idx;
-      if (!qStartLocal[k]) qStartLocal[k] = Date.now();
-      return Math.max(0, MAX_TIME - (Date.now() - qStartLocal[k]) / 1000);
-    }
-
-    function startStudentTimer(idx) {
-      clearInterval(studentTimer);
-      const wrap = $('sgTimerWrap'), fill = $('sgTimer');
-      wrap.style.visibility = live.timer ? 'visible' : 'hidden';
-      if (!live.timer || me.answers[idx] || live.revealed) { fill.style.width = me.answers[idx] ? '0%' : '100%'; return; }
-      const tick = () => {
-        const left = remainingFor(idx);
-        const pct = (left / MAX_TIME) * 100;
-        fill.style.width = pct + '%';
-        fill.className = 'h-full ' + (pct > 50 ? 'bg-emerald-400' : pct > 25 ? 'bg-amber-400' : 'bg-red-500');
-        if (left <= 0) {
-          clearInterval(studentTimer);
-          if (!me.answers[idx] && live.idx === idx) {
-            recordAnswer(idx, { ok: false, pts: 0, missed: true });
-            playSound('wrong');
-            renderStudentQuestion(false);
-            renderStudentHeader();
-          }
+      state.timerInterval = setInterval(() => {
+        if (state.answered) {
+          clearInterval(state.timerInterval);
+          return;
         }
-      };
-      tick();
-      studentTimer = setInterval(tick, 100);
-    }
+        state.timeLeft -= 0.1;
+        const pct = Math.max(0, (state.timeLeft / state.maxTime) * 100);
+        timerFill.style.width = `${pct}%`;
 
-    function recordAnswer(idx, rec) {
-      if (me.answers[idx]) return;
-      me.answers[idx] = rec;
-      me.streak = rec.ok ? me.streak + 1 : 0;
-      saveStudentGame();
-      pushPresence();
-    }
-
-    function pointsNow(idx, mistakes) {
-      const timeBonus = live.timer ? Math.round((remainingFor(idx) / MAX_TIME) * 50) : 25;
-      const streak = mistakes ? 0 : me.streak + 1;
-      const streakBonus = streak >= 2 ? (streak - 1) * 25 : 0;
-      return Math.max(50, 100 + timeBonus + streakBonus - mistakes * 25);
-    }
-
-    function studentAnswer(idx, choiceKey, isCorrect) {
-      if (me.answers[idx] || live.revealed || live.idx !== idx) return;
-      clearInterval(studentTimer);
-      const pts = isCorrect ? pointsNow(idx, 0) : 0;
-      recordAnswer(idx, { ok: isCorrect, pts, choice: choiceKey });
-      if (isCorrect) { playSound('correct'); launchConfetti(); } else { playSound('wrong'); }
-      renderStudentQuestion(false, !isCorrect);
-      renderStudentHeader();
-    }
-
-    function renderStudentQuestion(fresh, doShake) {
-      const idx = live.idx, q = qAt(idx);
-      if (!q) return;
-      const rec = me.answers[idx];
-      const stage = $('sgStage');
-      if (seqProgress.idx !== idx) seqProgress = { idx, picked: [], mistakes: 0 };
-      renderQuestion(stage, q, {
-        seed: salt + live.gid + idx,
-        locked: !!rec || live.revealed,
-        reveal: !!rec || live.revealed,
-        choice: rec ? rec.choice : null,
-        seqPicked: rec ? (rec.ok ? [1, 2, 3, 4] : seqProgress.picked) : seqProgress.picked,
-        onPick: (key, ok) => studentAnswer(idx, key, ok),
-        onSeqStep: (order, btn) => {
-          if (me.answers[idx] || live.revealed) return;
-          const expected = seqProgress.picked.length + 1;
-          if (order === expected) {
-            seqProgress.picked.push(order);
-            playSound('pop');
-            if (seqProgress.picked.length === 4) {
-              clearInterval(studentTimer);
-              const pts = pointsNow(idx, seqProgress.mistakes);
-              recordAnswer(idx, { ok: true, pts, choice: 'seq', mistakes: seqProgress.mistakes });
-              playSound('correct'); launchConfetti();
-              renderStudentHeader();
-            }
-            renderStudentQuestion(false);
-          } else {
-            seqProgress.mistakes++;
-            playSound('wrong');
-            btn.classList.add('shake-anim', 'bg-red-200');
-            setTimeout(() => btn.classList.remove('shake-anim', 'bg-red-200'), 420);
-          }
+        if (pct < 30) {
+          timerFill.className = 'h-full bg-red-500 transition-all duration-100';
+        } else if (pct < 60) {
+          timerFill.className = 'h-full bg-amber-400 transition-all duration-100';
         }
-      });
-      if (fresh) { stage.classList.remove('pop-in'); void stage.offsetWidth; stage.classList.add('pop-in'); }
-      if (doShake) { stage.classList.remove('shake-anim'); void stage.offsetWidth; stage.classList.add('shake-anim'); }
 
-      if (rec || live.revealed) {
-        const r = me.answers[idx];
-        let ok = r && r.ok, title;
-        if (r && r.ok) title = `🎉 Correct! +${r.pts} pts`;
-        else if (r && r.missed) title = live.revealed && !qStartLocal[live.gid + ':' + idx] ? '👀 Here is the answer' : "⏰ Time's up!";
-        else title = '💥 Not quite!';
-        stage.appendChild(feedbackBox(ok, title, q, live.revealed ? 'Get ready for the next question…' : 'Waiting for your teacher to move on…'));
-      }
-      if (fresh || !rec) startStudentTimer(idx);
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          handleTimeout();
+        }
+      }, 100);
     }
 
-    function renderStudentEnd() {
-      $('seName').textContent = me.name;
-      $('seScore').textContent = String(myScore());
-      renderStudentRank();
-      const box = $('seRecap'); box.textContent = '';
-      live.deck.forEach((_, i) => {
-        const q = qAt(i), r = me.answers[i];
-        const row = el('div', 'comic-card-sm p-3 ' + (r && r.ok ? 'bg-emerald-50' : 'bg-red-50'));
-        row.style.boxShadow = '0 3px 0 var(--ink)';
-        row.appendChild(el('div', 'font-extrabold text-sm', `${r && r.ok ? '✅' : r ? '❌' : '➖'} Q${i + 1} · ${q.data.category}${r && r.ok ? ` · +${r.pts}` : ''}`));
-        row.appendChild(el('div', 'text-xs font-bold text-slate-700 mt-1', q.data.explanation));
-        box.appendChild(row);
-      });
+    function handleTimeout() {
+      if (state.answered) return;
+      state.answered = true;
+      state.streak = 0;
+      playSound('wrong');
+
+      const q = state.questions[state.currentRoundIndex];
+      showFeedback(
+        false,
+        "⏰ Time's Up! 0 pts",
+        q.data.explanation,
+        []
+      );
+      revealCorrectAnswerOnBoard(q);
     }
 
-    /* ---------- shared question renderer ---------- */
-    function modeBadge(type) {
-      return {
-        odd: ['📦 ODD STEP OUT', 'bg-orange-300'],
-        passive: ['🔄 PASSIVE MACHINE FLIP', 'bg-sky-300'],
-        sequence: ['🧩 PROCESS STAGE BUILDER', 'bg-emerald-300'],
-        vocab: ['⚡ PROCESS VOCAB BLITZ', 'bg-yellow-300']
-      }[type];
-    }
+    function renderRound() {
+      state.answered = false;
+      state.sequenceSelected = [];
+      const q = state.questions[state.currentRoundIndex];
 
-    function renderQuestion(stage, q, o) {
-      stage.textContent = '';
-      const d = q.data;
-      const top = el('div', 'flex flex-wrap items-center justify-between gap-2 mb-3');
-      const [bt, bc] = modeBadge(q.type);
-      top.appendChild(el('span', `inline-flex items-center ${bc} border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm`, bt));
-      top.appendChild(el('span', 'inline-flex items-center bg-slate-100 border-2 border-slate-800 rounded-full px-3 py-1 font-bold text-xs text-slate-700', '📌 ' + d.category));
-      stage.appendChild(top);
+      // Reset Feedback & Stage Animation
+      const feedbackBox = document.getElementById('feedbackBox');
+      feedbackBox.classList.add('hidden');
+      const stage = document.getElementById('questionStage');
+      stage.classList.remove('pop-in', 'shake-anim');
+      void stage.offsetWidth;
+      stage.classList.add('pop-in');
 
-      const prompt = q.type === 'vocab' ? 'Choose the best Task 1 verb to complete the sentence:' : d.prompt;
-      const sub = { odd: 'Tap the 1 crate that does NOT belong with the others.', passive: 'Watch out for natural active verbs vs. factory passive voice!', sequence: 'Tap the 4 steps in order, from Step 1 to Step 4.', vocab: 'Pay attention to factory vs. natural process collocations!' }[q.type];
-      stage.appendChild(el('h2', 'text-xl sm:text-3xl font-extrabold leading-snug mb-1', prompt));
-      stage.appendChild(el('p', 'text-sm sm:text-base font-bold text-slate-600 mb-4', sub));
-      const letters = ['A', 'B', 'C', 'D'];
+      const modeBadge = document.getElementById('modeBadge');
+      const catBadge = document.getElementById('categoryHintBadge');
+      const promptEl = document.getElementById('questionPrompt');
+      const subtextEl = document.getElementById('questionSubtext');
+      const area = document.getElementById('interactiveArea');
+      const conveyor = document.getElementById('conveyorVisual');
 
+      catBadge.textContent = `📌 ${q.data.category}`;
+      area.innerHTML = '';
+
+      /* --- RENDER MODE 1: ODD STEP OUT --- */
       if (q.type === 'odd') {
-        const grid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4');
-        const colors = ['bg-amber-200', 'bg-sky-200', 'bg-emerald-200', 'bg-pink-200'];
-        seededShuffle(d.items, o.seed).forEach((it, i) => {
-          let bg = colors[i % 4], extra = '';
-          if (o.reveal && it.odd) { bg = 'bg-emerald-400'; extra = ' selected-ring'; }
-          else if (o.reveal && o.choice === it.word) bg = 'bg-red-400';
-          const b = el('button', `comic-btn ${bg}${extra} p-3 sm:p-4 flex flex-col items-center justify-center text-center min-h-[120px]`);
-          b.type = 'button';
-          b.appendChild(el('span', 'text-xs font-black uppercase bg-white border-2 border-slate-800 rounded-full px-2.5 py-0.5 mb-2', it.level));
-          b.appendChild(el('span', 'font-cartoon font-extrabold text-xl sm:text-2xl', it.word));
-          b.appendChild(el('span', 'text-xs font-bold text-slate-700 mt-1', it.ipa));
-          if (o.reveal) b.appendChild(el('span', 'text-xs font-extrabold text-indigo-800 mt-1 bg-white/80 px-2 py-0.5 rounded-lg', it.vi));
-          b.disabled = !!o.locked || !o.onPick;
-          if (o.onPick && !o.locked) b.onclick = () => o.onPick(it.word, !!it.odd);
-          grid.appendChild(b);
+        modeBadge.textContent = "📦 ODD STEP OUT";
+        modeBadge.className = "inline-flex items-center gap-1.5 bg-orange-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
+        promptEl.textContent = q.data.prompt;
+        subtextEl.textContent = "Click the 1 crate that does NOT belong with the others:";
+        conveyor.classList.remove('hidden');
+
+        const shuffledItems = shuffleArray(q.data.items);
+        const crateColors = ['bg-amber-200', 'bg-sky-200', 'bg-emerald-200', 'bg-pink-200'];
+        const grid = document.createElement('div');
+        grid.className = "grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-2";
+
+        shuffledItems.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `odd-crate comic-btn ${crateColors[idx % 4]} p-4 flex flex-col items-center justify-center text-center min-h-[125px]`;
+          btn.dataset.isOdd = item.odd ? "true" : "false";
+          btn.innerHTML = `
+            <span class="text-xs font-black uppercase bg-white border-2 border-slate-800 rounded-full px-2.5 py-0.5 mb-2">${item.level}</span>
+            <span class="font-cartoon font-extrabold text-xl sm:text-2xl text-slate-900">${item.word}</span>
+            <span class="text-xs font-bold text-slate-700 mt-1">${item.ipa}</span>
+            <span class="crate-vi hidden text-xs font-extrabold text-indigo-800 mt-1 bg-white/80 px-2 py-0.5 rounded-lg">${item.vi}</span>
+          `;
+          btn.onclick = () => selectOddCrate(btn, item, q.data);
+          grid.appendChild(btn);
         });
-        stage.appendChild(grid);
-        stage.appendChild(conveyor());
-      } else if (q.type === 'passive') {
-        const m = el('div', 'comic-card-sm p-4 mb-4 flex items-center gap-3');
-        m.style.background = '#0f172a';
-        m.appendChild(el('span', 'text-2xl', '📥'));
-        const t = el('div', 'min-w-0');
-        t.appendChild(el('div', 'text-[11px] uppercase tracking-wider font-extrabold', 'Raw input sentence')).style.color = '#94a3b8';
-        const s = el('div', 'font-cartoon font-bold text-lg sm:text-xl', `"${d.inputSentence}"`); s.style.color = '#fff';
-        t.appendChild(s); m.appendChild(t); stage.appendChild(m);
-        const list = el('div', 'flex flex-col gap-3');
-        seededShuffle(d.options, o.seed).forEach((op, i) => {
-          let bg = 'bg-amber-50', extra = '';
-          if (o.reveal && op.correct) { bg = 'bg-emerald-300'; extra = ' selected-ring'; }
-          else if (o.reveal && o.choice === op.text) bg = 'bg-red-300';
-          const b = el('button', `comic-btn ${bg}${extra} p-3.5 sm:p-4 text-left flex items-center gap-3`);
-          b.type = 'button';
-          b.appendChild(el('span', 'w-9 h-9 rounded-xl bg-sky-300 border-2 border-slate-800 font-cartoon font-extrabold flex items-center justify-center shrink-0', letters[i]));
-          b.appendChild(el('span', 'font-extrabold text-base sm:text-lg min-w-0', op.text));
-          b.disabled = !!o.locked || !o.onPick;
-          if (o.onPick && !o.locked) b.onclick = () => o.onPick(op.text, !!op.correct);
-          list.appendChild(b);
+        area.appendChild(grid);
+      }
+
+      /* --- RENDER MODE 2: ACTIVE -> PASSIVE FLIP --- */
+      else if (q.type === 'passive') {
+        modeBadge.textContent = "🔄 PASSIVE MACHINE FLIP";
+        modeBadge.className = "inline-flex items-center gap-1.5 bg-sky-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
+        promptEl.textContent = q.data.prompt;
+        subtextEl.textContent = "Watch out for natural active verbs vs. factory passive voice!";
+        conveyor.classList.remove('hidden');
+
+        // Input Box (Active Sentence)
+        const machineBox = document.createElement('div');
+        machineBox.className = "comic-card-sm bg-slate-900 text-amber-300 p-4 mb-4 flex flex-col sm:flex-row items-center justify-between gap-2";
+        machineBox.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">📥</span>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-extrabold">Raw Input Sentence:</div>
+              <div class="font-cartoon font-bold text-lg sm:text-xl text-white">"${q.data.inputSentence}"</div>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold bg-amber-400 text-slate-900 px-3 py-1 rounded-full border-2 border-white shrink-0">Transform ⚙️</span>
+        `;
+        area.appendChild(machineBox);
+
+        // 3 Option Buttons
+        const shuffledOpts = shuffleArray(q.data.options);
+        const list = document.createElement('div');
+        list.className = "flex flex-col gap-3";
+
+        shuffledOpts.forEach((opt, i) => {
+          const letters = ['A', 'B', 'C'];
+          const btn = document.createElement('button');
+          btn.className = "passive-opt comic-btn bg-amber-50 hover:bg-amber-100 p-3.5 sm:p-4 text-left flex items-center gap-3";
+          btn.dataset.isCorrect = opt.correct ? "true" : "false";
+          btn.innerHTML = `
+            <span class="w-9 h-9 rounded-xl bg-sky-300 border-2 border-slate-800 font-cartoon font-extrabold flex items-center justify-center shrink-0 text-slate-900">${letters[i]}</span>
+            <span class="font-extrabold text-base sm:text-lg text-slate-900">${opt.text}</span>
+          `;
+          btn.onclick = () => selectPassiveOption(btn, opt, q.data);
+          list.appendChild(btn);
         });
-        stage.appendChild(list);
-        stage.appendChild(conveyor());
-      } else if (q.type === 'sequence') {
-        const picked = o.reveal ? [1, 2, 3, 4] : (o.seqPicked || []);
-        const slots = el('div', 'grid grid-cols-4 gap-2 mb-4');
+        area.appendChild(list);
+      }
+
+      /* --- RENDER MODE 3: PROCESS SEQUENCE BUILDER --- */
+      else if (q.type === 'sequence') {
+        modeBadge.textContent = "🧩 PROCESS STAGE BUILDER";
+        modeBadge.className = "inline-flex items-center gap-1.5 bg-emerald-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
+        promptEl.textContent = q.data.prompt;
+        subtextEl.textContent = "Click the 4 steps in chronological order from Step 1 to Step 4!";
+        conveyor.classList.add('hidden');
+
+        // Progress Slots Indicator
+        const slotBar = document.createElement('div');
+        slotBar.id = "sequenceSlotBar";
+        slotBar.className = "grid grid-cols-4 gap-2 mb-4";
         for (let s = 1; s <= 4; s++) {
-          const done = picked.includes(s);
-          slots.appendChild(el('div', `comic-card-sm ${done ? 'bg-emerald-200' : 'bg-slate-100 text-slate-500'} py-2 px-1 text-center font-cartoon font-bold text-xs sm:text-sm`, `Step ${s}: ${done ? '✅' : '?'}`));
+          slotBar.innerHTML += `
+            <div id="seqSlot-${s}" class="comic-card-sm bg-slate-100 py-2 px-2 text-center font-cartoon font-bold text-xs sm:text-sm text-slate-500">
+              Step ${s}: ?
+            </div>
+          `;
         }
-        stage.appendChild(slots);
-        const list = el('div', 'flex flex-col gap-2.5');
-        seededShuffle(d.steps, o.seed).forEach((st) => {
-          const done = picked.includes(st.order);
-          const b = el('button', `comic-btn ${done ? 'bg-emerald-300' : 'bg-emerald-50'} p-3.5 text-left flex items-center gap-3`);
-          b.type = 'button';
-          b.appendChild(el('span', `w-9 h-9 rounded-xl ${done ? 'bg-amber-300' : 'bg-white'} border-2 border-slate-800 font-cartoon font-extrabold flex items-center justify-center shrink-0`, done ? String(st.order) : '?'));
-          b.appendChild(el('span', 'font-extrabold text-sm sm:text-base min-w-0', st.text));
-          b.disabled = !!o.locked || done || !o.onSeqStep;
-          if (o.onSeqStep && !o.locked && !done) b.onclick = () => o.onSeqStep(st.order, b);
-          list.appendChild(b);
+        area.appendChild(slotBar);
+
+        const shuffledSteps = shuffleArray(q.data.steps);
+        const list = document.createElement('div');
+        list.className = "flex flex-col gap-2.5";
+
+        shuffledSteps.forEach((step) => {
+          const btn = document.createElement('button');
+          btn.className = "seq-step-btn comic-btn bg-emerald-50 hover:bg-emerald-100 p-3.5 text-left flex items-center gap-3";
+          btn.dataset.order = step.order;
+          btn.innerHTML = `
+            <span class="seq-badge w-9 h-9 rounded-xl bg-white border-2 border-slate-800 font-cartoon font-extrabold flex items-center justify-center shrink-0 text-slate-800">?</span>
+            <span class="font-extrabold text-sm sm:text-base text-slate-900">${step.text}</span>
+          `;
+          btn.onclick = () => selectSequenceStep(btn, step, q.data);
+          list.appendChild(btn);
         });
-        stage.appendChild(list);
+        area.appendChild(list);
+      }
+
+      /* --- RENDER MODE 4: VOCAB SPEED BLITZ --- */
+      else if (q.type === 'vocab') {
+        modeBadge.textContent = "⚡ PROCESS VOCAB BLITZ";
+        modeBadge.className = "inline-flex items-center gap-1.5 bg-yellow-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
+        promptEl.textContent = "Choose the best Task 1 verb to complete the sentence:";
+        subtextEl.textContent = "Pay attention to factory vs. natural process collocations!";
+        conveyor.classList.add('hidden');
+
+        // Sentence Card
+        const sentenceCard = document.createElement('div');
+        sentenceCard.className = "comic-card-sm bg-amber-100 p-4 sm:p-5 mb-4 text-center";
+        sentenceCard.innerHTML = `
+          <p class="font-extrabold text-lg sm:text-2xl text-slate-900 leading-relaxed">
+            "${q.data.sentence}"
+          </p>
+        `;
+        area.appendChild(sentenceCard);
+
+        const shuffledOpts = shuffleArray(q.data.options);
+        const grid = document.createElement('div');
+        grid.className = "grid grid-cols-1 sm:grid-cols-3 gap-3";
+
+        shuffledOpts.forEach((opt, i) => {
+          const letters = ['A', 'B', 'C'];
+          const btn = document.createElement('button');
+          btn.className = "vocab-opt comic-btn bg-white hover:bg-sky-50 p-4 flex flex-col items-center justify-center text-center";
+          btn.dataset.isCorrect = opt.correct ? "true" : "false";
+          btn.innerHTML = `
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-7 h-7 rounded-lg bg-yellow-300 border-2 border-slate-800 font-cartoon font-bold text-sm flex items-center justify-center">${letters[i]}</span>
+              <span class="text-xs font-black bg-slate-200 border border-slate-800 rounded-full px-2 py-0.5">${opt.level}</span>
+            </div>
+            <span class="font-cartoon font-extrabold text-xl sm:text-2xl text-slate-900">${opt.word}</span>
+            <span class="text-xs font-bold text-slate-600 mt-0.5">${opt.ipa}</span>
+            <span class="vocab-vi hidden text-xs font-extrabold text-indigo-800 mt-1.5 bg-indigo-100 px-2.5 py-0.5 rounded-full">${opt.vi}</span>
+          `;
+          btn.onclick = () => selectVocabOption(btn, opt, q.data);
+          grid.appendChild(btn);
+        });
+        area.appendChild(grid);
+      }
+
+      updateScoreboardUI();
+      startRoundTimer();
+    }
+
+    /* =========================================================================
+       6. ANSWER EVALUATION HANDLERS
+       ========================================================================= */
+    function awardPoints(isCorrect) {
+      if (isCorrect) {
+        state.streak += 1;
+        const timeBonus = state.timerEnabled ? Math.round((state.timeLeft / state.maxTime) * 50) : 25;
+        const streakBonus = state.streak >= 2 ? (state.streak - 1) * 25 : 0;
+        const totalEarned = 100 + timeBonus + streakBonus;
+
+        if (state.playMode === 'teams' && state.activeTeam === 'blue') {
+          state.blueScore += totalEarned;
+        } else {
+          state.redScore += totalEarned;
+        }
+        updateScoreboardUI();
+        return totalEarned;
+      } else {
+        state.streak = 0;
+        updateScoreboardUI();
+        return 0;
+      }
+    }
+
+    function selectOddCrate(clickedBtn, item, data) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      const isCorrect = item.odd;
+      const pts = awardPoints(isCorrect);
+
+      document.querySelectorAll('.odd-crate').forEach(btn => {
+        btn.disabled = true;
+        btn.querySelector('.crate-vi').classList.remove('hidden');
+        if (btn.dataset.isOdd === "true") {
+          btn.classList.remove('bg-amber-200', 'bg-sky-200', 'bg-emerald-200', 'bg-pink-200');
+          btn.classList.add('bg-emerald-400', 'ring-4', 'ring-slate-900');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.add('bg-red-400');
+        }
+      });
+
+      const oddItem = data.items.find(i => i.odd);
+      const tags = [
+        `Odd Word: ${oddItem.word} (${oddItem.level})`,
+        `IPA: ${oddItem.ipa}`,
+        `Nghĩa: ${oddItem.vi}`
+      ];
+
+      state.recapLog.push({
+        label: `Odd Step Out: ${oddItem.word}`,
+        detail: `${oddItem.ipa} — ${oddItem.vi}. ${data.explanation}`,
+        correct: isCorrect
+      });
+
+      if (isCorrect) {
+        playSound('correct');
+        launchConfetti();
+        showFeedback(true, `🎉 Spot On! +${pts} pts`, data.explanation, tags);
+      } else {
+        playSound('wrong');
+        document.getElementById('questionStage').classList.add('shake-anim');
+        showFeedback(false, `💥 Not Quite! The intruder was "${oddItem.word}"`, data.explanation, tags);
+      }
+    }
+
+    function selectPassiveOption(clickedBtn, opt, data) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      const isCorrect = opt.correct;
+      const pts = awardPoints(isCorrect);
+
+      document.querySelectorAll('.passive-opt').forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.isCorrect === "true") {
+          btn.classList.remove('bg-amber-50');
+          btn.classList.add('bg-emerald-300', 'ring-4', 'ring-slate-900');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.remove('bg-amber-50');
+          btn.classList.add('bg-red-300');
+        }
+      });
+
+      const correctOpt = data.options.find(o => o.correct);
+      state.recapLog.push({
+        label: `Grammar Flip: ${correctOpt.text}`,
+        detail: data.explanation,
+        correct: isCorrect
+      });
+
+      if (isCorrect) {
+        playSound('correct');
+        launchConfetti();
+        showFeedback(true, `⚙️ Machine Success! +${pts} pts`, data.explanation, [data.badge]);
+      } else {
+        playSound('wrong');
+        document.getElementById('questionStage').classList.add('shake-anim');
+        showFeedback(false, `🔧 Gear Jammed! Check the grammar rule:`, data.explanation, [data.badge]);
+      }
+    }
+
+    function selectSequenceStep(clickedBtn, step, data) {
+      if (state.answered) return;
+      const expectedOrder = state.sequenceSelected.length + 1;
+
+      if (step.order === expectedOrder) {
+        playSound('pop');
+        state.sequenceSelected.push(step.order);
+        clickedBtn.disabled = true;
+        clickedBtn.classList.remove('bg-emerald-50');
+        clickedBtn.classList.add('bg-emerald-300');
+        const badge = clickedBtn.querySelector('.seq-badge');
+        badge.textContent = step.order;
+        badge.classList.remove('bg-white');
+        badge.classList.add('bg-amber-300');
+
+        const slot = document.getElementById(`seqSlot-${step.order}`);
+        slot.textContent = `Step ${step.order}: ✅`;
+        slot.classList.remove('bg-slate-100', 'text-slate-500');
+        slot.classList.add('bg-emerald-200', 'text-slate-900');
+
+        // All 4 steps ordered correctly!
+        if (state.sequenceSelected.length === 4) {
+          state.answered = true;
+          clearInterval(state.timerInterval);
+          const pts = awardPoints(true);
+          playSound('correct');
+          launchConfetti();
+
+          state.recapLog.push({
+            label: `Sequence: ${data.category}`,
+            detail: data.explanation,
+            correct: true
+          });
+
+          showFeedback(true, `🧩 Perfect Sequence! +${pts} pts`, data.explanation, ["Linkers: Initially → Next → Following this → Finally"]);
+        }
+      } else {
+        // Wrong order click: shake and reset selections so they can try again or fail after mistake
+        playSound('wrong');
+        clickedBtn.classList.add('shake-anim', 'bg-red-200');
+        setTimeout(() => {
+          clickedBtn.classList.remove('shake-anim', 'bg-red-200');
+        }, 420);
+        state.streak = 0;
+        updateScoreboardUI();
+      }
+    }
+
+    function selectVocabOption(clickedBtn, opt, data) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      const isCorrect = opt.correct;
+      const pts = awardPoints(isCorrect);
+
+      document.querySelectorAll('.vocab-opt').forEach(btn => {
+        btn.disabled = true;
+        btn.querySelector('.vocab-vi').classList.remove('hidden');
+        if (btn.dataset.isCorrect === "true") {
+          btn.classList.remove('bg-white');
+          btn.classList.add('bg-emerald-300', 'ring-4', 'ring-slate-900');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.remove('bg-white');
+          btn.classList.add('bg-red-300');
+        }
+      });
+
+      const correctOpt = data.options.find(o => o.correct);
+      const tags = [
+        `Verb: ${correctOpt.word} (${correctOpt.level})`,
+        `IPA: ${correctOpt.ipa}`,
+        `Nghĩa: ${correctOpt.vi}`
+      ];
+
+      state.recapLog.push({
+        label: `Vocab: ${correctOpt.word} (${correctOpt.level})`,
+        detail: `${correctOpt.ipa} — ${correctOpt.vi}. ${data.explanation}`,
+        correct: isCorrect
+      });
+
+      if (isCorrect) {
+        playSound('correct');
+        launchConfetti();
+        showFeedback(true, `⚡ Nailed It! +${pts} pts`, data.explanation, tags);
+      } else {
+        playSound('wrong');
+        document.getElementById('questionStage').classList.add('shake-anim');
+        showFeedback(false, `😅 Close! The right verb is "${correctOpt.word}"`, data.explanation, tags);
+      }
+    }
+
+    function revealCorrectAnswerOnBoard(q) {
+      if (q.type === 'odd') {
+        document.querySelectorAll('.odd-crate').forEach(btn => {
+          btn.disabled = true;
+          btn.querySelector('.crate-vi').classList.remove('hidden');
+          if (btn.dataset.isOdd === "true") btn.classList.add('bg-emerald-400');
+        });
+      } else if (q.type === 'passive') {
+        document.querySelectorAll('.passive-opt').forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.isCorrect === "true") btn.classList.add('bg-emerald-300');
+        });
+      } else if (q.type === 'sequence') {
+        document.querySelectorAll('.seq-step-btn').forEach(btn => {
+          btn.disabled = true;
+          btn.querySelector('.seq-badge').textContent = btn.dataset.order;
+          btn.classList.add('bg-emerald-200');
+        });
       } else if (q.type === 'vocab') {
-        const card = el('div', 'comic-card-sm bg-amber-100 p-4 sm:p-5 mb-4 text-center');
-        card.appendChild(el('p', 'font-extrabold text-lg sm:text-2xl leading-relaxed', `"${d.sentence}"`));
-        stage.appendChild(card);
-        const grid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-3');
-        seededShuffle(d.options, o.seed).forEach((op, i) => {
-          let bg = 'bg-white', extra = '';
-          if (o.reveal && op.correct) { bg = 'bg-emerald-300'; extra = ' selected-ring'; }
-          else if (o.reveal && o.choice === op.word) bg = 'bg-red-300';
-          const b = el('button', `comic-btn ${bg}${extra} p-4 flex flex-col items-center justify-center text-center`);
-          b.type = 'button';
-          const row = el('div', 'flex items-center gap-2 mb-1');
-          row.appendChild(el('span', 'w-7 h-7 rounded-lg bg-yellow-300 border-2 border-slate-800 font-cartoon font-bold text-sm flex items-center justify-center', letters[i]));
-          row.appendChild(el('span', 'text-xs font-black bg-slate-200 border border-slate-800 rounded-full px-2 py-0.5', op.level));
-          b.appendChild(row);
-          b.appendChild(el('span', 'font-cartoon font-extrabold text-xl sm:text-2xl', op.word));
-          b.appendChild(el('span', 'text-xs font-bold text-slate-600 mt-0.5', op.ipa));
-          if (o.reveal) b.appendChild(el('span', 'text-xs font-extrabold text-indigo-800 mt-1.5 bg-indigo-100 px-2.5 py-0.5 rounded-full', op.vi));
-          b.disabled = !!o.locked || !o.onPick;
-          if (o.onPick && !o.locked) b.onclick = () => o.onPick(op.word, !!op.correct);
-          grid.appendChild(b);
+        document.querySelectorAll('.vocab-opt').forEach(btn => {
+          btn.disabled = true;
+          btn.querySelector('.vocab-vi').classList.remove('hidden');
+          if (btn.dataset.isCorrect === "true") btn.classList.add('bg-emerald-300');
         });
-        stage.appendChild(grid);
       }
     }
 
-    function conveyor() { const w = el('div', 'mt-4 pt-1'); w.appendChild(el('div', 'conveyor-track h-5 w-full')); return w; }
+    function showFeedback(isSuccess, title, explanation, tags) {
+      const box = document.getElementById('feedbackBox');
+      const titleEl = document.getElementById('feedbackTitle');
+      const expEl = document.getElementById('feedbackExplanation');
+      const tagsEl = document.getElementById('vocabMetaTags');
+      const nextBtn = document.getElementById('nextRoundBtn');
 
-    function answerTags(q) {
-      const d = q.data;
-      if (q.type === 'odd') { const it = d.items.find(i => i.odd); return [`Odd word: ${it.word} (${it.level})`, `IPA: ${it.ipa}`, `Nghĩa: ${it.vi}`]; }
-      if (q.type === 'vocab') { const it = d.options.find(i => i.correct); return [`Verb: ${it.word} (${it.level})`, `IPA: ${it.ipa}`, `Nghĩa: ${it.vi}`]; }
-      if (q.type === 'passive') return [d.badge];
-      return ['Linkers: Initially → Next → Following this → Finally'];
+      box.classList.remove('hidden', 'bg-emerald-100', 'bg-red-100');
+      box.classList.add(isSuccess ? 'bg-emerald-100' : 'bg-red-100');
+
+      titleEl.textContent = title;
+      titleEl.className = `font-cartoon font-extrabold text-xl sm:text-2xl ${isSuccess ? 'text-emerald-800' : 'text-red-800'}`;
+      expEl.textContent = explanation;
+
+      tagsEl.innerHTML = '';
+      tags.forEach(t => {
+        const span = document.createElement('span');
+        span.className = "bg-white border-2 border-slate-800 rounded-full px-3 py-0.5 text-xs font-extrabold text-slate-900";
+        span.textContent = t;
+        tagsEl.appendChild(span);
+      });
+
+      if (state.currentRoundIndex + 1 >= state.totalRounds) {
+        nextBtn.innerHTML = `<span>See Winner Podium</span> <span>🏆</span>`;
+      } else {
+        nextBtn.innerHTML = `<span>Next Round</span> <span>➡️</span>`;
+      }
     }
 
-    function feedbackBox(ok, title, q, footer) {
-      const box = el('div', `mt-5 comic-card-sm p-4 sm:p-5 pop-in ${ok ? 'bg-emerald-100' : ok === false ? 'bg-red-100' : 'bg-sky-100'}`);
-      box.appendChild(el('div', `font-cartoon font-extrabold text-xl sm:text-2xl ${ok ? 'text-emerald-800' : ok === false ? 'text-red-800' : 'text-sky-900'}`, title));
-      box.appendChild(el('p', 'font-bold text-sm sm:text-base mt-1', q.data.explanation));
-      const tags = el('div', 'flex flex-wrap gap-2 mt-2');
-      answerTags(q).forEach(t => tags.appendChild(el('span', 'bg-white border-2 border-slate-800 rounded-full px-3 py-0.5 text-xs font-extrabold', t)));
-      box.appendChild(tags);
-      if (footer) box.appendChild(el('p', 'mt-3 text-sm font-extrabold text-slate-600', '⏳ ' + footer));
-      return box;
+    function nextRound() {
+      playSound('pop');
+      if (state.currentRoundIndex + 1 >= state.totalRounds) {
+        endGame();
+        return;
+      }
+
+      state.currentRoundIndex += 1;
+      if (state.playMode === 'teams') {
+        state.activeTeam = state.activeTeam === 'red' ? 'blue' : 'red';
+      }
+      renderRound();
     }
 
-    /* ---------- teacher ---------- */
-    function showTeacherSetup() {
-      show('teacherSetup');
-      renderModeGrid();
-      renderTeacherPeople();
-      updateSetupNote();
-    }
-    function renderModeGrid() {
-      const g = $('modeGrid'); g.textContent = '';
-      MODES.forEach(m => {
-        const b = el('button', `comic-btn ${m.cls} p-3.5 text-left flex items-center gap-3${setup.mode === m.id ? ' selected-ring' : ''}`);
-        b.type = 'button';
-        b.setAttribute('aria-pressed', setup.mode === m.id ? 'true' : 'false');
-        b.appendChild(el('span', 'text-3xl bg-white border-[3px] border-slate-800 rounded-2xl p-1.5 shrink-0', m.icon));
-        const t = el('div', 'min-w-0');
-        t.appendChild(el('div', 'font-cartoon font-bold text-lg', m.name));
-        t.appendChild(el('div', 'text-xs sm:text-sm font-bold text-slate-800', m.desc));
-        b.appendChild(t);
-        b.onclick = () => { playSound('pop'); setup.mode = m.id; renderModeGrid(); };
-        g.appendChild(b);
+    /* =========================================================================
+       7. END SCREEN & WINNER PODIUM
+       ========================================================================= */
+    function endGame() {
+      clearInterval(state.timerInterval);
+      playSound('win');
+      launchConfetti();
+
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('flex');
+      document.getElementById('endScreen').classList.remove('hidden');
+
+      const headline = document.getElementById('winnerHeadline');
+      const subtext = document.getElementById('winnerSubtext');
+      const finalRed = document.getElementById('finalRedScore');
+      const finalBlue = document.getElementById('finalBlueScore');
+      const finalBlueBox = document.getElementById('finalBlueBox');
+      const scoresGrid = document.getElementById('finalScoresGrid');
+
+      finalRed.textContent = state.redScore;
+      finalBlue.textContent = state.blueScore;
+
+      if (state.playMode === 'teams') {
+        finalBlueBox.classList.remove('hidden');
+        scoresGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto my-6";
+        if (state.redScore > state.blueScore) {
+          headline.textContent = "🚀 TEAM RED WINS!";
+          subtext.textContent = "Red Rockets dominated the Process Factory!";
+        } else if (state.blueScore > state.redScore) {
+          headline.textContent = "⚡ TEAM BLUE WINS!";
+          subtext.textContent = "Blue Bolts mastered the Nature Lab!";
+        } else {
+          headline.textContent = "🤝 IT'S A TIE!";
+          subtext.textContent = "Both teams are IELTS Task 1 Process Masters!";
+        }
+      } else {
+        finalBlueBox.classList.add('hidden');
+        scoresGrid.className = "grid grid-cols-1 max-w-xs mx-auto my-6";
+        headline.textContent = "🌟 GREAT WARM-UP!";
+        subtext.textContent = `You scored ${state.redScore} points across ${state.totalRounds} rounds!`;
+      }
+
+      // Populate Recap List
+      const recapList = document.getElementById('recapList');
+      recapList.innerHTML = '';
+      state.recapLog.forEach(entry => {
+        const div = document.createElement('div');
+        div.className = `comic-card-sm p-3 ${entry.correct ? 'bg-emerald-50' : 'bg-amber-50'} flex items-start gap-2.5`;
+        div.innerHTML = `
+          <span class="text-lg shrink-0">${entry.correct ? '✅' : '💡'}</span>
+          <div>
+            <div class="font-cartoon font-bold text-slate-900 text-sm sm:text-base">${entry.label}</div>
+            <div class="text-xs sm:text-sm font-bold text-slate-700">${entry.detail}</div>
+          </div>
+        `;
+        recapList.appendChild(div);
       });
     }
-    $('roundsBtn').onclick = () => {
-      playSound('pop');
-      const opts = [6, 8, 12]; setup.rounds = opts[(opts.indexOf(setup.rounds) + 1) % opts.length];
-      $('roundsBtn').textContent = `🎯 ${setup.rounds} Questions`;
-    };
-    $('timerBtn').onclick = () => {
-      playSound('pop');
-      setup.timer = !setup.timer;
-      $('timerBtn').textContent = setup.timer ? '⚡ 20s Timer: ON' : '🐢 No timer';
-      $('timerBtn').classList.toggle('bg-emerald-300', setup.timer);
-      $('timerBtn').classList.toggle('bg-slate-200', !setup.timer);
-    };
-    function updateSetupNote() {
-      const n = students().length;
-      if (!room && !db) $('setupNote').textContent = 'Live connection is not available in this view, so students will not receive the questions.';
-      else $('setupNote').textContent = n ? `${n} student${n > 1 ? 's' : ''} ready. You can start now; late joiners can still jump in.` : 'You can start now. Students who join later will jump straight to the current question.';
-    }
-    $('startLiveBtn').onclick = () => {
-      playSound('pop');
-      const deck = buildDeck(setup.mode, setup.rounds);
-      teacherQAt = Date.now();
-      writeLive({ gid: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mode: setup.mode, deck, idx: 0, phase: 'question', revealed: false, timer: setup.timer });
-    };
 
-    function goTo(i) {
-      if (i < 0 || i >= live.deck.length) return;
-      playSound('pop');
-      teacherQAt = Date.now();
-      writeLive({ idx: i, revealed: false, phase: 'question' });
-    }
-    $('tgPrev').onclick = () => goTo(live.idx - 1);
-    $('tgNext').onclick = () => {
-      if (live.idx >= live.deck.length - 1) { endGame(); return; }
-      goTo(live.idx + 1);
-    };
-    $('tgReveal').onclick = () => { playSound('pop'); writeLive({ revealed: !live.revealed }); };
-    $('tgEnd').onclick = endGame;
-    function endGame() { playSound('win'); launchConfetti(); writeLive({ phase: 'end' }); }
-    $('teReview').onclick = () => { playSound('pop'); writeLive({ phase: 'question' }); };
-    $('teNew').onclick = () => { playSound('pop'); writeLive({ phase: 'lobby', revealed: false }); };
+    /* =========================================================================
+       8. CARTOON CONFETTI CELEBRATION ENGINE
+       ========================================================================= */
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let particles = [];
 
-    function renderTeacher() {
-      if (role !== 'teacher') return;
-      if (!live.rev || live.phase === 'lobby' || !live.deck.length) { showTeacherSetup(); return; }
-      if (live.phase === 'end') { show('teacherEnd'); renderTeacherPeople(); return; }
-      show('teacherGame');
-      const q = qAt(live.idx);
-      $('tgRound').textContent = `Question ${live.idx + 1} / ${live.deck.length}`;
-      const stage = $('tgStage');
-      renderQuestion(stage, q, { seed: salt + live.gid + live.idx, locked: true, reveal: live.revealed });
-      if (live.revealed) stage.appendChild(feedbackBox(null, '✅ Answer revealed', q, null));
-      $('tgPrev').disabled = live.idx === 0;
-      $('tgReveal').textContent = live.revealed ? '🙈 Hide answer' : '👀 Reveal answer';
-      $('tgNext').textContent = live.idx >= live.deck.length - 1 ? '🏁 Finish' : 'Next ➡️';
-      const dots = $('tgDots'); dots.textContent = '';
-      live.deck.forEach((_, i) => {
-        const b = el('button', 'qdot tnum' + (i === live.idx ? ' cur' : i < live.idx ? ' done' : ''), String(i + 1));
-        b.type = 'button'; b.setAttribute('aria-label', 'Go to question ' + (i + 1));
-        b.onclick = () => goTo(i);
-        dots.appendChild(b);
-      });
-      renderTeacherPeople();
-      tickTeacherTimer();
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
     }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
 
-    function renderTeacherPeople() {
-      if (role !== 'teacher') return;
-      const list = students();
-      // lobby
-      $('lobbyCount').textContent = String(list.length);
-      $('lobbyEmpty').hidden = list.length > 0;
-      const lob = $('lobbyList'); lob.textContent = '';
-      list.forEach(s => lob.appendChild(el('span', 'lb-row bg-emerald-100 border-[3px] border-slate-800 rounded-full px-3 py-1 font-extrabold text-sm', s.name)));
-      if (!$('teacherSetup').hidden) updateSetupNote();
-      // game
-      if (!$('teacherGame').hidden) {
-        renderLeaderboard($('leaderboard'), list, true);
-        $('lbEmpty').hidden = list.length > 0;
-        $('lbCount').textContent = list.length ? `${list.length} playing` : '';
-        const answered = list.filter(s => s.a).length;
-        const correct = list.filter(s => s.a && s.a.ok).length;
-        $('tgAnswered').textContent = live.revealed ? `${answered} / ${list.length} · ${correct} ✅` : `${answered} / ${list.length}`;
-      }
-      // end
-      if (!$('teacherEnd').hidden) {
-        const pod = $('podium'); pod.textContent = '';
-        const order = [1, 0, 2];
-        const heights = ['h-28', 'h-36', 'h-20'];
-        const colors = ['bg-slate-200', 'bg-amber-300', 'bg-orange-200'];
-        order.forEach((pos, k) => {
-          const s = list[pos];
-          const col = el('div', 'flex flex-col items-center gap-1 min-w-0');
-          col.appendChild(el('div', 'text-3xl', ['🥇', '🥈', '🥉'][pos]));
-          col.appendChild(el('div', 'font-extrabold truncate max-w-full', s ? s.name : '—'));
-          col.appendChild(el('div', 'font-cartoon font-bold tnum', s ? String(s.score) : ''));
-          const block = el('div', `comic-card-sm ${colors[k]} w-full ${heights[k]} flex items-start justify-center pt-2 font-cartoon font-extrabold text-2xl`, String(pos + 1));
-          col.appendChild(block);
-          pod.appendChild(col);
-        });
-        renderLeaderboard($('finalBoard'), list, false);
-      }
-    }
-
-    function tickTeacherTimer() {
-      const t = $('tgTimerText');
-      if (!live.timer) { t.hidden = true; return; }
-      t.hidden = false;
-      if (live.revealed) { t.textContent = '⏸'; return; }
-      const left = Math.max(0, Math.ceil(MAX_TIME - (Date.now() - teacherQAt) / 1000));
-      t.textContent = left > 0 ? `⏱ ${left}s` : "⏰ Time's up";
-      t.className = 'font-cartoon font-bold text-lg tnum border-2 border-slate-800 rounded-full px-3 ' + (left > 10 ? 'bg-emerald-200' : left > 5 ? 'bg-amber-200' : 'bg-red-200');
-    }
-    function startTeacherTicker() {
-      clearInterval(teacherTimer);
-      let n = 0;
-      teacherTimer = setInterval(() => {
-        if (role !== 'teacher') return;
-        if (!$('teacherGame').hidden) tickTeacherTimer();
-        if (++n % 8 === 0) emitLive();   // every 4 s: keep late joiners in sync when db is unavailable
-      }, 500);
-    }
-
-    /* ---------- live status ---------- */
-    function setLive(on, label) {
-      $('liveDot').classList.toggle('on', on);
-      $('liveLabel').textContent = label;
-    }
-
-    /* ---------- sound toggle ---------- */
-    function toggleSound() { soundEnabled = !soundEnabled; $('soundIcon').textContent = soundEnabled ? '🔊' : '🔇'; if (soundEnabled) playSound('pop'); }
-    $('soundToggleBtn').onclick = toggleSound;
-
-    /* ---------- confetti ---------- */
-    const cv = $('confettiCanvas'), cx = cv.getContext('2d');
-    let parts = [], animating = false;
-    function sizeCv() { cv.width = innerWidth; cv.height = innerHeight; }
-    addEventListener('resize', sizeCv); sizeCv();
     function launchConfetti() {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const colors = ['#facc15', '#fb923c', '#4ade80', '#38bdf8', '#f472b6', '#a78bfa'];
-      for (let i = 0; i < 60; i++) parts.push({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 4, s: Math.random() * 8 + 5, c: colors[i % 6], r: Math.random() * 6, life: 90 });
-      if (!animating) { animating = true; requestAnimationFrame(stepC); }
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+          y: confettiCanvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: 7 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 85 + Math.random() * 30
+        });
+      }
     }
-    function stepC() {
-      cx.clearRect(0, 0, cv.width, cv.height);
-      parts = parts.filter(p => p.life-- > 0);
-      parts.forEach(p => { p.vy += .4; p.x += p.vx; p.y += p.vy; p.r += .1; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); cx.restore(); });
-      if (parts.length) requestAnimationFrame(stepC); else { animating = false; cx.clearRect(0, 0, cv.width, cv.height); }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.42; // gravity
+        p.rot += p.vRot;
+        p.life -= 1;
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.strokeStyle = '#1e293b';
+        cCtx.lineWidth = 2;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        cCtx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        cCtx.restore();
+
+        if (p.life <= 0) particles.splice(idx, 1);
+      });
+      requestAnimationFrame(animateConfetti);
     }
 
-    /* ---------- boot capabilities ---------- */
-    (function boot() {
-      const c = window.claude;
-      if (!c || typeof c.use !== 'function') { setLive(false, 'Offline'); return; }
-      c.use('user').then(async (u) => {
-        userCap = u;
-        if (u) { try { canEdit = await u.canEdit(); } catch (e) { canEdit = null; } }
-        if (canEdit === false) $('pickTeacher').classList.add('opacity-60');
-      });
-      c.use('db').then((d) => {
-        db = d;
-        if (!d) return;
-        try {
-          d.doc('live/state').onSnapshot((snap) => { if (snap.exists) applyLive(snap.data()); }, () => {});
-        } catch (e) {}
-      });
-      c.use('room').then((r) => {
-        room = r;
-        if (!r) { setLive(false, 'Offline'); return; }
-        r.on('game', (m) => applyLive(m.data), () => {});
-        r.onPeers(onPeersChanged, () => setLive(false, 'Offline'));
-        r.onConnection((on) => { setLive(on, on ? 'Live' : 'Connecting…'); if (on) pushPresence(); }, () => setLive(false, 'Offline'));
-      });
-      setTimeout(() => { if (!room) setLive(false, 'Offline'); }, 15000);
-    })();
-
-</script>
-
-</body></html>
+    window.onload = function () {
+      animateConfetti();
+    };
+  </script>
+</body>
+</html>
