@@ -1,1490 +1,1774 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Opinion Quest: IELTS Task 2 Practice</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#312e81',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background: radial-gradient(circle at top left, #f8fafc, #eef2ff 50%, #f1f5f9 100%);
-            min-height: 100vh;
-            color: #0f172a;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Process Factory & Nature Lab — IELTS Task 1 Warm-Up Game</title>
+  <!-- Google Fonts: Fredoka (Chunky Cartoon Headings) & Nunito (Clean Readable Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ink: #1e293b;
+      --sky-top: #7dd3fc;
+      --sky-bottom: #e0f2fe;
+      --factory-orange: #fb923c;
+      --factory-yellow: #facc15;
+      --nature-green: #4ade80;
+      --team-red: #ef4444;
+      --team-blue: #3b82f6;
+    }
 
-        /* Custom Animations */
-        @keyframes popIn {
-            0% { opacity: 0; transform: translateY(10px) scale(0.98); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-6px); }
-            40%, 80% { transform: translateX(6px); }
-        }
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35); }
-            50% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
-        }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        .animate-pop {
-            animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .animate-shake {
-            animation: shake 0.4s ease-in-out;
-        }
-        .pulse-glow {
-            animation: pulseGlow 2s infinite;
-        }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #60a5fa 0%, #bae6fd 45%, #fef08a 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
 
-        /* Option Card Hover & Selection */
-        .option-btn {
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .option-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            border-color: #6366f1;
-            box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.18);
-        }
-        .option-btn:active:not(:disabled) {
-            transform: translateY(0);
-        }
+    h1, h2, h3, .font-cartoon {
+      font-family: 'Fredoka', cursive, sans-serif;
+      letter-spacing: 0.02em;
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-    </style>
+    /* Thick Cartoon Borders & Comic Shadows */
+    .comic-card {
+      background: #ffffff;
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 0 8px 0 var(--ink);
+    }
+
+    .comic-card-sm {
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--ink);
+    }
+
+    .comic-btn {
+      border: 3.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      cursor: pointer;
+    }
+
+    .comic-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--ink);
+    }
+
+    .comic-btn:active:not(:disabled) {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .comic-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Animated Cartoon Background Elements */
+    @keyframes floatCloud {
+      0% { transform: translateX(-15vw); }
+      100% { transform: translateX(115vw); }
+    }
+
+    @keyframes spinGear {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinGearReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes beltMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 56px 0; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75) translateY(15px); opacity: 0; }
+      70% { transform: scale(1.04) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .cloud {
+      position: fixed;
+      z-index: 0;
+      opacity: 0.85;
+      pointer-events: none;
+      animation: floatCloud linear infinite;
+    }
+
+    .gear-spin {
+      animation: spinGear 14s linear infinite;
+      transform-origin: center;
+    }
+
+    .gear-spin-rev {
+      animation: spinGearReverse 10s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Cartoon Conveyor Belt Track */
+    .conveyor-track {
+      background: repeating-linear-gradient(
+        -45deg,
+        #475569,
+        #475569 14px,
+        #334155 14px,
+        #334155 28px
+      );
+      border: 4px solid var(--ink);
+      border-radius: 999px;
+      animation: beltMove 1.4s linear infinite;
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.18), 0 5px 0 var(--ink);
+    }
+
+    .pop-in {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .shake-anim {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .bounce-slow {
+      animation: bounceSlow 2.2s ease-in-out infinite;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Custom Scrollbar for Review List */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border: 2px solid #1e293b;
+      border-radius: 10px;
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900 flex flex-col">
+<body class="relative flex flex-col items-center justify-between p-3 sm:p-5">
 
-    <!-- Top Navigation / HUD Bar -->
-    <header id="game-hud" class="hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-                
-                <!-- Left: Stage & Question Progress -->
-                <div class="flex items-center gap-2.5">
-                    <span id="hud-stage-badge" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold tracking-wide uppercase shadow-sm">
-                        Stage 1/5
-                    </span>
-                    <div class="flex flex-col">
-                        <span id="hud-stage-name" class="text-xs font-semibold text-slate-500 hidden sm:inline">Prompt & Thesis</span>
-                        <span id="hud-q-counter" class="text-sm font-extrabold text-slate-800 font-mono">Q1 / 25</span>
-                    </div>
-                </div>
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
 
-                <!-- Center: Live Band Estimator Meter -->
-                <!-- Center: Live Skill Mastery Meter -->
-                <div class="flex-1 max-w-xs mx-auto hidden md:block">
-                    <div class="flex justify-between items-center text-[11px] font-bold text-slate-500 mb-1">
-                        <span>Novice</span>
-                        <span>Apprentice</span>
-                        <span class="text-indigo-600">Proficient</span>
-                        <span class="text-emerald-600 font-extrabold">MASTER</span>
-                    </div>
-                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden p-0.5">
-                        <div id="band-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-indigo-500 to-emerald-500 transition-all duration-500" style="width: 15%;"></div>
-                    </div>
-                </div>
+  <!-- Floating Cartoon Clouds & Background Scenery -->
+  <div class="cloud top-6" style="animation-duration: 38s; animation-delay: -5s;">
+    <svg width="130" height="65" viewBox="0 0 130 65" fill="none">
+      <path d="M28 55H102C114.15 55 124 45.15 124 33C124 21.5 115.2 12.1 104 11.1C99.5 4.4 91.8 0 83 0C71.1 0 61.1 8.1 58.3 19.1C55.4 17.7 52.1 17 48.5 17C37.2 17 28 26.2 28 37.5C28 38.1 28 38.6 28.1 39.2C18.5 40.2 11 48.3 11 58" fill="white" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="cloud top-20" style="animation-duration: 52s; animation-delay: -24s;">
+    <svg width="100" height="50" viewBox="0 0 130 65" fill="none">
+      <path d="M28 55H102C114.15 55 124 45.15 124 33C124 21.5 115.2 12.1 104 11.1C99.5 4.4 91.8 0 83 0C71.1 0 61.1 8.1 58.3 19.1C55.4 17.7 52.1 17 48.5 17C37.2 17 28 26.2 28 37.5C28 38.1 28 38.6 28.1 39.2C18.5 40.2 11 48.3 11 58" fill="white" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
 
-                <!-- Right: Stats (Mastery Level Badge, Streak, Score, Lives, Tools) -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Current Level Pill -->
-                    <div class="px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-1.5" title="Skill Mastery Level">
-                        <span class="text-[11px] font-bold text-emerald-700 uppercase">Level</span>
-                        <span id="hud-band-val" class="text-xs sm:text-sm font-extrabold text-emerald-700">Novice</span>
-                    </div>
+  <!-- Top Navigation & Audio/Settings Bar -->
+  <header class="relative z-10 w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 mb-3">
+    <button id="homeBtn" onclick="returnToMenu()" class="comic-btn bg-amber-300 hover:bg-amber-400 px-4 py-2 font-cartoon font-bold text-slate-900 flex items-center gap-2 text-sm sm:text-base hidden">
+      <span>🏠</span> <span>Menu</span>
+    </button>
 
-                    <!-- Streak Multiplier -->
-                    <div id="hud-streak-box" class="px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 flex items-center gap-1" title="Answer streak multiplier">
-                        <span class="text-sm">🔥</span>
-                        <span id="hud-streak-val" class="text-xs font-extrabold text-amber-700 font-mono">0</span>
-                        <span id="hud-mult-val" class="text-[10px] font-bold px-1 rounded bg-amber-200/80 text-amber-900">x1</span>
-                    </div>
-
-                    <!-- Score -->
-                    <div class="px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 flex items-center gap-1">
-                        <span class="text-xs font-semibold text-slate-500 hidden sm:inline">PTS</span>
-                        <span id="hud-score-val" class="text-sm font-extrabold text-slate-800 font-mono">0</span>
-                    </div>
-
-                    <!-- Hearts / Lives -->
-                    <div id="hud-lives" class="flex items-center gap-0.5 text-sm sm:text-base" title="5 correct in a row restores 1 heart!">
-                        ❤️❤️❤️❤️❤️
-                    </div>
-
-                    <!-- Practice Guide Button -->
-                    <button onclick="toggleCheatSheet(true)" class="p-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition flex items-center gap-1 text-xs font-bold" title="Open Opinion Essay Practice Guide">
-                        <span>📘</span>
-                        <span class="hidden lg:inline">Guide</span>
-                    </button>
-
-                    <!-- Sound Toggle -->
-                    <button id="sound-toggle-btn" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition text-sm" title="Toggle Sound Effects">
-                        🔊
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="flex-1 flex items-center justify-center p-4 sm:p-6">
-        
-        <!-- ==================== SCREEN 1: WELCOME / START SCREEN ==================== -->
-        <section id="screen-start" class="w-full max-w-3xl bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden animate-pop">
-            <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 p-6 sm:p-10 text-white relative overflow-hidden">
-                <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl"></div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold tracking-wider uppercase mb-4">
-                    <span>🎯 IELTS Academic & General Training</span>
-                    <span>•</span>
-                    <span>Task 2 Opinion</span>
-                </div>
-                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
-                    Opinion Quest: Task 2 Practice
-                </h1>
-                <p class="text-indigo-100 text-base sm:text-lg max-w-2xl leading-relaxed">
-                    Practice the exact formula for <strong>Agree / Disagree</strong> essays step by step. Complete <strong>25 practical challenges</strong> across 5 stages plus a <strong>Final Essay Builder Boss Round</strong>.
-                </p>
-            </div>
-
-            <div class="p-6 sm:p-8 space-y-6">
-                <!-- 5 Stages Preview Grid -->
-                <div>
-                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Your 5-Stage Practice Roadmap</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="text-xs font-bold text-indigo-600 mb-1">STAGE 1 (Q1–Q5)</div>
-                            <div class="font-bold text-slate-800 text-sm">Prompt & Clear Position</div>
-                            <p class="text-xs text-slate-500 mt-1">Avoid fence-sitting & write direct thesis statements.</p>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="text-xs font-bold text-indigo-600 mb-1">STAGE 2 (Q6–Q10)</div>
-                            <div class="font-bold text-slate-800 text-sm">Focused Topic Sentences</div>
-                            <p class="text-xs text-slate-500 mt-1">Start body paragraphs with clear, on-topic main points.</p>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="text-xs font-bold text-indigo-600 mb-1">STAGE 3 (Q11–Q15)</div>
-                            <div class="font-bold text-slate-800 text-sm">Linking & Grammar Traps</div>
-                            <p class="text-xs text-slate-500 mt-1">Use natural connectors & avoid mechanical linkers.</p>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="text-xs font-bold text-indigo-600 mb-1">STAGE 4 (Q16–Q20)</div>
-                            <div class="font-bold text-slate-800 text-sm">PEEL Idea Development</div>
-                            <p class="text-xs text-slate-500 mt-1">Turn short claims into well-explained academic ideas.</p>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="text-xs font-bold text-indigo-600 mb-1">STAGE 5 (Q21–Q25)</div>
-                            <div class="font-bold text-slate-800 text-sm">Academic Tone & Error Spotter</div>
-                            <p class="text-xs text-slate-500 mt-1">Fix informal slang, absolutes, and collocation slips.</p>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/90">
-                            <div class="text-xs font-bold text-amber-700 mb-1">FINAL BOSS ROUND</div>
-                            <div class="font-bold text-amber-950 text-sm">4-Paragraph Essay Builder</div>
-                            <p class="text-xs text-amber-800 mt-1">Assemble & complete a full Opinion essay!</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Rules Summary Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-xs sm:text-sm text-indigo-950">
-                    <div class="flex items-center gap-2">
-                        <span class="text-lg">🔥</span>
-                        <span><strong>Streaks:</strong> 3 in a row = <strong>x1.5</strong> pts, 5 in a row = <strong>x2.0</strong> pts + <strong>+1 ❤️</strong></span>
-                    </div>
-                    <button onclick="toggleCheatSheet(true)" class="font-bold text-indigo-600 hover:text-indigo-800 underline">
-                        Preview Opinion Essay Practice Guide →
-                    </button>
-                </div>
-
-                <!-- Start Button -->
-                <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                    <button onclick="startGame()" class="flex-1 py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-indigo-600/25 transition transform hover:-translate-y-0.5 pulse-glow flex items-center justify-center gap-2">
-                        <span>Start Practice (25 Questions + Boss Round)</span>
-                        <span>🚀</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== SCREEN 2: STAGE INTERMISSION BANNER ==================== -->
-        <section id="screen-stage-intro" class="hidden w-full max-w-2xl bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-10 text-center animate-pop">
-            <div id="stage-intro-icon" class="w-16 h-16 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-3xl mb-4 shadow-inner">
-                🎯
-            </div>
-            <span id="stage-intro-badge" class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold uppercase tracking-wider mb-2">
-                Stage 1 of 5
-            </span>
-            <h2 id="stage-intro-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
-                Prompt Analysis & Clear Position
-            </h2>
-            <p id="stage-intro-desc" class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto leading-relaxed mb-6">
-                For strong Task Response, your opinion must be crystal clear from the very first paragraph. Never sit on the fence!
-            </p>
-            <div id="stage-intro-tip" class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-left text-xs sm:text-sm text-amber-950 mb-6">
-                <strong>💡 Practice Golden Rule:</strong> Use direct phrases like <em>"I completely agree that..."</em> or <em>"While X has benefits, I believe Y is more important."</em>
-            </div>
-            <button onclick="beginCurrentStageQuestions()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base shadow-md transition">
-                Begin Stage Questions →
-            </button>
-        </section>
-
-        <!-- ==================== SCREEN 3: QUESTION CARD ==================== -->
-        <section id="screen-question" class="hidden w-full max-w-3xl bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden animate-pop">
-            <!-- Top Question Meta Strip -->
-            <div class="px-5 sm:px-8 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                    <span id="q-topic-tag" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700">
-                        📱 Technology & Youth
-                    </span>
-                    <span id="q-skill-tag" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-xs font-bold text-indigo-700">
-                        Thesis Statement
-                    </span>
-                </div>
-                <div class="text-xs font-semibold text-slate-400">
-                    Focus: <span class="text-emerald-600 font-bold">Academic Clarity</span>
-                </div>
-            </div>
-
-            <div class="p-5 sm:p-8 space-y-6">
-                <!-- IELTS Prompt Box -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-900 text-slate-100 shadow-inner relative">
-                    <div class="text-[11px] font-mono uppercase tracking-wider text-indigo-300 mb-1.5 font-bold">
-                        IELTS Task 2 Context / Prompt
-                    </div>
-                    <p id="q-prompt-text" class="text-sm sm:text-base leading-relaxed font-medium text-white">
-                        Some people think that children should not be allowed to use smartphones until they are teenagers. To what extent do you agree or disagree?
-                    </p>
-                </div>
-
-                <!-- Specific Task Instruction -->
-                <div>
-                    <h3 id="q-instruction-text" class="text-base sm:text-lg font-extrabold text-slate-900">
-                        Select the strongest thesis statement to end your introduction:
-                    </h3>
-                </div>
-
-                <!-- 4 Options Container -->
-                <div id="q-options-container" class="space-y-3">
-                    <!-- Injected via JS -->
-                </div>
-
-                <!-- Examiner Feedback Drawer (Hidden until answered) -->
-                <div id="q-feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border transition-all animate-pop">
-                    <div class="flex items-start gap-3">
-                        <div id="feedback-icon" class="text-2xl mt-0.5">✅</div>
-                        <div class="flex-1 space-y-1.5">
-                            <div class="flex items-center justify-between">
-                                <h4 id="feedback-title" class="font-extrabold text-base">Spot on! Clear Academic Position</h4>
-                                <span id="feedback-points" class="text-xs font-mono font-extrabold px-2 py-0.5 rounded bg-white/80">+100 PTS</span>
-                            </div>
-                            <p id="feedback-explanation" class="text-sm leading-relaxed">
-                                Explanation goes here.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-black/10 flex justify-end">
-                        <button id="next-q-btn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow transition flex items-center gap-2">
-                            <span>Next Question</span>
-                            <span>→</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== SCREEN 4: BOSS ROUND (ESSAY SKELETON BUILDER) ==================== -->
-        <section id="screen-boss" class="hidden w-full max-w-4xl bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden animate-pop">
-            <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 p-5 sm:p-7 text-white">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span class="px-3 py-1 rounded-full bg-black/20 text-xs font-extrabold uppercase tracking-wider">
-                        🏆 Final Boss Challenge • +500 Bonus PTS
-                    </span>
-                    <span class="text-xs font-mono font-bold bg-white/20 px-2.5 py-1 rounded-lg">
-                        4-Paragraph Essay Assembly
-                    </span>
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold">Build a Complete Opinion Essay</h2>
-                <p class="text-amber-50 text-xs sm:text-sm mt-1">
-                    <strong>Prompt:</strong> <em>"Many people believe that governments should invest more money in public transport than in building new roads. To what extent do you agree or disagree?"</em>
-                </p>
-            </div>
-
-            <div class="p-5 sm:p-8 space-y-6">
-                <!-- Step 1: Order the 4 Paragraphs -->
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">
-                            Part A: Click the shuffled paragraph blocks in the exact logical order (1 → 4)
-                        </h3>
-                        <button onclick="resetBossOrder()" class="text-xs font-bold text-indigo-600 hover:underline">
-                            Reset Order
-                        </button>
-                    </div>
-
-                    <!-- Selected Slots (1 to 4) -->
-                    <div class="grid grid-cols-1 gap-2.5 mb-4" id="boss-slots">
-                        <div class="p-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-xs text-slate-400 font-semibold" data-slot="0">
-                            1. Introduction (Paraphrase + Clear Thesis) — Click a card below to place here
-                        </div>
-                        <div class="p-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-xs text-slate-400 font-semibold" data-slot="1">
-                            2. Body Paragraph 1 (Main Reason 1 + Example)
-                        </div>
-                        <div class="p-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-xs text-slate-400 font-semibold" data-slot="2">
-                            3. Body Paragraph 2 (Main Reason 2 / Counter-view + Example)
-                        </div>
-                        <div class="p-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-xs text-slate-400 font-semibold" data-slot="3">
-                            4. Conclusion (Restate Opinion + Summary)
-                        </div>
-                    </div>
-
-                    <!-- Shuffled Paragraph Bank -->
-                    <div id="boss-card-bank" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <!-- Populated by JS -->
-                    </div>
-                </div>
-
-                <!-- Step 2: Fill in 3 Key Connectors / Phrases -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-4">
-                    <h3 class="text-sm sm:text-base font-extrabold text-indigo-950">
-                        Part B: Choose the best academic phrases to complete the essay gaps
-                    </h3>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
-                        <div class="bg-white p-3.5 rounded-xl border border-indigo-100">
-                            <label class="block font-bold text-slate-700 mb-1.5">Gap [1] (Intro Thesis):</label>
-                            <select id="boss-gap-1" class="w-full p-2 rounded-lg border border-slate-300 font-medium text-slate-800 bg-slate-50 focus:border-indigo-500 focus:outline-none">
-                                <option value="">-- Select Phrase --</option>
-                                <option value="wrong1">There are pros and cons to both sides.</option>
-                                <option value="correct">I completely agree that funding public transit is the smarter priority.</option>
-                                <option value="wrong2">Nobody ever uses roads anymore nowadays.</option>
-                            </select>
-                        </div>
-
-                        <div class="bg-white p-3.5 rounded-xl border border-indigo-100">
-                            <label class="block font-bold text-slate-700 mb-1.5">Gap [2] (Body 2 Linker):</label>
-                            <select id="boss-gap-2" class="w-full p-2 rounded-lg border border-slate-300 font-medium text-slate-800 bg-slate-50 focus:border-indigo-500 focus:outline-none">
-                                <option value="">-- Select Linker --</option>
-                                <option value="correct">Furthermore,</option>
-                                <option value="wrong1">On the contrary, I disagree,</option>
-                                <option value="wrong2">In a nutshell,</option>
-                            </select>
-                        </div>
-
-                        <div class="bg-white p-3.5 rounded-xl border border-indigo-100">
-                            <label class="block font-bold text-slate-700 mb-1.5">Gap [3] (Conclusion Opener):</label>
-                            <select id="boss-gap-3" class="w-full p-2 rounded-lg border border-slate-300 font-medium text-slate-800 bg-slate-50 focus:border-indigo-500 focus:outline-none">
-                                <option value="">-- Select Opener --</option>
-                                <option value="wrong1">At the end of the day,</option>
-                                <option value="wrong2">To conclude, both have good and bad points.</option>
-                                <option value="correct">In conclusion, I firmly believe that</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Boss Feedback Message -->
-                <div id="boss-feedback" class="hidden p-4 rounded-2xl text-sm font-medium"></div>
-
-                <!-- Submit Boss Button -->
-                <div class="flex justify-end">
-                    <button onclick="submitBossRound()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white font-extrabold text-base shadow-lg transition">
-                        Submit Essay & View Practice Report 🎓
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== SCREEN 5: FINAL REPORT CARD ==================== -->
-        <section id="screen-end" class="hidden w-full max-w-3xl bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden animate-pop">
-            <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 p-6 sm:p-10 text-center text-white">
-                <div id="end-trophy" class="text-5xl sm:text-6xl mb-3">🏆</div>
-                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold uppercase tracking-wider mb-2">
-                    Practice Complete
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold mb-2">
-                    Mastery Level: <span id="end-band-badge" class="text-emerald-400">Essay Master</span>
-                </h2>
-                <p id="end-summary-text" class="text-indigo-200 text-sm sm:text-base max-w-xl mx-auto">
-                    You have demonstrated solid control over Opinion essay structure, clear thesis positioning, and formal academic phrasing!
-                </p>
-            </div>
-
-            <div class="p-6 sm:p-8 space-y-6">
-                <!-- Key Stats Grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                        <div class="text-xs font-bold text-slate-400 uppercase">Final Score</div>
-                        <div id="end-score" class="text-2xl font-extrabold text-indigo-600 font-mono mt-1">0</div>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                        <div class="text-xs font-bold text-slate-400 uppercase">Accuracy</div>
-                        <div id="end-accuracy" class="text-2xl font-extrabold text-emerald-600 font-mono mt-1">0%</div>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                        <div class="text-xs font-bold text-slate-400 uppercase">Best Streak</div>
-                        <div id="end-streak" class="text-2xl font-extrabold text-amber-600 font-mono mt-1">0 🔥</div>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                        <div class="text-xs font-bold text-slate-400 uppercase">Boss Bonus</div>
-                        <div id="end-boss-pts" class="text-2xl font-extrabold text-purple-600 font-mono mt-1">+0</div>
-                    </div>
-                </div>
-
-                <!-- Stage-by-Stage Breakdown -->
-                <div>
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Stage-by-Stage Diagnostic</h3>
-                    <div id="end-stage-breakdown" class="space-y-2.5">
-                        <!-- Populated via JS -->
-                    </div>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                    <button onclick="restartGame()" class="flex-1 py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base shadow-md transition">
-                        🔄 Practice Again to Beat High Score
-                    </button>
-                    <button onclick="toggleCheatSheet(true)" class="py-3.5 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-base transition">
-                        📘 Review Practice Guide
-                    </button>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ==================== MODAL: OPINION ESSAY PRACTICE GUIDE DRAWER ==================== -->
-    <div id="cheat-sheet-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-pop">
-            <div class="px-6 py-4 bg-indigo-600 text-white flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <span class="text-xl">📘</span>
-                    <h3 class="font-extrabold text-lg">Opinion Essay Practice Guide</h3>
-                </div>
-                <button onclick="toggleCheatSheet(false)" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold text-sm">
-                    ✕
-                </button>
-            </div>
-            <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700">
-                <!-- Structure -->
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                    <h4 class="font-extrabold text-indigo-700 mb-2">1. Reliable 4-Paragraph Blueprint (260–290 words)</h4>
-                    <ul class="space-y-1.5 list-disc pl-5 text-xs sm:text-sm">
-                        <li><strong>Introduction (2 sentences):</strong> Paraphrase the prompt + Direct Thesis Statement (<em>"I completely agree that..."</em> or <em>"While X has merits, I believe Y..."</em>).</li>
-                        <li><strong>Body Paragraph 1 (PEEL):</strong> Topic Sentence (Reason 1) → Explain why → Specific Example → Mini-link back.</li>
-                        <li><strong>Body Paragraph 2 (PEEL):</strong> Topic Sentence (Reason 2 or Concession) → Explain why → Specific Example → Mini-link back.</li>
-                        <li><strong>Conclusion (2 sentences):</strong> <em>"In conclusion, I firmly believe that..."</em> + summarize your two main reasons (NO new ideas!).</li>
-                    </ul>
-                </div>
-
-                <!-- Safe Linking Words -->
-                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-                    <h4 class="font-extrabold text-emerald-800 mb-2">2. Natural Academic Linking Words</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                        <div><strong>Adding:</strong> <em>Furthermore, In addition, Moreover</em></div>
-                        <div><strong>Contrast:</strong> <em>However, On the other hand, Although + [Clause]</em></div>
-                        <div><strong>Result:</strong> <em>Consequently, As a result, Therefore</em></div>
-                        <div><strong>Examples:</strong> <em>For instance, For example, To illustrate</em></div>
-                    </div>
-                </div>
-
-                <!-- Common Traps -->
-                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
-                    <h4 class="font-extrabold text-rose-800 mb-2">3. Common Essay Traps to Avoid</h4>
-                    <ul class="space-y-1.5 list-disc pl-5 text-xs sm:text-sm">
-                        <li><strong>Fence-sitting:</strong> Never write <em>"There are both advantages and disadvantages"</em> when asked <em>"Do you agree or disagree?"</em></li>
-                        <li><strong>Informal words:</strong> Replace <em>kids</em> → <em>children</em>; <em>a lot of</em> → <em>many / numerous</em>; <em>bad</em> → <em>harmful / detrimental</em>.</li>
-                        <li><strong>Overgeneralizing:</strong> Avoid <em>always, never, everyone</em>. Use hedging: <em>often, tend to, can lead to</em>.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 text-right">
-                <button onclick="toggleCheatSheet(false)" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700">
-                    Got it, Back to Practice
-                </button>
-            </div>
-        </div>
+    <div id="topBrandBadge" class="comic-card-sm bg-white px-4 py-1.5 flex items-center gap-2">
+      <span class="text-xl">⚙️</span>
+      <span class="font-cartoon font-bold text-slate-800 text-sm sm:text-base">IELTS Task 1 Process Lab</span>
     </div>
 
-    <!-- ==================== JAVASCRIPT GAME ENGINE & 25-QUESTION BANK ==================== -->
-    <script>
-        // --- 1. WEB AUDIO API SOUND SYNTHESIZER (No external audio files needed) ---
-        let soundEnabled = true;
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    <div class="flex items-center gap-2 ml-auto">
+      <button id="soundToggleBtn" onclick="toggleSound()" class="comic-btn bg-sky-300 hover:bg-sky-400 px-3.5 py-2 font-cartoon font-bold text-slate-900 text-sm sm:text-base flex items-center gap-1.5" title="Toggle Sound Effects">
+        <span id="soundIcon">🔊</span>
+        <span class="hidden sm:inline" id="soundLabel">Sound ON</span>
+      </button>
+    </div>
+  </header>
 
-        function playTone(type) {
-            if (!soundEnabled) return;
-            try {
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
+  <!-- MAIN APP CONTAINER -->
+  <main class="relative z-10 w-full max-w-5xl flex-1 flex flex-col justify-center">
 
-                const now = audioCtx.currentTime;
-                if (type === 'correct') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, now); // C5
-                    osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
-                    osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
-                    gain.gain.setValueAtTime(0.14, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-                    osc.start(now);
-                    osc.stop(now + 0.38);
-                } else if (type === 'wrong') {
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(220, now);
-                    osc.frequency.linearRampToValueAtTime(155, now + 0.25);
-                    gain.gain.setValueAtTime(0.15, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-                    osc.start(now);
-                    osc.stop(now + 0.3);
-                } else if (type === 'stage') {
-                    osc.type = 'sine';
-                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-                        osc.frequency.setValueAtTime(freq, now + i * 0.1);
-                    });
-                    gain.gain.setValueAtTime(0.15, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-                    osc.start(now);
-                    osc.stop(now + 0.55);
-                }
-            } catch (e) {
-                // Ignore audio errors on restricted browsers
-            }
+    <!-- ==================== 1. START / LOBBY SCREEN ==================== -->
+    <section id="startScreen" class="comic-card p-5 sm:p-8 bg-gradient-to-b from-white via-amber-50 to-emerald-50 pop-in">
+      <!-- Hero Banner -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 border-b-4 border-dashed border-slate-300">
+        <div class="text-center md:text-left">
+          <div class="inline-flex items-center gap-2 bg-amber-300 border-3 border-slate-800 rounded-full px-4 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2 shadow-[0_3px_0_#1e293b]">
+            <span>🏭 Manufacturing</span>
+            <span>•</span>
+            <span>🌱 Natural Cycles</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight drop-shadow-[0_3px_0_#facc15]">
+            PROCESS FACTORY &amp; NATURE LAB!
+          </h1>
+          <p class="text-slate-700 font-bold text-sm sm:text-lg mt-2 max-w-2xl">
+            Warm up your IELTS Task 1 skills! Sort factory steps, flip Active to Passive voice, build life cycles, and beat the clock!
+          </p>
+        </div>
+
+        <!-- Cartoon Mascot Illustration (Gear + Sprout SVG) -->
+        <div class="shrink-0 bounce-slow">
+          <svg width="135" height="125" viewBox="0 0 140 130" fill="none">
+            <!-- Factory Gear -->
+            <g class="gear-spin" style="transform-origin: 54px 66px;">
+              <circle cx="54" cy="66" r="32" fill="#fb923c" stroke="#1e293b" stroke-width="4"/>
+              <circle cx="54" cy="66" r="14" fill="#fef08a" stroke="#1e293b" stroke-width="4"/>
+              <rect x="48" y="24" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+              <rect x="48" y="96" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+              <rect x="12" y="60" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+              <rect x="84" y="60" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+            </g>
+            <!-- Cute Eyes on Gear -->
+            <circle cx="48" cy="64" r="3.5" fill="#1e293b"/>
+            <circle cx="60" cy="64" r="3.5" fill="#1e293b"/>
+            <path d="M49 71 Q54 76 59 71" stroke="#1e293b" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Sprouting Leaf on Right -->
+            <path d="M92 98 C92 72, 102 52, 102 36" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+            <path d="M102 54 C122 44, 132 56, 122 68 C112 76, 102 64, 102 54 Z" fill="#4ade80" stroke="#1e293b" stroke-width="3.5"/>
+            <path d="M101 42 C84 28, 76 40, 86 52 C94 60, 101 50, 101 42 Z" fill="#86efac" stroke="#1e293b" stroke-width="3.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Setup Controls: Team Mode & Timer Toggle -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+        <!-- Play Mode Selector -->
+        <div class="comic-card-sm p-4 bg-sky-100">
+          <div class="font-cartoon font-bold text-slate-800 text-base sm:text-lg mb-2 flex items-center gap-2">
+            <span>⚔️</span> <span>1. Choose Classroom Mode:</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="modeTeamsBtn" onclick="setPlayMode('teams')" class="comic-btn bg-amber-300 py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-900 ring-4 ring-slate-900">
+              🔴 Red vs Blue 🔵
+            </button>
+            <button id="modeSoloBtn" onclick="setPlayMode('solo')" class="comic-btn bg-white py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-700">
+              🧑‍🎓 Solo Practice
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer & Questions Selector -->
+        <div class="comic-card-sm p-4 bg-amber-100">
+          <div class="font-cartoon font-bold text-slate-800 text-base sm:text-lg mb-2 flex items-center gap-2">
+            <span>⏱️</span> <span>2. Pace &amp; Rounds:</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="timerToggleBtn" onclick="toggleTimerSetting()" class="comic-btn bg-emerald-300 py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-900">
+              ⚡ 20s Timer: ON
+            </button>
+            <button id="roundsToggleBtn" onclick="cycleRounds()" class="comic-btn bg-white py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-900">
+              🎯 8 Rounds
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Game Mode Launch Cards -->
+      <div class="font-cartoon font-bold text-slate-800 text-lg sm:text-xl mb-3 flex items-center gap-2">
+        <span>🎮</span> <span>3. Pick a Warm-Up Challenge to Start:</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Mode 1: Odd Step Out -->
+        <button onclick="startGame('odd')" class="comic-btn bg-orange-300 hover:bg-orange-400 p-4 text-left flex items-start gap-3.5">
+          <div class="text-3xl sm:text-4xl bg-white border-3 border-slate-800 rounded-2xl p-2.5 shrink-0 shadow-[0_3px_0_#1e293b]">📦</div>
+          <div>
+            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900">1. Odd Step Out</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">
+              Spot the intruder verb on the conveyor belt! Separate Manufacturing from Natural Processes &amp; stages.
+            </p>
+          </div>
+        </button>
+
+        <!-- Mode 2: Active -> Passive Flip -->
+        <button onclick="startGame('passive')" class="comic-btn bg-sky-300 hover:bg-sky-400 p-4 text-left flex items-start gap-3.5">
+          <div class="text-3xl sm:text-4xl bg-white border-3 border-slate-800 rounded-2xl p-2.5 shrink-0 shadow-[0_3px_0_#1e293b]">🔄</div>
+          <div>
+            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900">2. Passive Machine Flip</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">
+              Transform active sentences into Task 1 Passive Voice—and watch out for natural active traps!
+            </p>
+          </div>
+        </button>
+
+        <!-- Mode 3: Sequence Builder -->
+        <button onclick="startGame('sequence')" class="comic-btn bg-emerald-300 hover:bg-emerald-400 p-4 text-left flex items-start gap-3.5">
+          <div class="text-3xl sm:text-4xl bg-white border-3 border-slate-800 rounded-2xl p-2.5 shrink-0 shadow-[0_3px_0_#1e293b]">🧩</div>
+          <div>
+            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900">3. Process Stage Builder</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">
+              Click 4 scrambled stages in the right order using <em>Initially, Next, Once, Finally</em>!
+            </p>
+          </div>
+        </button>
+
+        <!-- Mode 4: Vocab Speed Blitz -->
+        <button onclick="startGame('vocab')" class="comic-btn bg-yellow-300 hover:bg-yellow-400 p-4 text-left flex items-start gap-3.5">
+          <div class="text-3xl sm:text-4xl bg-white border-3 border-slate-800 rounded-2xl p-2.5 shrink-0 shadow-[0_3px_0_#1e293b]">⚡</div>
+          <div>
+            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900">4. Process Vocab Blitz</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">
+              Master B1–C2 verbs (<em>germinate, mill, condense, ferment, yield</em>) with IPA &amp; Vietnamese meanings!
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Mixed All-In-One Button -->
+      <button onclick="startGame('mix')" class="comic-btn w-full mt-4 bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 text-white py-3.5 px-5 font-cartoon font-bold text-lg sm:text-2xl flex items-center justify-center gap-3">
+        <span>🚀</span>
+        <span>ULTIMATE MIXED CHALLENGE (All 4 Modes!)</span>
+        <span>🏆</span>
+      </button>
+    </section>
+
+    <!-- ==================== 2. ACTIVE GAMEPLAY SCREEN ==================== -->
+    <section id="gameScreen" class="hidden flex-col gap-3.5 pop-in">
+
+      <!-- Top Scoreboard & Turn Banner -->
+      <div id="scoreboardBar" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
+        <!-- Team Red / Solo Score -->
+        <div id="redTeamCard" class="comic-card-sm px-4 py-2.5 bg-red-100 flex items-center justify-between transition-all">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🚀</span>
+            <div>
+              <div id="p1Name" class="font-cartoon font-bold text-red-700 text-sm sm:text-base leading-none">TEAM RED</div>
+              <div id="p1TurnTag" class="text-[11px] font-black uppercase text-red-600 mt-0.5">● YOUR TURN!</div>
+            </div>
+          </div>
+          <div id="redScore" class="font-cartoon font-extrabold text-2xl sm:text-3xl text-slate-900">0</div>
+        </div>
+
+        <!-- Round & Streak Center Status -->
+        <div class="comic-card-sm px-4 py-2 bg-white flex flex-col items-center justify-center">
+          <div class="flex items-center gap-3">
+            <span id="roundCounter" class="font-cartoon font-bold text-slate-800 text-sm sm:text-base">Round 1 / 8</span>
+            <span id="streakBadge" class="hidden bg-amber-300 border-2 border-slate-800 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-slate-900">
+              🔥 2x Streak!
+            </span>
+          </div>
+          <!-- Timer Progress Bar -->
+          <div id="timerContainer" class="w-full h-3.5 bg-slate-200 border-2 border-slate-800 rounded-full overflow-hidden mt-1.5">
+            <div id="timerFill" class="h-full bg-emerald-400 transition-all duration-100" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- Team Blue Card (Hidden in Solo Mode) -->
+        <div id="blueTeamCard" class="comic-card-sm px-4 py-2.5 bg-blue-100 flex items-center justify-between transition-all">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">⚡</span>
+            <div>
+              <div class="font-cartoon font-bold text-blue-700 text-sm sm:text-base leading-none">TEAM BLUE</div>
+              <div id="p2TurnTag" class="text-[11px] font-black uppercase text-blue-600 mt-0.5 hidden">● YOUR TURN!</div>
+            </div>
+          </div>
+          <div id="blueScore" class="font-cartoon font-extrabold text-2xl sm:text-3xl text-slate-900">0</div>
+        </div>
+      </div>
+
+      <!-- Main Question Stage Card -->
+      <div id="questionStage" class="comic-card p-5 sm:p-7 bg-white relative overflow-hidden">
+        <!-- Mode Badge + Hint Tag -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="modeBadge" class="inline-flex items-center gap-1.5 bg-amber-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900">
+            📦 ODD STEP OUT
+          </span>
+          <span id="categoryHintBadge" class="inline-flex items-center gap-1 bg-slate-100 border-2 border-slate-800 rounded-full px-3 py-1 font-bold text-xs text-slate-700">
+            Category: Manufacturing vs. Natural
+          </span>
+        </div>
+
+        <!-- Prompt / Question Title -->
+        <h2 id="questionPrompt" class="text-xl sm:text-3xl font-extrabold text-slate-900 leading-snug mb-2">
+          Which word does NOT belong on this conveyor belt?
+        </h2>
+        <p id="questionSubtext" class="text-sm sm:text-base font-bold text-slate-600 mb-4">
+          Click the odd item out!
+        </p>
+
+        <!-- Dynamic Interactive Area (Changes per Game Mode) -->
+        <div id="interactiveArea" class="my-2"></div>
+
+        <!-- Cartoon Conveyor Belt Decoration (Shown in Odd Step Out & Passive Flip) -->
+        <div id="conveyorVisual" class="mt-4 pt-1">
+          <div class="conveyor-track h-5 w-full"></div>
+        </div>
+
+        <!-- Feedback Banner (Appears After Answering) -->
+        <div id="feedbackBox" class="hidden mt-5 comic-card-sm p-4 sm:p-5 pop-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div id="feedbackTitle" class="font-cartoon font-extrabold text-xl sm:text-2xl flex items-center gap-2">
+                🎉 Awesome Job! +100 pts
+              </div>
+              <p id="feedbackExplanation" class="text-slate-800 font-bold text-sm sm:text-base mt-1"></p>
+              <div id="vocabMetaTags" class="flex flex-wrap items-center gap-2 mt-2"></div>
+            </div>
+            <button id="nextRoundBtn" onclick="nextRound()" class="comic-btn bg-amber-300 hover:bg-amber-400 px-6 py-3 font-cartoon font-extrabold text-slate-900 text-base sm:text-lg shrink-0 flex items-center justify-center gap-2">
+              <span>Next Round</span> <span>➡️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. END / PODIUM SCREEN ==================== -->
+    <section id="endScreen" class="hidden comic-card p-6 sm:p-8 bg-gradient-to-b from-yellow-100 via-white to-sky-100 pop-in text-center">
+      <div class="text-5xl sm:text-6xl mb-2 bounce-slow">🏆</div>
+      <h2 id="winnerHeadline" class="text-3xl sm:text-5xl font-extrabold text-slate-900 drop-shadow-[0_3px_0_#facc15]">
+        TEAM RED WINS!
+      </h2>
+      <p id="winnerSubtext" class="text-slate-700 font-bold text-base sm:text-lg mt-1">
+        Process Factory &amp; Nature Lab Champions!
+      </p>
+
+      <!-- Final Scores Display -->
+      <div id="finalScoresGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto my-6">
+        <div class="comic-card-sm p-4 bg-red-100">
+          <div class="font-cartoon font-bold text-red-700 text-lg">🚀 TEAM RED</div>
+          <div id="finalRedScore" class="font-cartoon font-extrabold text-4xl text-slate-900 mt-1">0</div>
+        </div>
+        <div id="finalBlueBox" class="comic-card-sm p-4 bg-blue-100">
+          <div class="font-cartoon font-bold text-blue-700 text-lg">⚡ TEAM BLUE</div>
+          <div id="finalBlueScore" class="font-cartoon font-extrabold text-4xl text-slate-900 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Review Key Vocabulary Learned -->
+      <div class="text-left max-w-3xl mx-auto my-5">
+        <h3 class="font-cartoon font-bold text-lg sm:text-xl text-slate-800 mb-2 flex items-center gap-2">
+          <span>📚</span> <span>Round Recap — Key IELTS Task 1 Takeaways:</span>
+        </h3>
+        <div id="recapList" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
+      </div>
+
+      <!-- Play Again Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+        <button onclick="restartSameMode()" class="comic-btn bg-emerald-400 hover:bg-emerald-500 px-6 py-3.5 font-cartoon font-extrabold text-slate-900 text-lg flex items-center gap-2">
+          <span>🔄</span> <span>Play Again</span>
+        </button>
+        <button onclick="returnToMenu()" class="comic-btn bg-amber-300 hover:bg-amber-400 px-6 py-3.5 font-cartoon font-extrabold text-slate-900 text-lg flex items-center gap-2">
+          <span>🏠</span> <span>Choose Another Mode</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="relative z-10 mt-3 text-center text-xs font-extrabold text-slate-700/80">
+    Built from IELTS Writing Task 1 Process Vocabulary &amp; Grammar • Manufacturing &amp; Natural Processes
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. SYNTHESIZED CARTOON SOUND EFFECTS (Web Audio API - Zero External URLs)
+       ========================================================================= */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'pop') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } else if (type === 'correct') {
+        // Cheerful rising arpeggio
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.frequency.setValueAtTime(freq, now + i * 0.07);
+          g.gain.setValueAtTime(0.25, now + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.07 + 0.25);
+          o.start(now + i * 0.07);
+          o.stop(now + i * 0.07 + 0.25);
+        });
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.linearRampToValueAtTime(135, now + 0.28);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      } else if (type === 'win') {
+        const fanfare = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+        const times = [0, 0.1, 0.2, 0.32, 0.48, 0.6];
+        fanfare.forEach((freq, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.frequency.setValueAtTime(freq, now + times[i]);
+          g.gain.setValueAtTime(0.26, now + times[i]);
+          g.gain.exponentialRampToValueAtTime(0.01, now + times[i] + 0.35);
+          o.start(now + times[i]);
+          o.stop(now + times[i] + 0.35);
+        });
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'Sound ON' : 'Muted';
+      if (soundEnabled) playSound('pop');
+    }
+
+    /* =========================================================================
+       2. CURRICULUM QUESTION BANKS (From User's TỪ VỰNG TASK 1 PROCESS.docx)
+       ========================================================================= */
+
+    // MODE 1: ODD STEP OUT (4 crates, 3 match a category/sequence, 1 is the intruder)
+    const ODD_STEP_BANK = [
+      {
+        category: "Manufacturing vs. Natural Process",
+        prompt: "Which verb does NOT belong in a Manufacturing Factory?",
+        items: [
+          { word: "harvest", ipa: "/ˈhɑː.vɪst/", level: "B2", vi: "thu hoạch", odd: false },
+          { word: "roast", ipa: "/rəʊst/", level: "B1", vi: "rang, quay", odd: false },
+          { word: "germinate", ipa: "/ˈdʒɜː.mɪ.neɪt/", level: "C1", vi: "nảy mầm", odd: true },
+          { word: "package", ipa: "/ˈpæk.ɪdʒ/", level: "B1", vi: "đóng gói", odd: false }
+        ],
+        explanation: "'Germinate' (nảy mầm) is a natural plant growth stage! Harvest, roast, and package are factory production steps."
+      },
+      {
+        category: "State & Temperature Change",
+        prompt: "Which verb is NOT a change of state or temperature?",
+        items: [
+          { word: "evaporate", ipa: "/ɪˈvæp.ə.reɪt/", level: "B2", vi: "bay hơi", odd: false },
+          { word: "condense", ipa: "/kənˈdens/", level: "C1", vi: "ngưng tụ", odd: false },
+          { word: "solidify", ipa: "/səˈlɪd.ɪ.faɪ/", level: "C1", vi: "đông đặc", odd: false },
+          { word: "distribute", ipa: "/dɪˈstrɪb.juːt/", level: "B2", vi: "phân phối", odd: true }
+        ],
+        explanation: "'Distribute' (phân phối) is a logistics/delivery step at the end, whereas evaporate, condense, and solidify change physical state."
+      },
+      {
+        category: "Cutting, Crushing & Shaping",
+        prompt: "Which verb does NOT belong in the 'Cutting & Shaping' group?",
+        items: [
+          { word: "shred", ipa: "/ʃred/", level: "C1", vi: "xé, bào sợi nhỏ", odd: false },
+          { word: "mill", ipa: "/mɪl/", level: "C1", vi: "xay, nghiền bằng máy", odd: false },
+          { word: "mould", ipa: "/məʊld/", level: "B2", vi: "đúc, tạo khuôn", odd: false },
+          { word: "ferment", ipa: "/fəˈment/", level: "C1", vi: "lên men", odd: true }
+        ],
+        explanation: "'Ferment' (lên men) is a chemical/biological change, while shred, mill, and mould change physical shape or size."
+      },
+      {
+        category: "Animal Life Cycle",
+        prompt: "Which stage does NOT belong in an insect/animal life cycle?",
+        items: [
+          { word: "hatch", ipa: "/hætʃ/", level: "B2", vi: "nở (trứng)", odd: false },
+          { word: "larva", ipa: "/ˈlɑː.və/", level: "C1", vi: "ấu trùng", odd: false },
+          { word: "chrysalis", ipa: "/ˈkrɪs.ə.lɪs/", level: "C2", vi: "nhộng bướm", odd: false },
+          { word: "incinerate", ipa: "/ɪnˈsɪn.ə.reɪt/", level: "B2", vi: "thiêu đốt", odd: true }
+        ],
+        explanation: "'Incinerate' (thiêu đốt rác thải) is a factory waste process! Hatch, larva, and chrysalis are stages of metamorphosis."
+      },
+      {
+        category: "Cleaning & Preparing Raw Materials",
+        prompt: "Which verb does NOT belong in 'Cleaning & Filtering Materials'?",
+        items: [
+          { word: "rinse", ipa: "/rɪns/", level: "B2", vi: "tráng, rửa qua", odd: false },
+          { word: "filter", ipa: "/ˈfɪl.tər/", level: "B2", vi: "lọc tạp chất", odd: false },
+          { word: "screen", ipa: "/skriːn/", level: "B2", vi: "sàng lọc", odd: false },
+          { word: "pollinate", ipa: "/ˈpɒl.ɪ.neɪt/", level: "C1", vi: "thụ phấn", odd: true }
+        ],
+        explanation: "'Pollinate' (thụ phấn) happens in plant reproduction! Rinse, filter, and screen remove dirt or impurities."
+      },
+      {
+        category: "Beginning & Sequence Verbs",
+        prompt: "Which verb signals the END of a process instead of the beginning/middle?",
+        items: [
+          { word: "commence", ipa: "/kəˈmens/", level: "C1", vi: "khởi đầu", odd: false },
+          { word: "proceed", ipa: "/prəˈsiːd/", level: "B2", vi: "tiếp tục, tiến hành", odd: false },
+          { word: "undergo", ipa: "/ˌʌn.dəˈɡəʊ/", level: "C1", vi: "trải qua", odd: false },
+          { word: "conclude", ipa: "/kənˈkluːd/", level: "B2", vi: "kết thúc", odd: true }
+        ],
+        explanation: "'Conclude' (kết thúc) marks the final stage, whereas commence, proceed, and undergo describe starting or continuing stages."
+      },
+      {
+        category: "Mixing & Combining Ingredients",
+        prompt: "Which action does NOT combine or mix substances together?",
+        items: [
+          { word: "blend", ipa: "/blend/", level: "B2", vi: "trộn đều", odd: false },
+          { word: "dissolve", ipa: "/dɪˈzɒlv/", level: "B2", vi: "hòa tan", odd: false },
+          { word: "immerse", ipa: "/ɪˈmɜːs/", level: "C1", vi: "nhúng, ngâm", odd: false },
+          { word: "erode", ipa: "/ɪˈrəʊd/", level: "C1", vi: "xói mòn", odd: true }
+        ],
+        explanation: "'Erode' (xói mòn) is a natural geological wearing-away process! Blend, dissolve, and immerse combine materials."
+      },
+      {
+        category: "Movement & Transportation",
+        prompt: "Which verb does NOT describe moving materials in a factory?",
+        items: [
+          { word: "convey", ipa: "/kənˈveɪ/", level: "B2", vi: "vận chuyển (băng tải)", odd: false },
+          { word: "pump", ipa: "/pʌmp/", level: "B2", vi: "bơm", odd: false },
+          { word: "circulate", ipa: "/ˈsɜː.kjə.leɪt/", level: "C1", vi: "lưu thông, tuần hoàn", odd: false },
+          { word: "wither", ipa: "/ˈwɪð.ər/", level: "C1", vi: "héo úa", odd: true }
+        ],
+        explanation: "'Wither' (héo úa) describes plants drying up and dying, whereas convey, pump, and circulate move substances."
+      }
+    ];
+
+    // MODE 2: ACTIVE -> PASSIVE FLIP (Tests S + am/is/are + V3 vs Natural Active Verbs)
+    const PASSIVE_FLIP_BANK = [
+      {
+        category: "Manufacturing Passive (S + am/is/are + V3)",
+        inputSentence: "Workers wash and sort the fresh apples.",
+        prompt: "Flip this into formal IELTS Task 1 Passive Voice:",
+        options: [
+          { text: "The fresh apples are washed and sorted.", correct: true },
+          { text: "The fresh apples are washing and sorting.", correct: false },
+          { text: "The fresh apples washed and sorted.", correct: false }
+        ],
+        explanation: "In manufacturing processes, focus on the object + am/is/are + V3/ed: 'The fresh apples are washed and sorted.'",
+        badge: "Formula: S + am/is/are + V3"
+      },
+      {
+        category: "Natural Process Trap! (Active vs. Passive)",
+        inputSentence: "After a few weeks, the eggs hatch.",
+        prompt: "How should we write this natural event in Task 1?",
+        options: [
+          { text: "After a few weeks, the eggs hatch.", correct: true },
+          { text: "After a few weeks, the eggs are hatched by nature.", correct: false },
+          { text: "After a few weeks, the eggs are hatching.", correct: false }
+        ],
+        explanation: "TRAP ALERT! From your notes: 'The eggs hatch' is naturally ACTIVE (no human agent), whereas 'Eggs are laid' is passive!",
+        badge: "Natural Rule: Keep 'hatch' Active!"
+      },
+      {
+        category: "Heating & State Change",
+        inputSentence: "A furnace heats the liquid mixture to 100°C.",
+        prompt: "Send this through the Passive Machine:",
+        options: [
+          { text: "The liquid mixture is heated to 100°C.", correct: true },
+          { text: "The liquid mixture heats to 100°C.", correct: false },
+          { text: "The liquid mixture is heat to 100°C.", correct: false }
+        ],
+        explanation: "Use 'S + be + heated to + temperature' to describe factory heating stages cleanly without mentioning 'a furnace'.",
+        badge: "Structure: S + be + heated to + °C"
+      },
+      {
+        category: "Machinery & Equipment",
+        inputSentence: "A conveyor belt feeds raw materials into a crusher.",
+        prompt: "Choose the best Task 1 passive sentence:",
+        options: [
+          { text: "Raw materials are fed into a crusher.", correct: true },
+          { text: "Raw materials are feeded into a crusher.", correct: false },
+          { text: "Raw materials feed into a crusher.", correct: false }
+        ],
+        explanation: "Irregular past participle! Feed → fed: 'Raw materials are fed into a crusher.'",
+        badge: "Irregular V3: feed → fed"
+      },
+      {
+        category: "Natural Process Passive (Preposition 'by')",
+        inputSentence: "Insects pollinate the mature flowers.",
+        prompt: "Convert this natural interaction into Passive Voice:",
+        options: [
+          { text: "The mature flowers are pollinated by insects.", correct: true },
+          { text: "The mature flowers pollinate by insects.", correct: false },
+          { text: "The mature flowers are pollinating by insects.", correct: false }
+        ],
+        explanation: "When nature acts upon a plant (pollination, wind carrying seeds, roots absorbing water), use Passive + by: 'are pollinated by insects'.",
+        badge: "Structure: S + be + pollinated by + N"
+      },
+      {
+        category: "Cutting & Grinding",
+        inputSentence: "Machines grind roasted coffee beans into fine powder.",
+        prompt: "Flip into Task 1 Passive Voice:",
+        options: [
+          { text: "Roasted coffee beans are ground into fine powder.", correct: true },
+          { text: "Roasted coffee beans are grinded into fine powder.", correct: false },
+          { text: "Roasted coffee beans are ground to fine powder.", correct: false }
+        ],
+        explanation: "Careful with irregular V3! Grind → ground (NOT grinded), plus preposition 'into': 'are ground into fine powder'.",
+        badge: "Irregular V3: grind → ground"
+      },
+      {
+        category: "Natural Cycle Transformation",
+        inputSentence: "Water evaporates when the sun heats it.",
+        prompt: "Choose the most natural academic Task 1 sentence:",
+        options: [
+          { text: "Water evaporates when it is exposed to heat.", correct: true },
+          { text: "Water is evaporated when heat exposes it.", correct: false },
+          { text: "Water is evaporating when exposed to heat.", correct: false }
+        ],
+        explanation: "'Evaporate' is an intransitive verb in natural cycles (active), paired with passive 'when it is exposed to heat'!",
+        badge: "Combo: Active 'evaporates' + Passive 'is exposed'"
+      },
+      {
+        category: "Final Packaging & Delivery",
+        inputSentence: "Trucks deliver the packaged biscuits to supermarkets.",
+        prompt: "Complete the final stage in Passive Voice:",
+        options: [
+          { text: "The packaged biscuits are delivered to supermarkets.", correct: true },
+          { text: "The packaged biscuits delivered to supermarkets.", correct: false },
+          { text: "The packaged biscuits are delivering to supermarkets.", correct: false }
+        ],
+        explanation: "End-of-process distribution always uses Passive: 'S + be + delivered to + destination'.",
+        badge: "Structure: S + be + delivered to + N"
+      }
+    ];
+
+    // MODE 3: PROCESS SEQUENCE BUILDER (Click 4 scrambled steps in chronological order)
+    const SEQUENCE_BANK = [
+      {
+        category: "Manufacturing: Instant Coffee Production",
+        prompt: "Put these 4 coffee production stages in chronological order!",
+        steps: [
+          { order: 1, text: "Initially, ripe coffee cherries are harvested and dried in the sun." },
+          { order: 2, text: "Next, the dried beans are roasted at high temperatures and cooled." },
+          { order: 3, text: "Following this, the beans are ground into powder and mixed with hot water." },
+          { order: 4, text: "Finally, the frozen mixture is packaged in jars and delivered to shops." }
+        ],
+        explanation: "Sequence logic: Harvest & dry → Roast & cool → Grind & mix → Package & deliver!"
+      },
+      {
+        category: "Natural Process: Life Cycle of a Butterfly",
+        prompt: "Arrange the 4 stages of the butterfly life cycle in order!",
+        steps: [
+          { order: 1, text: "The cycle begins when an adult female butterfly lays eggs on a leaf." },
+          { order: 2, text: "Once the eggs hatch, small larvae (caterpillars) emerge and feed on leaves." },
+          { order: 3, text: "Next, the caterpillar forms a chrysalis and undergoes metamorphosis." },
+          { order: 4, text: "Eventually, an adult butterfly emerges, and the cycle repeats itself." }
+        ],
+        explanation: "Butterfly metamorphosis: Eggs laid → Hatch into larva → Form chrysalis → Emerge as adult & repeat!"
+      },
+      {
+        category: "Natural Cycle: The Water Cycle",
+        prompt: "Build the Water Cycle from start to finish!",
+        steps: [
+          { order: 1, text: "Initially, ocean water evaporates when it is exposed to heat from the sun." },
+          { order: 2, text: "As water vapour rises and cools, it condenses into tiny droplets forming clouds." },
+          { order: 3, text: "Subsequently, water falls back to the earth as precipitation (rainfall)." },
+          { order: 4, text: "Finally, rainwater flows through rivers back to the sea, coming full circle." }
+        ],
+        explanation: "Water cycle sequence: Evaporation → Condensation → Precipitation → Flow back to ocean!"
+      },
+      {
+        category: "Manufacturing: Brick Manufacturing",
+        prompt: "Order the 4 stages of making clay bricks!",
+        steps: [
+          { order: 1, text: "First, clay is dug from the ground and screened to remove large stones." },
+          { order: 2, text: "Next, the clay is mixed with sand and water and moulded into brick shapes." },
+          { order: 3, text: "After drying out, the bricks are baked in a kiln at high temperatures." },
+          { order: 4, text: "Finally, the bricks are cooled, packaged, and transported to building sites." }
+        ],
+        explanation: "Brick production: Dig & screen clay → Mix & mould → Dry & bake in kiln → Cool & transport!"
+      },
+      {
+        category: "Natural Process: Flowering Plant Growth",
+        prompt: "Order the plant growth cycle from seed to fruit!",
+        steps: [
+          { order: 1, text: "When a seed receives sufficient water and warmth, it begins to germinate." },
+          { order: 2, text: "As the seedling grows, its roots absorb water and leaves sprout." },
+          { order: 3, text: "Once the plant matures and blossoms, its flowers are pollinated by insects." },
+          { order: 4, text: "Eventually, the plant bears fruit containing new seeds, and the cycle repeats." }
+        ],
+        explanation: "Plant cycle: Germinate → Seedling grows → Mature & pollinate → Bear fruit with seeds!"
+      },
+      {
+        category: "Manufacturing: Plastic Bottle Recycling",
+        prompt: "Put the plastic recycling process in the right order!",
+        steps: [
+          { order: 1, text: "Initially, used plastic bottles are collected and sorted by material type." },
+          { order: 2, text: "Next, the sorted bottles are washed, rinsed, and shredded into small strips." },
+          { order: 3, text: "Following this, the plastic strips are melted and compressed into pellets." },
+          { order: 4, text: "Finally, the pellets are converted into new reusable plastic products." }
+        ],
+        explanation: "Recycling steps: Collect & sort → Wash & shred → Melt & compress → Convert into new goods!"
+      }
+    ];
+
+    // MODE 4: VOCAB SPEED BLITZ (Exact sentences & CEFR/IPA/Vietnamese from user's doc)
+    const VOCAB_BLITZ_BANK = [
+      {
+        category: "Plant Development (Natural Process)",
+        sentence: "Seeds __________ when they receive sufficient water.",
+        options: [
+          { word: "germinate", ipa: "/ˈdʒɜː.mɪ.neɪt/", level: "C1", vi: "nảy mầm", correct: true },
+          { word: "package", ipa: "/ˈpæk.ɪdʒ/", level: "B1", vi: "đóng gói", correct: false },
+          { word: "compress", ipa: "/kəmˈpres/", level: "C1", vi: "nén", correct: false }
+        ],
+        explanation: "Seeds 'germinate' (nảy mầm) when watered—a high-scoring C1 verb for plant life cycles!"
+      },
+      {
+        category: "Beginning & Sequence",
+        sentence: "Production __________ when the raw materials enter the factory.",
+        options: [
+          { word: "commences", ipa: "/kəˈmens/", level: "C1", vi: "khởi đầu, bắt đầu", correct: true },
+          { word: "concludes", ipa: "/kənˈkluːd/", level: "B2", vi: "kết thúc", correct: false },
+          { word: "evaporates", ipa: "/ɪˈvæp.ə.reɪt/", level: "B2", vi: "bay hơi", correct: false }
+        ],
+        explanation: "'Commence' (C1) is an academic synonym for 'begin/start' when materials enter the factory."
+      },
+      {
+        category: "Cutting & Grinding",
+        sentence: "Wheat is __________ into fine flour in a large industrial machine.",
+        options: [
+          { word: "milled", ipa: "/mɪl/", level: "C1", vi: "xay, nghiền bằng máy", correct: true },
+          { word: "peeled", ipa: "/piːl/", level: "B1", vi: "gọt vỏ", correct: false },
+          { word: "thawed", ipa: "/θɔː/", level: "B2", vi: "rã đông", correct: false }
+        ],
+        explanation: "'Mill' (C1) specifically means grinding grain/wheat into flour using a machine."
+      },
+      {
+        category: "Heating & Changing States",
+        sentence: "Water vapour __________ into tiny droplets when it touches a cool surface.",
+        options: [
+          { word: "condenses", ipa: "/kənˈdens/", level: "C1", vi: "ngưng tụ", correct: true },
+          { word: "evaporates", ipa: "/ɪˈvæp.ə.reɪt/", level: "B2", vi: "bay hơi", correct: false },
+          { word: "ignites", ipa: "/ɪɡˈnaɪt/", level: "C1", vi: "đốt cháy", correct: false }
+        ],
+        explanation: "Gas/vapour cooling into liquid droplets is 'condense' (ngưng tụ)—the opposite of 'evaporate'."
+      },
+      {
+        category: "Transformation & Results",
+        sentence: "The extraction process __________ pure oil from sunflower seeds.",
+        options: [
+          { word: "yields", ipa: "/jiːld/", level: "C1", vi: "tạo ra, cho ra sản phẩm", correct: true },
+          { word: "shrinks", ipa: "/ʃrɪŋk/", level: "B2", vi: "co lại", correct: false },
+          { word: "unloads", ipa: "/ˌʌnˈləʊd/", level: "B2", vi: "dỡ hàng", correct: false }
+        ],
+        explanation: "'Yield' (C1) means producing or supplying a useful product (such as pure oil or crops)."
+      },
+      {
+        category: "Mixing & Treating",
+        sentence: "The fabric is __________ in a dye solution to change its colour.",
+        options: [
+          { word: "immersed", ipa: "/ɪˈmɜːs/", level: "C1", vi: "nhúng, ngâm hoàn toàn", correct: true },
+          { word: "shredded", ipa: "/ʃred/", level: "C1", vi: "xé, bào sợi nhỏ", correct: false },
+          { word: "migrated", ipa: "/maɪˈɡreɪt/", level: "B2", vi: "di cư", correct: false }
+        ],
+        explanation: "'Immerse' (C1) means submerging a material completely in a liquid (like dye or water)."
+      },
+      {
+        category: "Animal Life Cycle",
+        sentence: "Inside the chrysalis, the caterpillar undergoes __________ into a butterfly.",
+        options: [
+          { word: "metamorphosis", ipa: "/ˌmet.əˈmɔː.fə.sɪs/", level: "C2", vi: "sự biến thái", correct: true },
+          { word: "precipitation", ipa: "/prɪˌsɪp.ɪˈteɪ.ʃən/", level: "C1", vi: "sự giáng thủy / mưa", correct: false },
+          { word: "fermentation", ipa: "/ˌfɜː.menˈteɪ.ʃən/", level: "C1", vi: "sự lên men", correct: false }
+        ],
+        explanation: "'Metamorphosis' (C2) describes the complete biological transformation from larva/pupa to adult."
+      },
+      {
+        category: "Movement & Flow",
+        sentence: "Treated wastewater is __________ into a river after purification.",
+        options: [
+          { word: "discharged", ipa: "/dɪsˈtʃɑːdʒ/", level: "C1", vi: "xả, thải ra", correct: true },
+          { word: "harvested", ipa: "/ˈhɑː.vɪst/", level: "B2", vi: "thu hoạch", correct: false },
+          { word: "moulded", ipa: "/məʊld/", level: "B2", vi: "đúc khuôn", correct: false }
+        ],
+        explanation: "'Discharge' (C1) is the formal verb for releasing liquid or wastewater out of a pipe/plant."
+      },
+      {
+        category: "Heating & Cooling",
+        sentence: "The melted metal __________ as its temperature falls.",
+        options: [
+          { word: "solidifies", ipa: "/səˈlɪd.ɪ.faɪ/", level: "C1", vi: "đông đặc, hóa rắn", correct: true },
+          { word: "liquefies", ipa: "/ˈlɪk.wɪ.faɪ/", level: "C1", vi: "hóa lỏng", correct: false },
+          { word: "dissolves", ipa: "/dɪˈzɒlv/", level: "B2", vi: "hòa tan", correct: false }
+        ],
+        explanation: "When melted liquid cools down and turns hard again, it 'solidifies' (đông đặc)."
+      },
+      {
+        category: "Biological Process",
+        sentence: "The mixture is __________ for several days to produce yogurt or cheese.",
+        options: [
+          { word: "fermented", ipa: "/fəˈment/", level: "C1", vi: "lên men", correct: true },
+          { word: "incinerated", ipa: "/ɪnˈsɪn.ə.reɪt/", level: "B2", vi: "thiêu đốt", correct: false },
+          { word: "flattened", ipa: "/ˈflæt.ən/", level: "B1", vi: "làm phẳng", correct: false }
+        ],
+        explanation: "'Ferment' (C1) is essential for food/drink manufacturing diagrams (cheese, beer, yogurt, tea)."
+      }
+    ];
+
+    /* =========================================================================
+       3. GAME STATE & CONFIGURATION
+       ========================================================================= */
+    const state = {
+      playMode: 'teams',      // 'teams' | 'solo'
+      timerEnabled: true,     // true (20s) | false (Untimed)
+      totalRounds: 8,         // 6 | 8 | 12
+      gameMode: 'mix',        // 'odd' | 'passive' | 'sequence' | 'vocab' | 'mix'
+      currentRoundIndex: 0,
+      questions: [],
+      redScore: 0,
+      blueScore: 0,
+      activeTeam: 'red',      // 'red' | 'blue'
+      streak: 0,
+      answered: false,
+      timerInterval: null,
+      timeLeft: 20,
+      maxTime: 20,
+      sequenceSelected: [],   // Tracks selected step orders in Sequence Builder
+      recapLog: []
+    };
+
+    /* =========================================================================
+       4. LOBBY SETTINGS HANDLERS
+       ========================================================================= */
+    function setPlayMode(mode) {
+      playSound('pop');
+      state.playMode = mode;
+      const teamsBtn = document.getElementById('modeTeamsBtn');
+      const soloBtn = document.getElementById('modeSoloBtn');
+
+      if (mode === 'teams') {
+        teamsBtn.className = "comic-btn bg-amber-300 py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-900 ring-4 ring-slate-900";
+        soloBtn.className = "comic-btn bg-white py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-700";
+      } else {
+        soloBtn.className = "comic-btn bg-amber-300 py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-900 ring-4 ring-slate-900";
+        teamsBtn.className = "comic-btn bg-white py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base text-slate-700";
+      }
+    }
+
+    function toggleTimerSetting() {
+      playSound('pop');
+      state.timerEnabled = !state.timerEnabled;
+      const btn = document.getElementById('timerToggleBtn');
+      if (state.timerEnabled) {
+        btn.textContent = "⚡ 20s Timer: ON";
+        btn.classList.remove('bg-slate-200');
+        btn.classList.add('bg-emerald-300');
+      } else {
+        btn.textContent = "🐢 Untimed Mode";
+        btn.classList.remove('bg-emerald-300');
+        btn.classList.add('bg-slate-200');
+      }
+    }
+
+    function cycleRounds() {
+      playSound('pop');
+      const options = [6, 8, 12];
+      const nextIdx = (options.indexOf(state.totalRounds) + 1) % options.length;
+      state.totalRounds = options[nextIdx];
+      document.getElementById('roundsToggleBtn').textContent = `🎯 ${state.totalRounds} Rounds`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionDeck(mode, count) {
+      let pool = [];
+      if (mode === 'odd') {
+        pool = ODD_STEP_BANK.map(q => ({ type: 'odd', data: q }));
+      } else if (mode === 'passive') {
+        pool = PASSIVE_FLIP_BANK.map(q => ({ type: 'passive', data: q }));
+      } else if (mode === 'sequence') {
+        pool = SEQUENCE_BANK.map(q => ({ type: 'sequence', data: q }));
+      } else if (mode === 'vocab') {
+        pool = VOCAB_BLITZ_BANK.map(q => ({ type: 'vocab', data: q }));
+      } else {
+        // Mixed mode: balanced rotation across all 4 types
+        const odd = shuffleArray(ODD_STEP_BANK).map(q => ({ type: 'odd', data: q }));
+        const pas = shuffleArray(PASSIVE_FLIP_BANK).map(q => ({ type: 'passive', data: q }));
+        const seq = shuffleArray(SEQUENCE_BANK).map(q => ({ type: 'sequence', data: q }));
+        const voc = shuffleArray(VOCAB_BLITZ_BANK).map(q => ({ type: 'vocab', data: q }));
+        const maxLen = Math.max(odd.length, pas.length, seq.length, voc.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (odd[i]) pool.push(odd[i]);
+          if (pas[i]) pool.push(pas[i]);
+          if (seq[i]) pool.push(seq[i]);
+          if (voc[i]) pool.push(voc[i]);
+        }
+        return pool.slice(0, count);
+      }
+
+      const shuffled = shuffleArray(pool);
+      while (shuffled.length < count) {
+        shuffled.push(...shuffleArray(pool));
+      }
+      return shuffled.slice(0, count);
+    }
+
+    /* =========================================================================
+       5. START & RENDER ROUNDS
+       ========================================================================= */
+    function startGame(mode) {
+      playSound('pop');
+      state.gameMode = mode;
+      state.currentRoundIndex = 0;
+      state.redScore = 0;
+      state.blueScore = 0;
+      state.activeTeam = 'red';
+      state.streak = 0;
+      state.recapLog = [];
+      state.questions = buildQuestionDeck(mode, state.totalRounds);
+
+      // Toggle Screens
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      document.getElementById('gameScreen').classList.add('flex');
+      document.getElementById('homeBtn').classList.remove('hidden');
+
+      // Setup Scoreboard Layout (Teams vs Solo)
+      const blueCard = document.getElementById('blueTeamCard');
+      const p1Name = document.getElementById('p1Name');
+      const scoreboardBar = document.getElementById('scoreboardBar');
+
+      if (state.playMode === 'teams') {
+        blueCard.classList.remove('hidden');
+        p1Name.textContent = "TEAM RED";
+        scoreboardBar.className = "grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center";
+      } else {
+        blueCard.classList.add('hidden');
+        p1Name.textContent = "PLAYER SCORE";
+        scoreboardBar.className = "grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center";
+      }
+
+      updateScoreboardUI();
+      renderRound();
+    }
+
+    function restartSameMode() {
+      startGame(state.gameMode);
+    }
+
+    function returnToMenu() {
+      clearInterval(state.timerInterval);
+      playSound('pop');
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('flex');
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('homeBtn').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+
+    function updateScoreboardUI() {
+      document.getElementById('redScore').textContent = state.redScore;
+      document.getElementById('blueScore').textContent = state.blueScore;
+      document.getElementById('roundCounter').textContent = `Round ${state.currentRoundIndex + 1} / ${state.totalRounds}`;
+
+      const streakBadge = document.getElementById('streakBadge');
+      if (state.streak >= 2) {
+        streakBadge.textContent = `🔥 ${state.streak}x Streak!`;
+        streakBadge.classList.remove('hidden');
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+
+      const redCard = document.getElementById('redTeamCard');
+      const blueCard = document.getElementById('blueTeamCard');
+      const p1Tag = document.getElementById('p1TurnTag');
+      const p2Tag = document.getElementById('p2TurnTag');
+
+      if (state.playMode === 'teams') {
+        if (state.activeTeam === 'red') {
+          redCard.classList.add('ring-4', 'ring-red-500', 'scale-[1.02]');
+          blueCard.classList.remove('ring-4', 'ring-blue-500', 'scale-[1.02]');
+          p1Tag.classList.remove('hidden');
+          p2Tag.classList.add('hidden');
+        } else {
+          blueCard.classList.add('ring-4', 'ring-blue-500', 'scale-[1.02]');
+          redCard.classList.remove('ring-4', 'ring-red-500', 'scale-[1.02]');
+          p2Tag.classList.remove('hidden');
+          p1Tag.classList.add('hidden');
+        }
+      } else {
+        redCard.classList.remove('ring-4', 'ring-red-500', 'scale-[1.02]');
+        p1Tag.textContent = "● KEEP GOING!";
+        p1Tag.classList.remove('hidden');
+      }
+    }
+
+    function startRoundTimer() {
+      clearInterval(state.timerInterval);
+      const timerContainer = document.getElementById('timerContainer');
+      const timerFill = document.getElementById('timerFill');
+
+      if (!state.timerEnabled) {
+        timerContainer.classList.add('hidden');
+        return;
+      }
+
+      timerContainer.classList.remove('hidden');
+      state.maxTime = state.questions[state.currentRoundIndex].type === 'sequence' ? 30 : 20;
+      state.timeLeft = state.maxTime;
+      timerFill.style.width = '100%';
+      timerFill.className = 'h-full bg-emerald-400 transition-all duration-100';
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) {
+          clearInterval(state.timerInterval);
+          return;
+        }
+        state.timeLeft -= 0.1;
+        const pct = Math.max(0, (state.timeLeft / state.maxTime) * 100);
+        timerFill.style.width = `${pct}%`;
+
+        if (pct < 30) {
+          timerFill.className = 'h-full bg-red-500 transition-all duration-100';
+        } else if (pct < 60) {
+          timerFill.className = 'h-full bg-amber-400 transition-all duration-100';
         }
 
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            document.getElementById('sound-toggle-btn').textContent = soundEnabled ? '🔊' : '🔇';
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          handleTimeout();
         }
+      }, 100);
+    }
 
-        // --- 2. STAGE METADATA ---
-        const STAGES = [
-            {
-                id: 1,
-                name: "Prompt Analysis & Clear Position",
-                shortName: "Prompt & Thesis",
-                icon: "🎯",
-                desc: "For strong Task Response, your position must be clear in the introduction and consistent throughout. Avoid vague 'both sides' thesis statements.",
-                tip: "Answer 'To what extent do you agree or disagree?' directly using phrases like 'I strongly agree that...' or 'While X has benefits, I believe Y outweighs them.'"
-            },
-            {
-                id: 2,
-                name: "Focused Topic Sentences",
-                shortName: "Topic Sentences",
-                icon: "🧭",
-                desc: "Every body paragraph needs a clear first sentence that tells the reader the exact main idea of that paragraph—without telling a story or giving statistics yet.",
-                tip: "Keep topic sentences general enough to cover the whole paragraph, yet directly linked to your thesis."
-            },
-            {
-                id: 3,
-                name: "Cohesive Devices & Grammar Traps",
-                shortName: "Linking & Grammar",
-                icon: "🔗",
-                desc: "Good cohesion requires accurate linking words without mechanical overuse. Watch out for grammar differences like 'Although + Clause' vs 'Despite + Noun/-ing'.",
-                tip: "Do not start every sentence with a linker. Use natural transitions like 'Consequently,', 'For instance,', and 'However,' only where logic requires them."
-            },
-            {
-                id: 4,
-                name: "PEEL Idea Development",
-                shortName: "Idea Development",
-                icon: "🧱",
-                desc: "Many writers lose marks because they list ideas without explaining them. Use PEEL: Point → Explain → Example → Link.",
-                tip: "Ask yourself 'Why?' or 'How does this happen in real life?' after every claim to add a clear 1–2 sentence explanation."
-            },
-            {
-                id: 5,
-                name: "Academic Tone & Error Spotter",
-                shortName: "Academic Tone",
-                icon: "✨",
-                desc: "Effective academic writing doesn't need overly rare words—it needs natural, accurate English free from slang, extreme claims ('always'), and preposition errors.",
-                tip: "Replace casual words ('kids', 'a lot of', 'good/bad') with clean academic equivalents ('children', 'numerous', 'beneficial/detrimental')."
-            }
-        ];
+    function handleTimeout() {
+      if (state.answered) return;
+      state.answered = true;
+      state.streak = 0;
+      playSound('wrong');
 
-        // --- 3. EXTENSIVE 25-QUESTION BANK (5 PER STAGE) ---
-        const QUESTIONS = [
-            // ================= STAGE 1: PROMPT ANALYSIS & CLEAR POSITION (Q1-Q5) =================
-            {
-                stage: 1,
-                topic: "📱 Technology & Youth",
-                skill: "Clear Thesis Statement",
-                prompt: "Some people think that children should not be allowed to use smartphones until they are teenagers. To what extent do you agree or disagree?",
-                instruction: "Choose the strongest thesis statement to conclude your introduction:",
-                options: [
-                    "I completely agree that smartphone use should be restricted until teenage years, as early access harms both academic focus and face-to-face social skills.",
-                    "There are both advantages and disadvantages to children using smartphones, which I will discuss in this essay.",
-                    "Smartphones are modern devices produced by many companies and used worldwide by people of all ages.",
-                    "I agree and disagree because smartphones are useful for emergencies but bad for eyes."
-                ],
-                correct: 0,
-                explanation: "Option A takes an unmistakable stance ('I completely agree') and outlines two clear main ideas for the body paragraphs. Option B is a classic 'fence-sitting' trap that weakens Task Response."
-            },
-            {
-                stage: 1,
-                topic: "🚌 Urban Transport",
-                skill: "Partial Agreement ('To what extent')",
-                prompt: "The best way to solve traffic congestion is to make public transport free for everyone. Do you agree or disagree?",
-                instruction: "Which thesis statement best expresses a balanced opinion?",
-                options: [
-                    "While free public transport would encourage more commuters to leave their cars at home, I believe improving service reliability is equally essential to reduce traffic.",
-                    "Public transport includes buses, trains, and subways in big cities around the world.",
-                    "I partly agree and partly disagree with this statement for several reasons.",
-                    "Traffic congestion is a terrible problem that makes everyone late for work every single day."
-                ],
-                correct: 0,
-                explanation: "When a prompt uses extreme words like 'The best way', showing partial agreement ('While X helps, Y is equally essential') is a smart, natural strategy."
-            },
-            {
-                stage: 1,
-                topic: "🚀 Government Spending",
-                skill: "Addressing Prompt Keywords",
-                prompt: "Governments spend too much money on space exploration when there are urgent problems on Earth. To what extent do you agree or disagree?",
-                instruction: "Select the thesis that directly answers the key phrase 'spend too much money':",
-                options: [
-                    "I strongly agree that funding space programs should be reduced so governments can prioritize pressing domestic issues such as healthcare and poverty.",
-                    "Space exploration is fascinating because astronauts can discover new planets and stars.",
-                    "In my opinion, governments should spend money on both space and Earth.",
-                    "This essay will look at the history of space travel and why poverty exists."
-                ],
-                correct: 0,
-                explanation: "Option A directly addresses budget priorities ('funding... should be reduced' vs 'healthcare and poverty'), keeping the essay laser-focused on the prompt."
-            },
-            {
-                stage: 1,
-                topic: "💻 Remote Work",
-                skill: "Covering Both Groups in Prompt",
-                prompt: "Working from home is better for both employees and employers than working in an office. Do you agree or disagree?",
-                instruction: "Notice the prompt says 'both employees and employers'. Which thesis handles this best?",
-                options: [
-                    "I disagree with this view because although remote work offers flexibility to staff, it often weakens teamwork and reduces overall productivity for companies.",
-                    "I agree because employees do not have to commute in traffic every morning.",
-                    "Offices are buildings where workers use computers and attend meetings.",
-                    "Working from home has many pros and cons that need to be considered carefully."
-                ],
-                correct: 0,
-                explanation: "Option A directly evaluates the impact on BOTH groups mentioned in the prompt ('staff' and 'companies'), preventing an incomplete Task Response."
-            },
-            {
-                stage: 1,
-                topic: "🎓 Higher Education",
-                skill: "Direct Stance & Scope",
-                prompt: "University education should be free for all students, regardless of their financial background. To what extent do you agree or disagree?",
-                instruction: "Pick the cleanest, most academic thesis statement:",
-                options: [
-                    "I largely agree that tuition-free university promotes social equality, provided that governments focus funding on high-demand degree programs.",
-                    "Universities cost a lot of money nowadays and many poor students cannot pay.",
-                    "Free university is good, so I agree 100% with the statement above.",
-                    "Let us examine why some people want free university and others do not."
-                ],
-                correct: 0,
-                explanation: "Option A states a clear degree of agreement ('I largely agree') with a logical condition, avoiding informal phrasing like '100%' or 'Let us examine'."
-            },
+      const q = state.questions[state.currentRoundIndex];
+      showFeedback(
+        false,
+        "⏰ Time's Up! 0 pts",
+        q.data.explanation,
+        []
+      );
+      revealCorrectAnswerOnBoard(q);
+    }
 
-            // ================= STAGE 2: TOPIC SENTENCES & IDEA GENERATION (Q6-Q10) =================
-            {
-                stage: 2,
-                topic: "🌍 Environment",
-                skill: "Body Paragraph 1 Topic Sentence",
-                prompt: "Individuals cannot do much to protect the environment; only governments and large companies can make a real difference. To what extent do you agree or disagree?",
-                instruction: "You agree that governments/companies have a bigger impact. Choose the best topic sentence for Body Paragraph 1:",
-                options: [
-                    "Firstly, major policy changes and industrial regulations have a far greater impact on emissions than individual lifestyle choices.",
-                    "For example, my neighbor recycles plastic bottles every week but factories still pollute rivers.",
-                    "Secondly, people should turn off lights when they leave a room to save electricity.",
-                    "Environmental pollution is a huge global crisis that affects animals and humans."
-                ],
-                correct: 0,
-                explanation: "Option A is a strong topic sentence: it introduces the core argument clearly without jumping straight into a personal example (Option B) or contradicting your point (Option C)."
-            },
-            {
-                stage: 2,
-                topic: "🍔 Public Health",
-                skill: "Staying On-Topic",
-                prompt: "The best way to improve public health is by increasing the number of sports facilities. Do you agree or disagree?",
-                instruction: "You DISAGREE and want to argue in Body 2 that diet/nutrition matters more. Pick the best topic sentence:",
-                options: [
-                    "However, promoting healthy eating habits is arguably more effective than building gyms, as poor nutrition is the primary cause of chronic illness.",
-                    "Many sports facilities such as swimming pools and tennis courts are very expensive to maintain.",
-                    "In addition, exercising three times a week helps people build strong muscles.",
-                    "Public health has improved over the last century due to modern hospitals."
-                ],
-                correct: 0,
-                explanation: "Option A links smoothly back to the prompt ('more effective than building gyms') while clearly introducing your alternative solution ('healthy eating habits')."
-            },
-            {
-                stage: 2,
-                topic: "⚖️ Crime & Justice",
-                skill: "Focused Main Idea",
-                prompt: "Sending criminals to prison is not an effective way to deal with crime; education and job training are better. Do you agree or disagree?",
-                instruction: "Choose the clearest topic sentence explaining why education/training reduces repeat offenses:",
-                options: [
-                    "Providing offenders with vocational training and education addresses the root economic causes of crime.",
-                    "Prisons have high walls and guards to keep dangerous criminals away from society.",
-                    "For instance, a prisoner who learns carpentry can find a job after release.",
-                    "Crime rates are rising in many big cities because people have no money."
-                ],
-                correct: 0,
-                explanation: "Option A states the overarching principle ('addresses the root economic causes of crime'), setting up the paragraph neatly for explanation and examples."
-            },
-            {
-                stage: 2,
-                topic: "🏛️ Culture & Museums",
-                skill: "Avoiding Off-Topic Drift",
-                prompt: "Museums and historical sites should be free for local residents, while foreign tourists should pay for admission. Do you agree or disagree?",
-                instruction: "Select the best topic sentence supporting free entry for local citizens:",
-                options: [
-                    "Allowing local residents free access encourages cultural awareness and ensures that citizens can connect with their own heritage.",
-                    "Foreign tourists usually have plenty of money to spend on hotels, souvenirs, and flights.",
-                    "Many famous museums like the Louvre attract millions of visitors every year.",
-                    "Ticket prices at museums have increased significantly over the past decade."
-                ],
-                correct: 0,
-                explanation: "Option A explains the benefit to local residents directly. Option B only talks about tourists, and Option C is pure background trivia."
-            },
-            {
-                stage: 2,
-                topic: "📰 Media & News",
-                skill: "Concession Paragraph Opener",
-                prompt: "Traditional newspapers will soon disappear completely because people can read the news for free online. To what extent do you agree or disagree?",
-                instruction: "You mostly agree, but want a balanced Body 2 acknowledging why some people still buy print papers. Pick the best topic sentence:",
-                options: [
-                    "Admittedly, print newspapers still retain a loyal readership among older generations who value in-depth journalism and physical reading.",
-                    "Online news websites update every minute and include videos and comment sections.",
-                    "Nevertheless, smartphones are much cheaper than buying a newspaper every morning.",
-                    "Newspapers are made from paper which comes from cutting down trees."
-                ],
-                correct: 0,
-                explanation: "Using 'Admittedly,' introduces a fair counter-point smoothly, showing the reader you can evaluate both sides while maintaining your overall position."
-            },
+    function renderRound() {
+      state.answered = false;
+      state.sequenceSelected = [];
+      const q = state.questions[state.currentRoundIndex];
 
-            // ================= STAGE 3: COHESIVE DEVICES & GRAMMAR TRAPS (Q11-Q15) =================
-            {
-                stage: 3,
-                topic: "🎓 Online Learning",
-                skill: "Grammar Trap: Although vs. Despite",
-                prompt: "Sentence completion: '________ online courses offer flexibility and lower costs, they cannot fully replace face-to-face classroom interaction.'",
-                instruction: "Choose the grammatically correct linker to complete the sentence:",
-                options: [
-                    "Although",
-                    "Despite",
-                    "In spite of",
-                    "However"
-                ],
-                correct: 0,
-                explanation: "'Although' must be followed by a full clause (Subject + Verb: 'online courses offer...'). 'Despite' and 'In spite of' require a noun or -ing verb (e.g., 'Despite offering...')."
-            },
-            {
-                stage: 3,
-                topic: "🏙️ Urbanization",
-                skill: "Cause & Effect Connectors",
-                prompt: "Sentence completion: 'Many young adults relocate to major cities in search of higher salaries. ________, rural communities often suffer from a shortage of skilled workers.'",
-                instruction: "Select the most natural cause-and-effect transition:",
-                options: [
-                    "Consequently,",
-                    "On the other hand,",
-                    "In contrast,",
-                    "For instance,"
-                ],
-                correct: 0,
-                explanation: "The second sentence is a direct result of the first, making 'Consequently,' (or 'As a result,') the exact logical fit."
-            },
-            {
-                stage: 3,
-                topic: "🌳 Green Spaces",
-                skill: "Introducing Examples Naturally",
-                prompt: "Sentence completion: 'Access to public parks can significantly reduce urban stress levels. ________, office workers who take a short walk in a green space during lunch often report better concentration.'",
-                instruction: "Pick the most appropriate connector to introduce this specific illustration:",
-                options: [
-                    "For instance,",
-                    "Nevertheless,",
-                    "Therefore,",
-                    "In conclusion,"
-                ],
-                correct: 0,
-                explanation: "'For instance,' (or 'For example,') smoothly signals that a concrete illustration of the previous claim is coming next."
-            },
-            {
-                stage: 3,
-                topic: "🤖 Artificial Intelligence",
-                skill: "Adding a Second Point",
-                prompt: "Sentence completion: 'Automation increases factory efficiency and lowers production costs. ________, it reduces the risk of workplace injuries in dangerous environments.'",
-                instruction: "Choose the cleanest academic linker to add a supporting benefit:",
-                options: [
-                    "Furthermore,",
-                    "Conversely,",
-                    "Despite this,",
-                    "To sum up,"
-                ],
-                correct: 0,
-                explanation: "'Furthermore,' (or 'In addition,') adds another positive point in the same direction without sounding repetitive."
-            },
-            {
-                stage: 3,
-                topic: "✈️ Tourism",
-                skill: "Fixing Cliché / Mechanical Linkers",
-                prompt: "Original Conclusion Opener: 'In a nutshell, there are good and bad sides to international tourism, so I agree.'",
-                instruction: "Upgrade this to a natural, formal conclusion sentence:",
-                options: [
-                    "In conclusion, I firmly believe that the economic benefits of international tourism outweigh its environmental drawbacks when properly managed.",
-                    "All in all, tourism is a double-edged sword with many pros and cons.",
-                    "To cut a long story short, international tourism should be supported by everyone.",
-                    "Lastly, I have discussed both sides of tourism in the paragraphs above."
-                ],
-                correct: 0,
-                explanation: "Avoid idioms like 'In a nutshell', 'double-edged sword', or 'cut a long story short' in Task 2. 'In conclusion, I firmly believe that...' is clear, formal, and reliable."
-            },
+      // Reset Feedback & Stage Animation
+      const feedbackBox = document.getElementById('feedbackBox');
+      feedbackBox.classList.add('hidden');
+      const stage = document.getElementById('questionStage');
+      stage.classList.remove('pop-in', 'shake-anim');
+      void stage.offsetWidth;
+      stage.classList.add('pop-in');
 
-            // ================= STAGE 4: DEVELOPING & SUPPORTING IDEAS - PEEL METHOD (Q16-Q20) =================
-            {
-                stage: 4,
-                topic: "💼 Gap Year Before University",
-                skill: "PEEL: Adding Explanation ('Why?')",
-                prompt: "Point: 'Taking a gap year before university helps students make wiser career choices.'",
-                instruction: "Which sentence best EXPLAINS this point (the 'E' in PEEL) before giving an example?",
-                options: [
-                    "By gaining real-world work experience or volunteering, young adults discover their genuine interests before committing to an expensive degree.",
-                    "Many teenagers travel to Australia or Europe during their gap year.",
-                    "Furthermore, university tuition fees have risen in many Western countries.",
-                    "In conclusion, a gap year is very beneficial for high school graduates."
-                ],
-                correct: 0,
-                explanation: "Option A explains the mechanism ('By gaining real-world experience... young adults discover their genuine interests'), turning a short claim into a well-developed argument."
-            },
-            {
-                stage: 4,
-                topic: "🏥 Healthcare & Prevention",
-                skill: "PEEL: Specific vs. Vague Example",
-                prompt: "Point + Explain: 'Public awareness campaigns can effectively reduce smoking rates by educating citizens about long-term health risks.'",
-                instruction: "Select the strongest, most specific academic EXAMPLE to support this:",
-                options: [
-                    "For example, countries that introduced graphic health warnings on cigarette packaging and banned tobacco advertising saw a noticeable decline in youth smoking.",
-                    "For instance, my uncle used to smoke two packs a day until he got sick last year.",
-                    "For example, smoking is very bad for your lungs and heart and costs a lot of money.",
-                    "According to a 2024 Harvard study, 78.4% of smokers quit after seeing posters."
-                ],
-                correct: 0,
-                explanation: "Option A uses a realistic, generalizable policy example. Avoid personal anecdotes about relatives (Option B) or fake exact statistics (Option D)."
-            },
-            {
-                stage: 4,
-                topic: "📚 Reading Fiction vs. TV",
-                skill: "PEEL: Extending an Idea",
-                prompt: "Point: 'Reading novels develops stronger imagination and empathy than watching television.'",
-                instruction: "Choose the best follow-up sentence to deepen this argument:",
-                options: [
-                    "Unlike television, which provides ready-made visuals, books require readers to visualize characters' emotions and settings actively.",
-                    "Many bestselling novels are later adapted into popular Hollywood movies.",
-                    "Children nowadays spend too many hours watching cartoons on tablets.",
-                    "Therefore, libraries should buy more fiction books for teenagers."
-                ],
-                correct: 0,
-                explanation: "Option A directly compares books and TV ('ready-made visuals' vs 'visualize... actively'), clearly justifying why reading builds stronger imagination."
-            },
-            {
-                stage: 4,
-                topic: "🚗 Car-Free City Centers",
-                skill: "PEEL: Connecting Impact to Local Economy",
-                prompt: "Point: 'Banning private cars from city centers can actually boost local retail businesses.'",
-                instruction: "Which sentence logically connects car-free streets to higher shop sales?",
-                options: [
-                    "When streets are safer, quieter, and cleaner, pedestrians tend to spend more time walking around and visiting local cafes and stores.",
-                    "Cars emit carbon dioxide which contributes to global warming and smog.",
-                    "Subways and buses can carry hundreds of passengers at the same time.",
-                    "However, some drivers complain that parking spaces are hard to find."
-                ],
-                correct: 0,
-                explanation: "Option A builds a clear logical bridge: safer/cleaner streets → more pedestrians walking → more customers for local shops."
-            },
-            {
-                stage: 4,
-                topic: "🌐 Global Languages",
-                skill: "PEEL: Mini-Conclusion / Link Back",
-                prompt: "Paragraph draft: 'Learning English as a global language opens international career opportunities. Multinational companies often require staff who can communicate across borders. For instance, an engineer in Vietnam or Brazil can collaborate easily with teams in Europe.'",
-                instruction: "Select the best closing sentence to link this paragraph back to your thesis (that global languages benefit individuals):",
-                options: [
-                    "As a result, mastering a widely spoken language directly enhances a worker's employability and earning potential.",
-                    "On the other hand, local languages should also be taught in primary schools.",
-                    "In conclusion, English is the most important subject in school today.",
-                    "Many people also learn Spanish and Mandarin for traveling."
-                ],
-                correct: 0,
-                explanation: "Option A wraps up the paragraph neatly ('As a result, mastering... enhances employability'), reinforcing your main argument before moving to Body 2."
-            },
+      const modeBadge = document.getElementById('modeBadge');
+      const catBadge = document.getElementById('categoryHintBadge');
+      const promptEl = document.getElementById('questionPrompt');
+      const subtextEl = document.getElementById('questionSubtext');
+      const area = document.getElementById('interactiveArea');
+      const conveyor = document.getElementById('conveyorVisual');
 
-            // ================= STAGE 5: ACADEMIC TONE & ERROR SPOTTER (Q21-Q25) =================
-            {
-                stage: 5,
-                topic: "👶 Family & Parenting",
-                skill: "Replacing Informal Slang",
-                prompt: "Informal Sentence: 'A lot of parents think that kids watch too much TV nowadays.'",
-                instruction: "Upgrade this sentence to clean, natural academic English:",
-                options: [
-                    "Many parents believe that children spend excessive time watching television today.",
-                    "A plethora of progenitors opine that juveniles consume superfluous telecasts.",
-                    "Lots of moms and dads feel kids watch way too much TV these days.",
-                    "Every parent knows that children are addicted to television screens."
-                ],
-                correct: 0,
-                explanation: "Option A replaces 'A lot of' → 'Many', 'think' → 'believe', and 'kids' → 'children'. Option B tries too hard with unnatural rare words ('progenitors'), which hurts clarity!"
-            },
-            {
-                stage: 5,
-                topic: "✈️ Studying Abroad",
-                skill: "Fixing Overgeneralizations ('Always')",
-                prompt: "Overgeneralized Sentence: 'Studying abroad always makes students completely independent and guarantees a high-paying job.'",
-                instruction: "Fix the extreme claims ('always', 'guarantees') using academic hedging language:",
-                options: [
-                    "Studying abroad often helps students become more independent and can improve their future career prospects.",
-                    "Studying abroad never fails to make every student rich and independent.",
-                    "Studying abroad is the only way for young people to become mature.",
-                    "Students who study abroad definitely get better jobs than local graduates."
-                ],
-                correct: 0,
-                explanation: "Academic writing avoids 100% absolutes. Using hedging verbs like 'often helps' and 'can improve' makes your argument realistic and persuasive."
-            },
-            {
-                stage: 5,
-                topic: "💰 Public Libraries",
-                skill: "Preposition & Collocation Accuracy",
-                prompt: "Error Spotter: 'Local authorities should invest more money on public libraries rather than sports stadiums.'",
-                instruction: "Identify the grammatically accurate correction:",
-                options: [
-                    "Local authorities should invest more money in public libraries rather than sports stadiums.",
-                    "Local authorities should invest more money at public libraries rather than sports stadiums.",
-                    "Local authorities should invest more money to public libraries rather than sports stadiums.",
-                    "Local authorities should invest more money for public libraries rather than sports stadiums."
-                ],
-                correct: 0,
-                explanation: "The correct English collocation is 'invest [money/time] IN something' (not 'on'). Accurate prepositions make your writing much cleaner and more natural."
-            },
-            {
-                stage: 5,
-                topic: "👩‍🏫 Education Quality",
-                skill: "Eliminating Word Repetition",
-                prompt: "Repetitive Sentence: 'Good teachers are very important because good teachers help students develop good habits.'",
-                instruction: "Select the best upgrade using accurate, natural synonyms:",
-                options: [
-                    "Effective teachers play a vital role because they help students develop positive study habits.",
-                    "Good educators are good because they teach good things to good pupils.",
-                    "Pedagogical experts are indispensable for instilling exemplary habits in learners.",
-                    "Teachers are very important and help students learn many good things."
-                ],
-                correct: 0,
-                explanation: "Option A smoothly replaces the three uses of 'good' with 'Effective', 'vital', and 'positive'—natural, everyday academic words."
-            },
-            {
-                stage: 5,
-                topic: "📱 Social Media Impact",
-                skill: "Collocation: Harmful TO vs. Harmful FOR",
-                prompt: "Error Spotter: 'Excessive screen time before bed is harmful with teenagers' sleep quality.'",
-                instruction: "Pick the sentence with correct academic collocation and clarity:",
-                options: [
-                    "Excessive screen time before bed is harmful to teenagers' sleep quality.",
-                    "Excessive screen time before bed is harmful about teenagers' sleep quality.",
-                    "Excessive screen time before bed is harmful in teenagers' sleep quality.",
-                    "Excessive screen time before bed is harmful of teenagers' sleep quality."
-                ],
-                correct: 0,
-                explanation: "The standard academic collocation is 'harmful TO' (or 'detrimental TO'). Mastering common adjective + preposition pairs boosts your Lexical Resource."
-            }
-        ];
+      catBadge.textContent = `📌 ${q.data.category}`;
+      area.innerHTML = '';
 
-        // --- 4. BOSS ROUND DATA (4 SHUFFLED PARAGRAPHS) ---
-        const BOSS_PARAGRAPHS = [
-            {
-                id: "intro",
-                correctIndex: 0,
-                label: "Block A",
-                text: "In many growing cities, traffic congestion has become a major challenge. While building wider roads seems like a quick fix, [Gap 1] because improved transit reduces car dependency and protects the environment."
-            },
-            {
-                id: "body1",
-                correctIndex: 1,
-                label: "Block B",
-                text: "Firstly, upgrading buses and trains moves far more commuters efficiently than expanding highways. When public transit is affordable and punctual, daily drivers are willing to leave their vehicles at home, which directly eases rush-hour bottlenecks."
-            },
-            {
-                id: "body2",
-                correctIndex: 2,
-                label: "Block C",
-                text: "[Gap 2] investing in public transport significantly lowers carbon emissions and urban air pollution. For instance, cities with reliable metro networks experience cleaner air and quieter neighborhoods than car-dominated capitals."
-            },
-            {
-                id: "conc",
-                correctIndex: 3,
-                label: "Block D",
-                text: "[Gap 3] governments should prioritize funding for public transport over new road construction, as this approach provides a cleaner and more sustainable long-term solution to urban traffic."
-            }
-        ];
+      /* --- RENDER MODE 1: ODD STEP OUT --- */
+      if (q.type === 'odd') {
+        modeBadge.textContent = "📦 ODD STEP OUT";
+        modeBadge.className = "inline-flex items-center gap-1.5 bg-orange-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
+        promptEl.textContent = q.data.prompt;
+        subtextEl.textContent = "Click the 1 crate that does NOT belong with the others:";
+        conveyor.classList.remove('hidden');
 
-        // --- 5. GAME STATE ---
-        let state = {
-            currentQIndex: 0,
-            score: 0,
-            streak: 0,
-            bestStreak: 0,
-            lives: 5,
-            correctCount: 0,
-            stageScores: [0, 0, 0, 0, 0], // Correct out of 5 per stage
-            answeredCurrent: false,
-            bossOrder: [], // Array of paragraph IDs placed in slots 0..3
-            bossBonus: 0
-        };
+        const shuffledItems = shuffleArray(q.data.items);
+        const crateColors = ['bg-amber-200', 'bg-sky-200', 'bg-emerald-200', 'bg-pink-200'];
+        const grid = document.createElement('div');
+        grid.className = "grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-2";
 
-        // --- 6. NAVIGATION & UI HELPERS ---
-        function showScreen(screenId) {
-            ['screen-start', 'screen-stage-intro', 'screen-question', 'screen-boss', 'screen-end'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            document.getElementById(screenId).classList.remove('hidden');
+        shuffledItems.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `odd-crate comic-btn ${crateColors[idx % 4]} p-4 flex flex-col items-center justify-center text-center min-h-[125px]`;
+          btn.dataset.isOdd = item.odd ? "true" : "false";
+          btn.innerHTML = `
+            <span class="text-xs font-black uppercase bg-white border-2 border-slate-800 rounded-full px-2.5 py-0.5 mb-2">${item.level}</span>
+            <span class="font-cartoon font-extrabold text-xl sm:text-2xl text-slate-900">${item.word}</span>
+            <span class="text-xs font-bold text-slate-700 mt-1">${item.ipa}</span>
+            <span class="crate-vi hidden text-xs font-extrabold text-indigo-800 mt-1 bg-white/80 px-2 py-0.5 rounded-lg">${item.vi}</span>
+          `;
+          btn.onclick = () => selectOddCrate(btn, item, q.data);
+          grid.appendChild(btn);
+        });
+        area.appendChild(grid);
+      }
+
+      /* --- RENDER MODE 2: ACTIVE -> PASSIVE FLIP --- */
+      else if (q.type === 'passive') {
+        modeBadge.textContent = "🔄 PASSIVE MACHINE FLIP";
+        modeBadge.className = "inline-flex items-center gap-1.5 bg-sky-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
+        promptEl.textContent = q.data.prompt;
+        subtextEl.textContent = "Watch out for natural active verbs vs. factory passive voice!";
+        conveyor.classList.remove('hidden');
+
+        // Input Box (Active Sentence)
+        const machineBox = document.createElement('div');
+        machineBox.className = "comic-card-sm bg-slate-900 text-amber-300 p-4 mb-4 flex flex-col sm:flex-row items-center justify-between gap-2";
+        machineBox.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">📥</span>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-extrabold">Raw Input Sentence:</div>
+              <div class="font-cartoon font-bold text-lg sm:text-xl text-white">"${q.data.inputSentence}"</div>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold bg-amber-400 text-slate-900 px-3 py-1 rounded-full border-2 border-white shrink-0">Transform ⚙️</span>
+        `;
+        area.appendChild(machineBox);
+
+        // 3 Option Buttons
+        const shuffledOpts = shuffleArray(q.data.options);
+        const list = document.createElement('div');
+        list.className = "flex flex-col gap-3";
+
+        shuffledOpts.forEach((opt, i) => {
+          const letters = ['A', 'B', 'C'];
+          const btn = document.createElement('button');
+          btn.className = "passive-opt comic-btn bg-amber-50 hover:bg-amber-100 p-3.5 sm:p-4 text-left flex items-center gap-3";
+          btn.dataset.isCorrect = opt.correct ? "true" : "false";
+          btn.innerHTML = `
+            <span class="w-9 h-9 rounded-xl bg-sky-300 border-2 border-slate-800 font-cartoon font-extrabold flex items-center justify-center shrink-0 text-slate-900">${letters[i]}</span>
+            <span class="font-extrabold text-base sm:text-lg text-slate-900">${opt.text}</span>
+          `;
+          btn.onclick = () => selectPassiveOption(btn, opt, q.data);
+          list.appendChild(btn);
+        });
+        area.appendChild(list);
+      }
+
+      /* --- RENDER MODE 3: PROCESS SEQUENCE BUILDER --- */
+      else if (q.type === 'sequence') {
+        modeBadge.textContent = "🧩 PROCESS STAGE BUILDER";
+        modeBadge.className = "inline-flex items-center gap-1.5 bg-emerald-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
+        promptEl.textContent = q.data.prompt;
+        subtextEl.textContent = "Click the 4 steps in chronological order from Step 1 to Step 4!";
+        conveyor.classList.add('hidden');
+
+        // Progress Slots Indicator
+        const slotBar = document.createElement('div');
+        slotBar.id = "sequenceSlotBar";
+        slotBar.className = "grid grid-cols-4 gap-2 mb-4";
+        for (let s = 1; s <= 4; s++) {
+          slotBar.innerHTML += `
+            <div id="seqSlot-${s}" class="comic-card-sm bg-slate-100 py-2 px-2 text-center font-cartoon font-bold text-xs sm:text-sm text-slate-500">
+              Step ${s}: ?
+            </div>
+          `;
         }
+        area.appendChild(slotBar);
 
-        function toggleCheatSheet(open) {
-            const modal = document.getElementById('cheat-sheet-modal');
-            if (open) modal.classList.remove('hidden');
-            else modal.classList.add('hidden');
+        const shuffledSteps = shuffleArray(q.data.steps);
+        const list = document.createElement('div');
+        list.className = "flex flex-col gap-2.5";
+
+        shuffledSteps.forEach((step) => {
+          const btn = document.createElement('button');
+          btn.className = "seq-step-btn comic-btn bg-emerald-50 hover:bg-emerald-100 p-3.5 text-left flex items-center gap-3";
+          btn.dataset.order = step.order;
+          btn.innerHTML = `
+            <span class="seq-badge w-9 h-9 rounded-xl bg-white border-2 border-slate-800 font-cartoon font-extrabold flex items-center justify-center shrink-0 text-slate-800">?</span>
+            <span class="font-extrabold text-sm sm:text-base text-slate-900">${step.text}</span>
+          `;
+          btn.onclick = () => selectSequenceStep(btn, step, q.data);
+          list.appendChild(btn);
+        });
+        area.appendChild(list);
+      }
+
+      /* --- RENDER MODE 4: VOCAB SPEED BLITZ --- */
+      else if (q.type === 'vocab') {
+        modeBadge.textContent = "⚡ PROCESS VOCAB BLITZ";
+        modeBadge.className = "inline-flex items-center gap-1.5 bg-yellow-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
+        promptEl.textContent = "Choose the best Task 1 verb to complete the sentence:";
+        subtextEl.textContent = "Pay attention to factory vs. natural process collocations!";
+        conveyor.classList.add('hidden');
+
+        // Sentence Card
+        const sentenceCard = document.createElement('div');
+        sentenceCard.className = "comic-card-sm bg-amber-100 p-4 sm:p-5 mb-4 text-center";
+        sentenceCard.innerHTML = `
+          <p class="font-extrabold text-lg sm:text-2xl text-slate-900 leading-relaxed">
+            "${q.data.sentence}"
+          </p>
+        `;
+        area.appendChild(sentenceCard);
+
+        const shuffledOpts = shuffleArray(q.data.options);
+        const grid = document.createElement('div');
+        grid.className = "grid grid-cols-1 sm:grid-cols-3 gap-3";
+
+        shuffledOpts.forEach((opt, i) => {
+          const letters = ['A', 'B', 'C'];
+          const btn = document.createElement('button');
+          btn.className = "vocab-opt comic-btn bg-white hover:bg-sky-50 p-4 flex flex-col items-center justify-center text-center";
+          btn.dataset.isCorrect = opt.correct ? "true" : "false";
+          btn.innerHTML = `
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-7 h-7 rounded-lg bg-yellow-300 border-2 border-slate-800 font-cartoon font-bold text-sm flex items-center justify-center">${letters[i]}</span>
+              <span class="text-xs font-black bg-slate-200 border border-slate-800 rounded-full px-2 py-0.5">${opt.level}</span>
+            </div>
+            <span class="font-cartoon font-extrabold text-xl sm:text-2xl text-slate-900">${opt.word}</span>
+            <span class="text-xs font-bold text-slate-600 mt-0.5">${opt.ipa}</span>
+            <span class="vocab-vi hidden text-xs font-extrabold text-indigo-800 mt-1.5 bg-indigo-100 px-2.5 py-0.5 rounded-full">${opt.vi}</span>
+          `;
+          btn.onclick = () => selectVocabOption(btn, opt, q.data);
+          grid.appendChild(btn);
+        });
+        area.appendChild(grid);
+      }
+
+      updateScoreboardUI();
+      startRoundTimer();
+    }
+
+    /* =========================================================================
+       6. ANSWER EVALUATION HANDLERS
+       ========================================================================= */
+    function awardPoints(isCorrect) {
+      if (isCorrect) {
+        state.streak += 1;
+        const timeBonus = state.timerEnabled ? Math.round((state.timeLeft / state.maxTime) * 50) : 25;
+        const streakBonus = state.streak >= 2 ? (state.streak - 1) * 25 : 0;
+        const totalEarned = 100 + timeBonus + streakBonus;
+
+        if (state.playMode === 'teams' && state.activeTeam === 'blue') {
+          state.blueScore += totalEarned;
+        } else {
+          state.redScore += totalEarned;
         }
+        updateScoreboardUI();
+        return totalEarned;
+      } else {
+        state.streak = 0;
+        updateScoreboardUI();
+        return 0;
+      }
+    }
 
-        function getMultiplier() {
-            if (state.streak >= 5) return 2.0;
-            if (state.streak >= 3) return 1.5;
-            return 1.0;
+    function selectOddCrate(clickedBtn, item, data) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      const isCorrect = item.odd;
+      const pts = awardPoints(isCorrect);
+
+      document.querySelectorAll('.odd-crate').forEach(btn => {
+        btn.disabled = true;
+        btn.querySelector('.crate-vi').classList.remove('hidden');
+        if (btn.dataset.isOdd === "true") {
+          btn.classList.remove('bg-amber-200', 'bg-sky-200', 'bg-emerald-200', 'bg-pink-200');
+          btn.classList.add('bg-emerald-400', 'ring-4', 'ring-slate-900');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.add('bg-red-400');
         }
+      });
 
-        function calculateMasteryLevel() {
-            // Progress based on questions answered & accuracy + boss bonus
-            const ratio = Math.min(1, (state.score + state.correctCount * 25) / 3100);
-            if (ratio >= 0.78) return "Essay Master";
-            if (ratio >= 0.50) return "Proficient";
-            if (ratio >= 0.24) return "Apprentice";
-            return "Novice";
+      const oddItem = data.items.find(i => i.odd);
+      const tags = [
+        `Odd Word: ${oddItem.word} (${oddItem.level})`,
+        `IPA: ${oddItem.ipa}`,
+        `Nghĩa: ${oddItem.vi}`
+      ];
+
+      state.recapLog.push({
+        label: `Odd Step Out: ${oddItem.word}`,
+        detail: `${oddItem.ipa} — ${oddItem.vi}. ${data.explanation}`,
+        correct: isCorrect
+      });
+
+      if (isCorrect) {
+        playSound('correct');
+        launchConfetti();
+        showFeedback(true, `🎉 Spot On! +${pts} pts`, data.explanation, tags);
+      } else {
+        playSound('wrong');
+        document.getElementById('questionStage').classList.add('shake-anim');
+        showFeedback(false, `💥 Not Quite! The intruder was "${oddItem.word}"`, data.explanation, tags);
+      }
+    }
+
+    function selectPassiveOption(clickedBtn, opt, data) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      const isCorrect = opt.correct;
+      const pts = awardPoints(isCorrect);
+
+      document.querySelectorAll('.passive-opt').forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.isCorrect === "true") {
+          btn.classList.remove('bg-amber-50');
+          btn.classList.add('bg-emerald-300', 'ring-4', 'ring-slate-900');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.remove('bg-amber-50');
+          btn.classList.add('bg-red-300');
         }
+      });
 
-        function updateHUD() {
-            const qNum = Math.min(state.currentQIndex + 1, 25);
-            const stageIdx = Math.min(Math.floor(state.currentQIndex / 5), 4);
-            const stageObj = STAGES[stageIdx];
+      const correctOpt = data.options.find(o => o.correct);
+      state.recapLog.push({
+        label: `Grammar Flip: ${correctOpt.text}`,
+        detail: data.explanation,
+        correct: isCorrect
+      });
 
-            if (state.currentQIndex >= 25) {
-                document.getElementById('hud-stage-badge').textContent = "BOSS ROUND";
-                document.getElementById('hud-stage-name').textContent = "Essay Builder";
-                document.getElementById('hud-q-counter').textContent = "FINAL";
-            } else {
-                document.getElementById('hud-stage-badge').textContent = `Stage ${stageObj.id}/5`;
-                document.getElementById('hud-stage-name').textContent = stageObj.shortName;
-                document.getElementById('hud-q-counter').textContent = `Q${qNum} / 25`;
-            }
+      if (isCorrect) {
+        playSound('correct');
+        launchConfetti();
+        showFeedback(true, `⚙️ Machine Success! +${pts} pts`, data.explanation, [data.badge]);
+      } else {
+        playSound('wrong');
+        document.getElementById('questionStage').classList.add('shake-anim');
+        showFeedback(false, `🔧 Gear Jammed! Check the grammar rule:`, data.explanation, [data.badge]);
+      }
+    }
 
-            document.getElementById('hud-score-val').textContent = state.score;
-            document.getElementById('hud-streak-val').textContent = state.streak;
-            document.getElementById('hud-mult-val').textContent = `x${getMultiplier()}`;
+    function selectSequenceStep(clickedBtn, step, data) {
+      if (state.answered) return;
+      const expectedOrder = state.sequenceSelected.length + 1;
 
-            // Lives display
-            const hearts = "❤️".repeat(state.lives) + "🖤".repeat(Math.max(0, 5 - state.lives));
-            document.getElementById('hud-lives').textContent = hearts;
+      if (step.order === expectedOrder) {
+        playSound('pop');
+        state.sequenceSelected.push(step.order);
+        clickedBtn.disabled = true;
+        clickedBtn.classList.remove('bg-emerald-50');
+        clickedBtn.classList.add('bg-emerald-300');
+        const badge = clickedBtn.querySelector('.seq-badge');
+        badge.textContent = step.order;
+        badge.classList.remove('bg-white');
+        badge.classList.add('bg-amber-300');
 
-            // Mastery Meter
-            const levelName = calculateMasteryLevel();
-            document.getElementById('hud-band-val').textContent = levelName;
-            const barWidths = { "Novice": "18%", "Apprentice": "45%", "Proficient": "74%", "Essay Master": "100%" };
-            document.getElementById('band-progress-bar').style.width = barWidths[levelName] || "18%";
+        const slot = document.getElementById(`seqSlot-${step.order}`);
+        slot.textContent = `Step ${step.order}: ✅`;
+        slot.classList.remove('bg-slate-100', 'text-slate-500');
+        slot.classList.add('bg-emerald-200', 'text-slate-900');
+
+        // All 4 steps ordered correctly!
+        if (state.sequenceSelected.length === 4) {
+          state.answered = true;
+          clearInterval(state.timerInterval);
+          const pts = awardPoints(true);
+          playSound('correct');
+          launchConfetti();
+
+          state.recapLog.push({
+            label: `Sequence: ${data.category}`,
+            detail: data.explanation,
+            correct: true
+          });
+
+          showFeedback(true, `🧩 Perfect Sequence! +${pts} pts`, data.explanation, ["Linkers: Initially → Next → Following this → Finally"]);
         }
+      } else {
+        // Wrong order click: shake and reset selections so they can try again or fail after mistake
+        playSound('wrong');
+        clickedBtn.classList.add('shake-anim', 'bg-red-200');
+        setTimeout(() => {
+          clickedBtn.classList.remove('shake-anim', 'bg-red-200');
+        }, 420);
+        state.streak = 0;
+        updateScoreboardUI();
+      }
+    }
 
-        // --- 7. GAME FLOW FUNCTIONS ---
-        function startGame() {
-            state = {
-                currentQIndex: 0,
-                score: 0,
-                streak: 0,
-                bestStreak: 0,
-                lives: 5,
-                correctCount: 0,
-                stageScores: [0, 0, 0, 0, 0],
-                answeredCurrent: false,
-                bossOrder: [],
-                bossBonus: 0
-            };
-            document.getElementById('game-hud').classList.remove('hidden');
-            updateHUD();
-            showStageIntro(0);
+    function selectVocabOption(clickedBtn, opt, data) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      const isCorrect = opt.correct;
+      const pts = awardPoints(isCorrect);
+
+      document.querySelectorAll('.vocab-opt').forEach(btn => {
+        btn.disabled = true;
+        btn.querySelector('.vocab-vi').classList.remove('hidden');
+        if (btn.dataset.isCorrect === "true") {
+          btn.classList.remove('bg-white');
+          btn.classList.add('bg-emerald-300', 'ring-4', 'ring-slate-900');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.remove('bg-white');
+          btn.classList.add('bg-red-300');
         }
+      });
 
-        function restartGame() {
-            startGame();
+      const correctOpt = data.options.find(o => o.correct);
+      const tags = [
+        `Verb: ${correctOpt.word} (${correctOpt.level})`,
+        `IPA: ${correctOpt.ipa}`,
+        `Nghĩa: ${correctOpt.vi}`
+      ];
+
+      state.recapLog.push({
+        label: `Vocab: ${correctOpt.word} (${correctOpt.level})`,
+        detail: `${correctOpt.ipa} — ${correctOpt.vi}. ${data.explanation}`,
+        correct: isCorrect
+      });
+
+      if (isCorrect) {
+        playSound('correct');
+        launchConfetti();
+        showFeedback(true, `⚡ Nailed It! +${pts} pts`, data.explanation, tags);
+      } else {
+        playSound('wrong');
+        document.getElementById('questionStage').classList.add('shake-anim');
+        showFeedback(false, `😅 Close! The right verb is "${correctOpt.word}"`, data.explanation, tags);
+      }
+    }
+
+    function revealCorrectAnswerOnBoard(q) {
+      if (q.type === 'odd') {
+        document.querySelectorAll('.odd-crate').forEach(btn => {
+          btn.disabled = true;
+          btn.querySelector('.crate-vi').classList.remove('hidden');
+          if (btn.dataset.isOdd === "true") btn.classList.add('bg-emerald-400');
+        });
+      } else if (q.type === 'passive') {
+        document.querySelectorAll('.passive-opt').forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.isCorrect === "true") btn.classList.add('bg-emerald-300');
+        });
+      } else if (q.type === 'sequence') {
+        document.querySelectorAll('.seq-step-btn').forEach(btn => {
+          btn.disabled = true;
+          btn.querySelector('.seq-badge').textContent = btn.dataset.order;
+          btn.classList.add('bg-emerald-200');
+        });
+      } else if (q.type === 'vocab') {
+        document.querySelectorAll('.vocab-opt').forEach(btn => {
+          btn.disabled = true;
+          btn.querySelector('.vocab-vi').classList.remove('hidden');
+          if (btn.dataset.isCorrect === "true") btn.classList.add('bg-emerald-300');
+        });
+      }
+    }
+
+    function showFeedback(isSuccess, title, explanation, tags) {
+      const box = document.getElementById('feedbackBox');
+      const titleEl = document.getElementById('feedbackTitle');
+      const expEl = document.getElementById('feedbackExplanation');
+      const tagsEl = document.getElementById('vocabMetaTags');
+      const nextBtn = document.getElementById('nextRoundBtn');
+
+      box.classList.remove('hidden', 'bg-emerald-100', 'bg-red-100');
+      box.classList.add(isSuccess ? 'bg-emerald-100' : 'bg-red-100');
+
+      titleEl.textContent = title;
+      titleEl.className = `font-cartoon font-extrabold text-xl sm:text-2xl ${isSuccess ? 'text-emerald-800' : 'text-red-800'}`;
+      expEl.textContent = explanation;
+
+      tagsEl.innerHTML = '';
+      tags.forEach(t => {
+        const span = document.createElement('span');
+        span.className = "bg-white border-2 border-slate-800 rounded-full px-3 py-0.5 text-xs font-extrabold text-slate-900";
+        span.textContent = t;
+        tagsEl.appendChild(span);
+      });
+
+      if (state.currentRoundIndex + 1 >= state.totalRounds) {
+        nextBtn.innerHTML = `<span>See Winner Podium</span> <span>🏆</span>`;
+      } else {
+        nextBtn.innerHTML = `<span>Next Round</span> <span>➡️</span>`;
+      }
+    }
+
+    function nextRound() {
+      playSound('pop');
+      if (state.currentRoundIndex + 1 >= state.totalRounds) {
+        endGame();
+        return;
+      }
+
+      state.currentRoundIndex += 1;
+      if (state.playMode === 'teams') {
+        state.activeTeam = state.activeTeam === 'red' ? 'blue' : 'red';
+      }
+      renderRound();
+    }
+
+    /* =========================================================================
+       7. END SCREEN & WINNER PODIUM
+       ========================================================================= */
+    function endGame() {
+      clearInterval(state.timerInterval);
+      playSound('win');
+      launchConfetti();
+
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('flex');
+      document.getElementById('endScreen').classList.remove('hidden');
+
+      const headline = document.getElementById('winnerHeadline');
+      const subtext = document.getElementById('winnerSubtext');
+      const finalRed = document.getElementById('finalRedScore');
+      const finalBlue = document.getElementById('finalBlueScore');
+      const finalBlueBox = document.getElementById('finalBlueBox');
+      const scoresGrid = document.getElementById('finalScoresGrid');
+
+      finalRed.textContent = state.redScore;
+      finalBlue.textContent = state.blueScore;
+
+      if (state.playMode === 'teams') {
+        finalBlueBox.classList.remove('hidden');
+        scoresGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto my-6";
+        if (state.redScore > state.blueScore) {
+          headline.textContent = "🚀 TEAM RED WINS!";
+          subtext.textContent = "Red Rockets dominated the Process Factory!";
+        } else if (state.blueScore > state.redScore) {
+          headline.textContent = "⚡ TEAM BLUE WINS!";
+          subtext.textContent = "Blue Bolts mastered the Nature Lab!";
+        } else {
+          headline.textContent = "🤝 IT'S A TIE!";
+          subtext.textContent = "Both teams are IELTS Task 1 Process Masters!";
         }
+      } else {
+        finalBlueBox.classList.add('hidden');
+        scoresGrid.className = "grid grid-cols-1 max-w-xs mx-auto my-6";
+        headline.textContent = "🌟 GREAT WARM-UP!";
+        subtext.textContent = `You scored ${state.redScore} points across ${state.totalRounds} rounds!`;
+      }
 
-        function showStageIntro(stageIndex) {
-            const st = STAGES[stageIndex];
-            document.getElementById('stage-intro-icon').textContent = st.icon;
-            document.getElementById('stage-intro-badge').textContent = `Stage ${st.id} of 5 • Questions ${(stageIndex * 5) + 1}–${(stageIndex + 1) * 5}`;
-            document.getElementById('stage-intro-title').textContent = st.name;
-            document.getElementById('stage-intro-desc').textContent = st.desc;
-            document.getElementById('stage-intro-tip').innerHTML = `<strong>💡 Practice Golden Rule:</strong> ${st.tip}`;
-            playTone('stage');
-            showScreen('screen-stage-intro');
-        }
+      // Populate Recap List
+      const recapList = document.getElementById('recapList');
+      recapList.innerHTML = '';
+      state.recapLog.forEach(entry => {
+        const div = document.createElement('div');
+        div.className = `comic-card-sm p-3 ${entry.correct ? 'bg-emerald-50' : 'bg-amber-50'} flex items-start gap-2.5`;
+        div.innerHTML = `
+          <span class="text-lg shrink-0">${entry.correct ? '✅' : '💡'}</span>
+          <div>
+            <div class="font-cartoon font-bold text-slate-900 text-sm sm:text-base">${entry.label}</div>
+            <div class="text-xs sm:text-sm font-bold text-slate-700">${entry.detail}</div>
+          </div>
+        `;
+        recapList.appendChild(div);
+      });
+    }
 
-        function beginCurrentStageQuestions() {
-            renderQuestion();
-            showScreen('screen-question');
-        }
+    /* =========================================================================
+       8. CARTOON CONFETTI CELEBRATION ENGINE
+       ========================================================================= */
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let particles = [];
 
-        function shuffleOptionsWithTracking(qObj) {
-            // Pair each option with whether it is the correct index (0)
-            const paired = qObj.options.map((text, idx) => ({
-                text,
-                isCorrect: idx === qObj.correct
-            }));
-            // Fisher-Yates shuffle
-            for (let i = paired.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [paired[i], paired[j]] = [paired[j], paired[i]];
-            }
-            return paired;
-        }
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
 
-        function renderQuestion() {
-            state.answeredCurrent = false;
-            updateHUD();
+    function launchConfetti() {
+      const colors = ['#facc15', '#fb923c', '#4ade80', '#38bdf8', '#f472b6', '#a78bfa'];
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+          y: confettiCanvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: 7 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 85 + Math.random() * 30
+        });
+      }
+    }
 
-            const q = QUESTIONS[state.currentQIndex];
-            document.getElementById('q-topic-tag').textContent = q.topic;
-            document.getElementById('q-skill-tag').textContent = q.skill;
-            document.getElementById('q-prompt-text').textContent = q.prompt;
-            document.getElementById('q-instruction-text').textContent = q.instruction;
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.42; // gravity
+        p.rot += p.vRot;
+        p.life -= 1;
 
-            // Hide feedback box
-            const fbBox = document.getElementById('q-feedback-box');
-            fbBox.classList.add('hidden');
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.strokeStyle = '#1e293b';
+        cCtx.lineWidth = 2;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        cCtx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        cCtx.restore();
 
-            // Render shuffled options
-            const container = document.getElementById('q-options-container');
-            container.innerHTML = '';
+        if (p.life <= 0) particles.splice(idx, 1);
+      });
+      requestAnimationFrame(animateConfetti);
+    }
 
-            const shuffled = shuffleOptionsWithTracking(q);
-            const letters = ['A', 'B', 'C', 'D'];
-
-            shuffled.forEach((opt, idx) => {
-                const btn = document.createElement('button');
-                btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white flex items-start gap-3.5 group";
-                btn.dataset.correct = opt.isCorrect ? "true" : "false";
-                btn.innerHTML = `
-                    <span class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-indigo-100 group-hover:text-indigo-700 text-slate-600 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition">
-                        ${letters[idx]}
-                    </span>
-                    <span class="text-sm sm:text-base font-medium text-slate-800 leading-snug">
-                        ${opt.text}
-                    </span>
-                `;
-                btn.onclick = () => handleOptionSelect(btn, opt.isCorrect, q.explanation);
-                container.appendChild(btn);
-            });
-        }
-
-        function handleOptionSelect(selectedBtn, isCorrect, explanation) {
-            if (state.answeredCurrent) return;
-            state.answeredCurrent = true;
-
-            const allBtns = document.querySelectorAll('#q-options-container button');
-            allBtns.forEach(b => {
-                b.disabled = true;
-                if (b.dataset.correct === "true") {
-                    b.classList.remove('border-slate-200', 'bg-white');
-                    b.classList.add('border-emerald-500', 'bg-emerald-50/90');
-                    b.querySelector('span:first-child').classList.add('bg-emerald-600', 'text-white');
-                }
-            });
-
-            const fbBox = document.getElementById('q-feedback-box');
-            const fbIcon = document.getElementById('feedback-icon');
-            const fbTitle = document.getElementById('feedback-title');
-            const fbPoints = document.getElementById('feedback-points');
-            const fbText = document.getElementById('feedback-explanation');
-
-            fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-950', 'bg-rose-50', 'border-rose-200', 'text-rose-950');
-
-            if (isCorrect) {
-                playTone('correct');
-                state.streak += 1;
-                if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-                state.correctCount += 1;
-
-                const stageIdx = Math.floor(state.currentQIndex / 5);
-                state.stageScores[stageIdx] += 1;
-
-                const mult = getMultiplier();
-                const earned = Math.round(100 * mult);
-                state.score += earned;
-
-                // Bonus heart on 5-streak
-                let heartBonusMsg = "";
-                if (state.streak % 5 === 0 && state.lives < 5) {
-                    state.lives += 1;
-                    heartBonusMsg = " (+1 ❤️ Restored!)";
-                }
-
-                fbBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
-                fbIcon.textContent = "✅";
-                fbTitle.textContent = `Great Job!${heartBonusMsg}`;
-                fbPoints.textContent = `+${earned} PTS (x${mult})`;
-                fbPoints.className = "text-xs font-mono font-extrabold px-2.5 py-1 rounded-lg bg-emerald-200/80 text-emerald-900";
-            } else {
-                playTone('wrong');
-                selectedBtn.classList.remove('border-slate-200', 'bg-white');
-                selectedBtn.classList.add('border-rose-500', 'bg-rose-50', 'animate-shake');
-                selectedBtn.querySelector('span:first-child').classList.add('bg-rose-600', 'text-white');
-
-                state.streak = 0;
-                if (state.lives > 1) state.lives -= 1; // Keep at least 1 heart so learners can finish the training
-
-                fbBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-950');
-                fbIcon.textContent = "💡";
-                fbTitle.textContent = "Practice Tip — Let's Refine That";
-                fbPoints.textContent = "0 PTS (Streak Reset)";
-                fbPoints.className = "text-xs font-mono font-extrabold px-2.5 py-1 rounded-lg bg-rose-200/80 text-rose-900";
-            }
-
-            fbText.textContent = explanation;
-
-            // Update Next button label if end of stage or end of Q25
-            const nextBtn = document.getElementById('next-q-btn').querySelector('span:first-child');
-            if (state.currentQIndex === 24) {
-                nextBtn.textContent = "Enter Final Boss Round 🏆";
-            } else if ((state.currentQIndex + 1) % 5 === 0) {
-                nextBtn.textContent = `Complete Stage ${Math.floor(state.currentQIndex / 5) + 1}`;
-            } else {
-                nextBtn.textContent = "Next Question";
-            }
-
-            updateHUD();
-        }
-
-        function nextQuestion() {
-            state.currentQIndex += 1;
-
-            if (state.currentQIndex >= 25) {
-                initBossRound();
-                return;
-            }
-
-            // Check if starting a new stage (Q6, Q11, Q16, Q21)
-            if (state.currentQIndex % 5 === 0) {
-                const nextStageIdx = Math.floor(state.currentQIndex / 5);
-                showStageIntro(nextStageIdx);
-            } else {
-                renderQuestion();
-            }
-        }
-
-        // --- 8. FINAL BOSS ROUND LOGIC ---
-        function initBossRound() {
-            updateHUD();
-            playTone('stage');
-            state.bossOrder = [];
-            renderBossBoard();
-            showScreen('screen-boss');
-        }
-
-        function resetBossOrder() {
-            state.bossOrder = [];
-            document.getElementById('boss-feedback').classList.add('hidden');
-            renderBossBoard();
-        }
-
-        function renderBossBoard() {
-            const slotLabels = [
-                "1. Introduction (Paraphrase + Clear Thesis)",
-                "2. Body Paragraph 1 (Main Reason 1 + Example)",
-                "3. Body Paragraph 2 (Main Reason 2 + Example)",
-                "4. Conclusion (Restate Opinion + Summary)"
-            ];
-
-            const slotEls = document.querySelectorAll('#boss-slots > div');
-            slotEls.forEach((slotEl, idx) => {
-                const placedId = state.bossOrder[idx];
-                if (placedId) {
-                    const pObj = BOSS_PARAGRAPHS.find(p => p.id === placedId);
-                    slotEl.className = "p-3.5 rounded-xl border-2 border-indigo-500 bg-indigo-50/70 text-xs sm:text-sm text-slate-800 flex items-start justify-between gap-3";
-                    slotEl.innerHTML = `
-                        <div>
-                            <span class="font-extrabold text-indigo-700 block mb-0.5">${slotLabels[idx]}</span>
-                            <p class="leading-relaxed">${pObj.text}</p>
-                        </div>
-                        <button onclick="removeBossSlot(${idx})" class="text-xs font-bold text-rose-600 hover:underline shrink-0">Remove</button>
-                    `;
-                } else {
-                    slotEl.className = "p-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-xs text-slate-400 font-semibold";
-                    slotEl.textContent = `${slotLabels[idx]} — Click a card below to place here`;
-                }
-            });
-
-            // Render available cards (shuffled once per render if empty, or deterministic shuffle)
-            const bankEl = document.getElementById('boss-card-bank');
-            bankEl.innerHTML = '';
-
-            // Fixed shuffled order for clear UX: body2, intro, conc, body1
-            const displayOrder = ['body2', 'intro', 'conc', 'body1'];
-            displayOrder.forEach(id => {
-                const pObj = BOSS_PARAGRAPHS.find(p => p.id === id);
-                const alreadyUsed = state.bossOrder.includes(id);
-                const card = document.createElement('button');
-                card.disabled = alreadyUsed;
-                card.className = alreadyUsed
-                    ? "p-3.5 rounded-2xl border border-slate-200 bg-slate-100 text-left opacity-45 cursor-not-allowed text-xs"
-                    : "p-3.5 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 bg-white text-left shadow-sm transition text-xs sm:text-sm";
-                card.innerHTML = `
-                    <div class="font-extrabold text-indigo-600 text-xs uppercase mb-1">${pObj.label} ${alreadyUsed ? '(Placed)' : '— Click to Place'}</div>
-                    <p class="text-slate-700 leading-relaxed">${pObj.text}</p>
-                `;
-                card.onclick = () => {
-                    if (state.bossOrder.length < 4 && !state.bossOrder.includes(id)) {
-                        state.bossOrder.push(id);
-                        renderBossBoard();
-                    }
-                };
-                bankEl.appendChild(card);
-            });
-        }
-
-        function removeBossSlot(slotIdx) {
-            state.bossOrder.splice(slotIdx, 1);
-            renderBossBoard();
-        }
-
-        function submitBossRound() {
-            const fb = document.getElementById('boss-feedback');
-            fb.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'border-rose-200', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
-
-            if (state.bossOrder.length < 4) {
-                playTone('wrong');
-                fb.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
-                fb.textContent = "⚠️ Please place all 4 paragraph blocks into the essay slots before submitting!";
-                return;
-            }
-
-            const g1 = document.getElementById('boss-gap-1').value;
-            const g2 = document.getElementById('boss-gap-2').value;
-            const g3 = document.getElementById('boss-gap-3').value;
-
-            if (!g1 || !g2 || !g3) {
-                playTone('wrong');
-                fb.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
-                fb.textContent = "⚠️ Please select an option for all 3 gaps in Part B!";
-                return;
-            }
-
-            // Score calculation
-            const expectedOrder = ['intro', 'body1', 'body2', 'conc'];
-            let orderMatches = 0;
-            expectedOrder.forEach((id, i) => {
-                if (state.bossOrder[i] === id) orderMatches++;
-            });
-
-            let gapMatches = 0;
-            if (g1 === 'correct') gapMatches++;
-            if (g2 === 'correct') gapMatches++;
-            if (g3 === 'correct') gapMatches++;
-
-            const bonus = (orderMatches * 75) + (gapMatches * 66) + (orderMatches === 4 && gapMatches === 3 ? 2 : 0);
-            state.bossBonus = bonus;
-            state.score += bonus;
-
-            playTone('stage');
-            showFinalReport();
-        }
-
-        // --- 9. FINAL REPORT CARD ---
-        function showFinalReport() {
-            document.getElementById('game-hud').classList.add('hidden');
-            showScreen('screen-end');
-
-            const accuracy = Math.round((state.correctCount / 25) * 100);
-            const finalLevel = calculateMasteryLevel();
-
-            document.getElementById('end-band-badge').textContent = finalLevel;
-            document.getElementById('end-score').textContent = state.score;
-            document.getElementById('end-accuracy').textContent = `${accuracy}%`;
-            document.getElementById('end-streak').textContent = `${state.bestStreak} 🔥`;
-            document.getElementById('end-boss-pts').textContent = `+${state.bossBonus}`;
-
-            if (accuracy >= 80) {
-                document.getElementById('end-trophy').textContent = "🏆";
-                document.getElementById('end-summary-text').textContent =
-                    "Outstanding work! Your thesis clarity, paragraph linking, and formal academic vocabulary are well-developed.";
-            } else if (accuracy >= 60) {
-                document.getElementById('end-trophy').textContent = "🎖️";
-                document.getElementById('end-summary-text').textContent =
-                    "Great effort! You have built strong Task 2 habits. Review any weaker stages below to lock in consistency.";
-            } else {
-                document.getElementById('end-trophy').textContent = "📘";
-                document.getElementById('end-summary-text').textContent =
-                    "Good practice session! Open the Opinion Essay Practice Guide and replay to strengthen thesis positioning and PEEL paragraphs.";
-            }
-
-            // Stage breakdown bars
-            const breakdownEl = document.getElementById('end-stage-breakdown');
-            breakdownEl.innerHTML = '';
-            STAGES.forEach((st, idx) => {
-                const pts = state.stageScores[idx];
-                const pct = (pts / 5) * 100;
-                const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 60 ? 'bg-indigo-500' : 'bg-amber-500';
-                breakdownEl.innerHTML += `
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="text-lg">${st.icon}</span>
-                            <span class="text-xs sm:text-sm font-bold text-slate-800 truncate">Stage ${st.id}: ${st.shortName}</span>
-                        </div>
-                        <div class="flex items-center gap-3 shrink-0">
-                            <div class="w-24 sm:w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
-                                <div class="h-full ${barColor}" style="width: ${pct}%"></div>
-                            </div>
-                            <span class="text-xs font-mono font-extrabold text-slate-700 w-9 text-right">${pts}/5</span>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-    </script>
+    window.onload = function () {
+      animateConfetti();
+    };
+  </script>
 </body>
 </html>
